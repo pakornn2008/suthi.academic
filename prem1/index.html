@@ -2062,6 +2062,11 @@
                                         <img id="set-qr-preview-img" src="" alt="QR Code ธนาคาร" class="w-36 h-36 object-contain rounded-xl border border-slate-200 p-1.5 bg-white">
                                     </div>
                                 </div>
+                                <div class="sm:col-span-2">
+                                    <label class="block font-bold text-slate-700 mb-1.5">Google Apps Script Admin API Key</label>
+                                    <input type="password" id="set-apiKey" autocomplete="new-password" placeholder="วาง API Key ที่ได้จาก initializeSecurity()" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono">
+                                    <p class="text-[11px] text-slate-500 mt-1">ใช้สำหรับอ่านข้อมูลทั้งหมดและซิงก์ข้อมูลในส่วนเจ้าหน้าที่เท่านั้น ห้ามใส่ API Key ในโค้ด HTML</p>
+                                </div>
                                 <div>
                                     <label class="block font-bold text-slate-700 mb-1.5">รหัสผ่านเข้าสู่ระบบเจ้าหน้าที่ *</label>
                                     <input type="text" id="set-adminPassword" required class="w-full px-4 py-3 rounded-xl border border-slate-300 font-mono">
@@ -2219,7 +2224,8 @@
 
         const DEFAULT_APP_STATE = {
             gasWebAppUrl: '',
-            adminPassword: 'suthim12026',
+            apiKey: '',
+            adminPassword: 'CHANGE_THIS_ADMIN_PASSWORD',
             paymentConfig: {
                 bankName: 'ธนาคารกรุงไทย (Krungthai Bank)',
                 bankShortName: 'ธนาคารกรุงไทย',
@@ -2261,7 +2267,7 @@
                         }
                     };
                     if (!appState.adminPassword || appState.adminPassword === 'suthi2027') {
-                        appState.adminPassword = 'suthim12026';
+                        appState.adminPassword = 'CHANGE_THIS_ADMIN_PASSWORD';
                         saveAppState();
                     }
                     if (appState.paymentConfig.accountNumber === '010-0-20940-8') {
@@ -3109,7 +3115,7 @@
             if (appState.gasWebAppUrl) {
                 document.getElementById('success-sync-status').textContent = 'กำลังส่งข้อมูลเข้าฐานข้อมูลกลาง Google Sheets & Drive...';
                 await pushApplicantToGas(newApplicant);
-                document.getElementById('success-sync-status').textContent = '✓ ซิงก์ข้อมูลและสลิปเข้า Google Sheets & Drive เรียบร้อยแล้ว';
+                document.getElementById('success-sync-status').textContent = 'ส่งคำขอบันทึกไปยัง Google Sheets แล้ว กรุณาตรวจสอบสถานะในระบบเจ้าหน้าที่เพื่อยืนยันการบันทึก';
             } else {
                 document.getElementById('success-sync-status').textContent = '✓ บันทึกข้อมูลลงระบบเรียบร้อยแล้ว';
             }
@@ -3522,7 +3528,7 @@
         function handleAdminLogin(event) {
             event.preventDefault();
             const pw = document.getElementById('admin-password-input')?.value;
-            const validPw = appState.adminPassword || 'suthim12026';
+            const validPw = appState.adminPassword || 'CHANGE_THIS_ADMIN_PASSWORD';
             if (pw === validPw) {
                 isAdminAuthenticated = true;
                 document.getElementById('admin-login-box').classList.add('hidden');
@@ -4405,19 +4411,31 @@
             copyTextToClipboard(shareUrl, 'คัดลอกลิงก์เปิดรับสมัครจริง (พร้อมเชื่อมต่อฐานข้อมูลอัตโนมัติ) เรียบร้อยแล้ว');
         }
 
+        function gasEndpoint(action, extra = {}) {
+            const base = String(appState.gasWebAppUrl || '').trim();
+            if (!base) throw new Error('ยังไม่ได้ตั้งค่า Google Apps Script Web App URL');
+            const url = new URL(base);
+            url.searchParams.set('action', action);
+            Object.entries(extra).forEach(([k, v]) => url.searchParams.set(k, String(v)));
+            return url.toString();
+        }
+
         async function pushApplicantToGas(applicant) {
-            if (!appState.gasWebAppUrl) return;
+            if (!appState.gasWebAppUrl) return false;
             try {
+                // Apps Script web apps do not reliably support browser CORS for POST.
+                // text/plain is a CORS-safelisted content type; no-cors response is opaque.
                 await fetch(appState.gasWebAppUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({ action: 'UPSERT_APPLICANT', applicant })
                 });
                 const badge = document.getElementById('gas-last-sync-badge');
-                if (badge) badge.textContent = `ซิงก์ล่าสุด: ${getThaiDateTimeNow()}`;
+                if (badge) badge.textContent = `ส่งคำขอซิงก์: ${getThaiDateTimeNow()}`;
+                return true; // request dispatched only; no-cors cannot confirm server persistence
             } catch (err) {
-                console.warn('GAS push error:', err);
+                console.error('GAS push error:', err);
+                return false;
             }
         }
 
@@ -4427,74 +4445,67 @@
                 return;
             }
             try {
-                showToast('กำลังทดสอบการเชื่อมต่อ...', 'info');
-                const res = await fetch(`${appState.gasWebAppUrl}?action=PING`);
+                const res = await fetch(gasEndpoint('PING'));
                 const data = await res.json();
-                showToast(`เชื่อมต่อสำเร็จ (${data.status || 'OK'} • ${data.spreadsheetName || 'Google Sheets'})`, 'success');
+                if (!res.ok || data.status !== 'OK') throw new Error(data.message || 'PING failed');
+                showToast(`เชื่อมต่อสำเร็จ (${data.status} • ${data.spreadsheetName || 'Google Sheets'})`, 'success');
             } catch (err) {
-                showToast('ไม่สามารถอ่านการตอบกลับ JSON ได้ กรุณาตรวจสอบการตั้งค่า Who has access: Anyone', 'error');
+                showToast('ทดสอบไม่สำเร็จ ตรวจสอบ URL และสิทธิ์ Deploy เป็น Web App', 'error');
             }
         }
 
         async function syncFromGoogleSheets(silent = false) {
             if (!appState.gasWebAppUrl) return;
+            if (!appState.apiKey) {
+                if (!silent) showToast('กรุณากำหนด Admin API Key ในหน้าตั้งค่าระบบก่อนดึงข้อมูล', 'error');
+                return;
+            }
             try {
-                const res = await fetch(`${appState.gasWebAppUrl}?action=GET_ALL`);
+                const res = await fetch(gasEndpoint('GET_ALL', { key: appState.apiKey }));
                 const data = await res.json();
+                if (!res.ok || data.status !== 'OK') throw new Error(data.message || 'Unauthorized');
                 if (Array.isArray(data.applicants)) {
                     appState.applicants = data.applicants.map(item => ({
                         ...item,
-                        scores: typeof item.scores === 'string'
-                            ? (() => { try { return JSON.parse(item.scores); } catch (e) { return { thai: 0, math: 0, science: 0, english: 0, social: 0 }; } })()
-                            : (item.scores || { thai: 0, math: 0, science: 0, english: 0, social: 0 }),
-                        selectedAwards: typeof item.selectedAwards === 'string'
-                            ? (() => { try { return JSON.parse(item.selectedAwards); } catch (e) { return []; } })()
-                            : (Array.isArray(item.selectedAwards) ? item.selectedAwards : [])
+                        scores: typeof item.scores === 'string' ? (() => { try { return JSON.parse(item.scores); } catch (e) { return {}; } })() : (item.scores || {}),
+                        selectedAwards: typeof item.selectedAwards === 'string' ? (() => { try { return JSON.parse(item.selectedAwards); } catch (e) { return []; } })() : (Array.isArray(item.selectedAwards) ? item.selectedAwards : [])
                     }));
+                    appState.evaluations = Array.isArray(data.evaluations) ? data.evaluations : appState.evaluations;
                     saveAppState();
                     renderHomeSchoolStats();
                     if (isAdminAuthenticated) renderAdminDashboardAll();
                     const badge = document.getElementById('gas-last-sync-badge');
-                    if (badge) badge.textContent = `ซิงก์ล่าสุด: ${getThaiDateTimeNow()}`;
+                    if (badge) badge.textContent = `ดึงข้อมูลล่าสุด: ${getThaiDateTimeNow()}`;
                     if (!silent) showToast(`ดึงข้อมูลจาก Google Sheets สำเร็จ (${data.applicants.length} รายการ)`, 'success');
                 }
             } catch (err) {
-                if (!silent) showToast('ดึงข้อมูลไม่สำเร็จ กรุณาตรวจสอบ Web App URL', 'error');
+                console.error(err);
+                if (!silent) showToast('ดึงข้อมูลไม่สำเร็จ ตรวจสอบ Admin API Key และสิทธิ์การเข้าถึง', 'error');
             }
         }
 
-        function pullAllFromGas() {
-            syncFromGoogleSheets(false);
-        }
+        function pullAllFromGas() { syncFromGoogleSheets(false); }
 
         async function syncAllToGas() {
-            if (!appState.gasWebAppUrl) {
-                showToast('กรุณากรอก Google Apps Script Web App URL ก่อน', 'error');
-                return;
-            }
+            if (!appState.gasWebAppUrl) { showToast('กรุณากรอก Google Apps Script Web App URL ก่อน', 'error'); return; }
+            if (!appState.apiKey) { showToast('กรุณากำหนด Admin API Key ในหน้าตั้งค่าระบบก่อน', 'error'); return; }
             try {
                 showToast('กำลังส่งข้อมูลขึ้น Google Sheets & Drive...', 'info');
                 await fetch(appState.gasWebAppUrl, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'SYNC_ALL',
-                        applicants: appState.applicants,
-                        evaluations: appState.evaluations
-                    })
+                    method: 'POST', mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'SYNC_ALL', key: appState.apiKey, applicants: appState.applicants, evaluations: appState.evaluations })
                 });
                 const badge = document.getElementById('gas-last-sync-badge');
-                if (badge) badge.textContent = `ซิงก์ล่าสุด: ${getThaiDateTimeNow()}`;
-                showToast('ส่งข้อมูลขึ้น Google Sheets & Drive เรียบร้อยแล้ว', 'success');
-            } catch (err) {
-                showToast('เกิดข้อผิดพลาดในการส่งข้อมูล', 'error');
-            }
+                if (badge) badge.textContent = `ส่งคำขอซิงก์: ${getThaiDateTimeNow()}`;
+                showToast('ส่งคำขอซิงก์แล้ว แต่เบราว์เซอร์ยังยืนยันผลบันทึกจาก Google ไม่ได้', 'info');
+            } catch (err) { showToast('ส่งข้อมูลไม่สำเร็จ', 'error'); }
         }
 
         async function syncTwoWayWithGas() {
             await syncAllToGas();
-            setTimeout(() => syncFromGoogleSheets(false), 1200);
+            // A short delay is only a convenience; the POST response is opaque in no-cors mode.
+            setTimeout(() => syncFromGoogleSheets(false), 1800);
         }
 
         function populateGasCodeBlock() {
@@ -4816,7 +4827,8 @@
             setVal('set-accountNumber', cfg.accountNumber);
             setVal('set-applicationFee', cfg.applicationFee);
             setVal('set-accountName', cfg.accountName);
-            setVal('set-adminPassword', appState.adminPassword || 'suthim12026');
+            setVal('set-adminPassword', appState.adminPassword || 'CHANGE_THIS_ADMIN_PASSWORD');
+            setVal('set-apiKey', appState.apiKey || '');
 
             tempSettingsQrUrl = null;
             const box = document.getElementById('set-qr-preview-box');
@@ -4863,6 +4875,7 @@
             };
             const newPw = document.getElementById('set-adminPassword')?.value.trim();
             if (newPw) appState.adminPassword = newPw;
+            appState.apiKey = document.getElementById('set-apiKey')?.value.trim() || appState.apiKey || '';
 
             saveAppState();
             renderPaymentConfigUI();
