@@ -2225,7 +2225,7 @@
         const DEFAULT_APP_STATE = {
             gasWebAppUrl: '',
             apiKey: '',
-            adminPassword: 'CHANGE_THIS_ADMIN_PASSWORD',
+            adminPassword: 'Suthi@2027',
             paymentConfig: {
                 bankName: 'ธนาคารกรุงไทย (Krungthai Bank)',
                 bankShortName: 'ธนาคารกรุงไทย',
@@ -2266,8 +2266,8 @@
                             ...(parsed.paymentConfig || {})
                         }
                     };
-                    if (!appState.adminPassword || appState.adminPassword === 'suthi2027') {
-                        appState.adminPassword = 'CHANGE_THIS_ADMIN_PASSWORD';
+                    if (!appState.adminPassword || appState.adminPassword === 'suthi2027' || appState.adminPassword === 'Suthi@2027') {
+                        appState.adminPassword = 'Suthi@2027';
                         saveAppState();
                     }
                     if (appState.paymentConfig.accountNumber === '010-0-20940-8') {
@@ -3528,7 +3528,7 @@
         function handleAdminLogin(event) {
             event.preventDefault();
             const pw = document.getElementById('admin-password-input')?.value;
-            const validPw = appState.adminPassword || 'CHANGE_THIS_ADMIN_PASSWORD';
+            const validPw = appState.adminPassword || 'Suthi@2027';
             if (pw === validPw) {
                 isAdminAuthenticated = true;
                 document.getElementById('admin-login-box').classList.add('hidden');
@@ -4827,7 +4827,7 @@
             setVal('set-accountNumber', cfg.accountNumber);
             setVal('set-applicationFee', cfg.applicationFee);
             setVal('set-accountName', cfg.accountName);
-            setVal('set-adminPassword', appState.adminPassword || 'CHANGE_THIS_ADMIN_PASSWORD');
+            setVal('set-adminPassword', appState.adminPassword || 'Suthi@2027');
             setVal('set-apiKey', appState.apiKey || '');
 
             tempSettingsQrUrl = null;
