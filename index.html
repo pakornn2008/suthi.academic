@@ -3,8 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>กลุ่มบริหารวิชาการ | โรงเรียนวัดสุทธิวราราม</title>
-  
+  <title>กลุ่มบริหารวิชาการ | โรงเรียนวัดสุทธิวราราม (Academic Affairs - Wat Suthiwararam School)</title>
+  <meta name="description" content="ศูนย์รวมบริการวิชาการออนไลน์ โรงเรียนวัดสุทธิวราราม ตรวจสอบผลการเรียน หลักสูตรสถานศึกษา ม.1–ม.6 ชั่วโมงจิตอาสา TCAS Verified ข่าวสารวิชาการ และสถิตินักเรียน">
+
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/png" href="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+  <link rel="apple-touch-icon" href="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+
+  <!-- Open Graph / LINE / Facebook Share Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="กลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม">
+  <meta property="og:title" content="กลุ่มบริหารวิชาการ | โรงเรียนวัดสุทธิวราราม">
+  <meta property="og:description" content="แพลตฟอร์มวิชาการครบวงจร ตรวจเกรดออนไลน์ 18 กลุ่มการเรียน ม.1–ม.6 ชั่วโมงจิตอาสา TCAS Verified และบริการสำหรับครูและนักเรียน">
+  <meta property="og:url" content="https://suthi.ac.th/department/academic/">
+  <meta property="og:image" content="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="กลุ่มบริหารวิชาการ | โรงเรียนวัดสุทธิวราราม">
+  <meta name="twitter:description" content="ศูนย์รวมบริการวิชาการออนไลน์ ตรวจเกรด หลักสูตร ม.1–ม.6 และสารสนเทศโรงเรียนวัดสุทธิวราราม">
+  <meta name="twitter:image" content="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png">
+
   <!-- Google Fonts: IBM Plex Sans Thai & Prompt -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,14 +157,14 @@
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
       list-style: none;
     }
 
     .nav-link {
       text-decoration: none;
       color: var(--text-main);
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 500;
       padding: 6px 2px;
       position: relative;
@@ -1115,6 +1135,194 @@
     .service-link-label { font-size: 0.85rem; font-weight: 600; color: var(--chula-pink); display: inline-flex; align-items: center; gap: 6px; }
 
     /* =================================================================
+       ORGANIZATION STRUCTURE & DIRECTORY (ทำเนียบผู้บริหารและหัวหน้างาน)
+       ================================================================= */
+    .exec-hero-card {
+      background: linear-gradient(135deg, #141416 0%, #261620 60%, #581838 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 16px 34px rgba(20, 20, 22, 0.12);
+    }
+
+    .exec-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .exec-avatar-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--chula-pink) 0%, #F472B6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(222, 92, 142, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .exec-role-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(222, 92, 142, 0.25);
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #FBCFE8;
+      margin-bottom: 6px;
+    }
+
+    .exec-name {
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .exec-sub-info {
+      font-size: 0.88rem;
+      color: #D1D5DB;
+      margin-top: 4px;
+    }
+
+    .exec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .exec-glass-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .exec-glass-link:hover {
+      background: var(--chula-pink);
+      border-color: var(--chula-pink);
+    }
+
+    .org-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: 18px;
+    }
+
+    .org-person-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: all 0.25s ease;
+    }
+
+    .org-person-card:hover {
+      border-color: var(--chula-pink);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .org-card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .org-mini-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--chula-pink-soft);
+      color: var(--chula-pink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .org-mini-avatar.green {
+      background: var(--suthi-green-soft);
+      color: var(--suthi-green);
+    }
+
+    .org-dept-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--chula-pink);
+      margin-bottom: 2px;
+    }
+
+    .org-dept-label.green { color: var(--suthi-green); }
+
+    .org-person-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .org-duties {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .org-contact-foot {
+      padding-top: 10px;
+      border-top: 1px solid #F3F4F6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .org-contact-foot a {
+      color: var(--chula-pink-dark);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .org-contact-foot a:hover { text-decoration: underline; }
+
+    /* =================================================================
        STUDENT STATISTICS SPOTLIGHT & DASHBOARD (DMC SHEET FORMAT)
        ================================================================= */
     .stats-shell {
@@ -1310,6 +1518,217 @@
       vertical-align: middle;
     }
 
+    /* =================================================================
+       FAQ ACCORDION SECTION (คำถามที่พบบ่อย)
+       ================================================================= */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .faq-item.open {
+      border-color: var(--chula-pink);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-q-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-q-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--chula-pink-soft);
+      color: var(--chula-pink-dark);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .faq-q-badge.green {
+      background: var(--suthi-green-soft);
+      color: var(--suthi-green);
+    }
+
+    .faq-chevron {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-gray);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.2s, color 0.2s;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--chula-pink);
+      color: #FFFFFF;
+    }
+
+    .faq-answer-panel {
+      display: none;
+      padding: 0 22px 20px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      line-height: 1.7;
+      border-top: 1px solid #F3F4F6;
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-answer-panel { display: block; }
+
+    /* =================================================================
+       FLOATING QUICK CONTACT & BACK TO TOP WIDGET
+       ================================================================= */
+    .floating-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 1500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .back-to-top-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--bg-white);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    .back-to-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top-btn:hover {
+      background: var(--text-main);
+      color: #FFFFFF;
+      border-color: var(--text-main);
+    }
+
+    .quick-contact-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 12px;
+      min-width: 245px;
+      box-shadow: 0 18px 40px rgba(20, 20, 22, 0.18);
+    }
+
+    .quick-contact-menu.open { display: flex; }
+
+    .qc-menu-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 4px 10px 6px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .qc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .qc-link:hover { background: var(--bg-gray); }
+
+    .qc-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .quick-contact-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--chula-pink) 0%, var(--chula-pink-dark) 100%);
+      color: #FFFFFF;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(222, 92, 142, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-contact-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(222, 92, 142, 0.48);
+    }
+
     /* Modals (Article Reader + Photo Lightbox) */
     .modal-overlay {
       position: fixed;
@@ -1385,24 +1804,81 @@
       font-size: 0.95rem;
     }
 
-    /* Footer */
-    footer { background: #141416; color: #D1D5DB; padding: 56px 24px 28px; font-size: 0.9rem; }
-    .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 36px; padding-bottom: 36px; border-bottom: 1px solid #374151; }
+    /* Footer with Google Map & BTS Connection */
+    footer { background: #141416; color: #D1D5DB; padding: 56px 24px 32px; font-size: 0.9rem; }
+    .footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 0.85fr 0.85fr 1.25fr; gap: 32px; padding-bottom: 36px; border-bottom: 1px solid #374151; }
     .footer-title { color: #FFFFFF; font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; }
     .footer-list { list-style: none; }
     .footer-list li { margin-bottom: 8px; }
     .footer-list a { color: #9CA3AF; text-decoration: none; transition: color 0.2s; }
     .footer-list a:hover { color: var(--chula-pink); }
+
+    .footer-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #9CA3AF;
+      font-size: 0.86rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-contact-row i {
+      color: var(--chula-pink);
+      margin-top: 4px;
+      width: 16px;
+      flex-shrink: 0;
+    }
+
+    .footer-contact-row a {
+      color: #E5E7EB;
+      text-decoration: none;
+    }
+
+    .footer-contact-row a:hover { color: var(--chula-pink); }
+
+    .bts-access-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(45, 138, 104, 0.22);
+      border: 1px solid rgba(45, 138, 104, 0.45);
+      color: #6EE7B7;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .footer-map-box {
+      width: 100%;
+      height: 195px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #374151;
+      background: #1F2937;
+    }
+
+    .footer-map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .footer-bottom { max-width: 1280px; margin: 22px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: #9CA3AF; }
 
     /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     @media (max-width: 1024px) {
       .hero-main-grid { grid-template-columns: 1fr; gap: 32px; }
       .hero-metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .spotlight-kpi-grid { grid-template-columns: 1fr; }
       .spotlight-grades-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .charts-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
     @media (max-width: 960px) {
@@ -1448,6 +1924,11 @@
       .latest-semester-spotlight { padding: 18px; }
       .spotlight-grades-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .pill-tabs .pill-tab-btn { width: 100%; justify-content: center; }
+      .faq-question-btn { padding: 16px; font-size: 0.95rem; }
+      .faq-q-left { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .floating-dock { right: 14px; bottom: 14px; }
+      .quick-contact-fab span { display: none; }
+      .quick-contact-fab { width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 1.2rem; }
       .footer-grid { grid-template-columns: 1fr; gap: 24px; }
     }
   </style>
@@ -1462,6 +1943,7 @@
         <a href="https://online.checkgrade-suthi.com/" target="_blank" rel="noopener"><i class="fa-solid fa-square-poll-vertical"></i> ตรวจเกรด</a>
         <a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener"><i class="fa-solid fa-hand-holding-heart"></i> จิตอาสา</a>
         <a href="https://suthiacademic.vercel.app/portal" target="_blank" rel="noopener"><i class="fa-solid fa-right-to-bracket"></i> Suthi Portal</a>
+        <a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> เว็บไซต์หลัก</a>
       </div>
     </div>
   </div>
@@ -1483,18 +1965,19 @@
       </button>
 
       <ul class="nav-menu" id="navMenu">
-        <li><a href="#news-section" class="nav-link" onclick="closeMobileMenu()">ข่าวสารและกิจกรรม</a></li>
+        <li><a href="#news-section" class="nav-link" onclick="closeMobileMenu()">ข่าวสาร</a></li>
         <li><a href="#gallery-section" class="nav-link" onclick="closeMobileMenu()">ภาพบรรยากาศ</a></li>
         <li><a href="#curriculum-section" class="nav-link" onclick="closeMobileMenu()">หลักสูตร ม.1–ม.6</a></li>
-        <li><a href="#student-services" class="nav-link" onclick="closeMobileMenu()">บริการนักเรียน</a></li>
-        <li><a href="#teacher-systems" class="nav-link" onclick="closeMobileMenu()">ระบบครู</a></li>
+        <li><a href="#student-services" class="nav-link" onclick="closeMobileMenu()">บริการวิชาการ</a></li>
+        <li><a href="#organization-section" class="nav-link" onclick="closeMobileMenu()">ทำเนียบวิชาการ</a></li>
         <li><a href="#student-stats" class="nav-link" onclick="closeMobileMenu()">สถิตินักเรียน</a></li>
+        <li><a href="#faq-section" class="nav-link" onclick="closeMobileMenu()">คำถามที่พบบ่อย</a></li>
       </ul>
     </div>
   </nav>
 
   <!-- Ultra-Modern Hero Header -->
-  <header class="hero-modern">
+  <header class="hero-modern" id="top">
     <div class="hero-wrapper">
       <div class="hero-main-grid">
         <div>
@@ -1520,7 +2003,7 @@
                 type="text"
                 id="heroQuickSearch"
                 class="hero-search-input"
-                placeholder="ค้นหาระบบบริการ ข่าวสาร หรือแผนการเรียน ม.1–ม.6..."
+                placeholder="ค้นหาระบบบริการ ข่าวสาร ทำเนียบหัวหน้างาน หรือแผนการเรียน..."
                 autocomplete="off"
               >
               <button type="button" class="hero-search-btn" onclick="triggerHeroSearch()">
@@ -1541,8 +2024,8 @@
             <a href="https://sites.google.com/suthi.ac.th/acad/tcasverified" target="_blank" rel="noopener" class="smart-chip">
               <i class="fa-solid fa-certificate" style="color:var(--suthi-green);"></i> TCAS Verified
             </a>
-            <a href="#student-stats" class="smart-chip">
-              <i class="fa-solid fa-chart-pie" style="color:#4B5563;"></i> สถิตินักเรียนล่าสุด
+            <a href="#organization-section" class="smart-chip">
+              <i class="fa-solid fa-sitemap" style="color:#4B5563;"></i> ทำเนียบหัวหน้างาน
             </a>
           </div>
         </div>
@@ -1928,8 +2411,240 @@
     </div>
   </section>
 
-  <!-- Section 6: สถิตินักเรียนแต่ละภาคเรียน -->
-  <section class="page-section bg-tinted" id="student-stats">
+  <!-- Section 6: โครงสร้างการบริหารและทำเนียบหัวหน้างาน (อ้างอิง suthi.ac.th/department/academic/) -->
+  <section class="page-section bg-tinted" id="organization-section">
+    <div class="section-inner">
+      <div class="section-top-bar">
+        <div>
+          <h2 class="section-heading">โครงสร้างการบริหารและทำเนียบหัวหน้างาน</h2>
+          <p class="section-sub">ผู้บริหารและหัวหน้างานย่อยกลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม (อ้างอิงข้อมูลจาก www.suthi.ac.th)</p>
+        </div>
+        <a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener" class="btn-pill-outline">
+          ดูทำเนียบบุคลากรฉบับเต็ม <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <!-- Deputy Director Spotlight Card -->
+      <div class="exec-hero-card">
+        <div class="exec-profile-left">
+          <div class="exec-avatar-ring" aria-hidden="true">ย.ร.</div>
+          <div>
+            <div class="exec-role-badge">
+              <i class="fa-solid fa-award"></i> รองผู้อำนวยการกลุ่มบริหารวิชาการ
+            </div>
+            <h3 class="exec-name">นางสาวเยาวดี รูปพรม</h3>
+            <div class="exec-sub-info">ตำแหน่ง รองผู้อำนวยการสถานศึกษา • วิทยฐานะ รองผู้อำนวยการชำนาญการพิเศษ</div>
+          </div>
+        </div>
+        <div class="exec-actions">
+          <a href="mailto:yaowadi_r@suthi.ac.th" class="exec-glass-link">
+            <i class="fa-regular fa-envelope"></i> yaowadi_r@suthi.ac.th
+          </a>
+          <a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener" class="exec-glass-link">
+            <i class="fa-solid fa-id-card"></i> ข้อมูลบุคลากรบน suthi.ac.th
+          </a>
+        </div>
+      </div>
+
+      <!-- Organizational Filter Tabs -->
+      <div class="pill-tabs" role="tablist">
+        <button type="button" class="pill-tab-btn active" onclick="switchOrgTab('assistants', this)">
+          ผู้ช่วยรองผู้อำนวยการ & งานหลัก
+        </button>
+        <button type="button" class="pill-tab-btn" onclick="switchOrgTab('subdepts', this)">
+          ทำเนียบหัวหน้างานย่อยทั้งหมด (12 งาน)
+        </button>
+      </div>
+
+      <!-- Tab 1: Assistant Deputy Directors & Core Units -->
+      <div id="org-panel-assistants" class="curriculum-panel active">
+        <div class="org-grid">
+          <div class="org-person-card">
+            <div>
+              <div class="org-card-top">
+                <div class="org-mini-avatar"><i class="fa-solid fa-book-open"></i></div>
+                <div>
+                  <div class="org-dept-label">ผู้ช่วยรองผู้อำนวยการกลุ่มบริหารวิชาการ 1</div>
+                  <h3 class="org-person-name">นางธมลวรรณ หลิมวงศ์</h3>
+                </div>
+              </div>
+              <p class="org-duties">
+                กำกับดูแล <strong>งานพัฒนาหลักสูตรสถานศึกษา</strong> (หัวหน้างาน: นางสาวเสาวรภย์ แสงอรุณ) และ <strong>งานรับนักเรียน</strong> ม.1 และ ม.4
+              </p>
+            </div>
+            <div class="org-contact-foot">
+              <span><i class="fa-solid fa-layer-group"></i> หลักสูตร & รับนักเรียน</span>
+              <a href="mailto:thamonwan_l@suthi.ac.th"><i class="fa-regular fa-envelope"></i> ติดต่ออีเมล</a>
+            </div>
+          </div>
+
+          <div class="org-person-card">
+            <div>
+              <div class="org-card-top">
+                <div class="org-mini-avatar green"><i class="fa-solid fa-microscope"></i></div>
+                <div>
+                  <div class="org-dept-label green">ผู้ช่วยรองผู้อำนวยการกลุ่มบริหารวิชาการ 2</div>
+                  <h3 class="org-person-name">กลุ่มงานนิเทศและห้องเรียนพิเศษ</h3>
+                </div>
+              </div>
+              <p class="org-duties">
+                กำกับดูแล <strong>งานนิเทศการศึกษา</strong> และ <strong>งานโครงการห้องเรียนพิเศษ</strong> (Gifted / Intensive Programs)
+              </p>
+            </div>
+            <div class="org-contact-foot">
+              <span><i class="fa-solid fa-flask"></i> นิเทศ & ห้องเรียนพิเศษ</span>
+              <a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener">รายละเอียด <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="org-person-card">
+            <div>
+              <div class="org-card-top">
+                <div class="org-mini-avatar"><i class="fa-solid fa-file-signature"></i></div>
+                <div>
+                  <div class="org-dept-label">ผู้ช่วยรองผู้อำนวยการกลุ่มบริหารวิชาการ 3</div>
+                  <h3 class="org-person-name">นายลำพูล คงทวี</h3>
+                </div>
+              </div>
+              <p class="org-duties">
+                กำกับดูแล <strong>งานทะเบียนวัดผล</strong> (นายทะเบียน: นางสาวสิรินภา ปั้นตระกูล) และ <strong>งานบริการและประสานความร่วมมือกับองค์กรอื่น</strong>
+              </p>
+            </div>
+            <div class="org-contact-foot">
+              <span><i class="fa-solid fa-award"></i> ทะเบียน & วัดผล</span>
+              <a href="https://online.checkgrade-suthi.com/" target="_blank" rel="noopener">ระบบตรวจเกรด <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="org-person-card">
+            <div>
+              <div class="org-card-top">
+                <div class="org-mini-avatar green"><i class="fa-solid fa-laptop-file"></i></div>
+                <div>
+                  <div class="org-dept-label green">ผู้ช่วยรองผู้อำนวยการกลุ่มบริหารวิชาการ 4</div>
+                  <h3 class="org-person-name">นางสาวเพ็ญพิทยา ทองรัตน์แก้ว</h3>
+                </div>
+              </div>
+              <p class="org-duties">
+                กำกับดูแลงานส่งเสริมวิชาการ นวัตกรรมเทคโนโลยีทางการศึกษา และระบบสารสนเทศกลุ่มบริหารวิชาการ
+              </p>
+            </div>
+            <div class="org-contact-foot">
+              <span><i class="fa-solid fa-microchip"></i> ส่งเสริมวิชาการ</span>
+              <a href="mailto:penpitthaya_t@suthi.ac.th"><i class="fa-regular fa-envelope"></i> ติดต่ออีเมล</a>
+            </div>
+          </div>
+
+          <div class="org-person-card">
+            <div>
+              <div class="org-card-top">
+                <div class="org-mini-avatar"><i class="fa-solid fa-compass"></i></div>
+                <div>
+                  <div class="org-dept-label">งานแนะแนวและศึกษาต่อ (TCAS)</div>
+                  <h3 class="org-person-name">นางสาวอัญชุรี ธาตุวิสัย</h3>
+                </div>
+              </div>
+              <p class="org-duties">
+                หัวหน้างานแนะแนว ให้คำปรึกษาเส้นทางการเรียนต่อระดับอุดมศึกษา ระบบ TCAS Verified และทุนการศึกษา
+              </p>
+            </div>
+            <div class="org-contact-foot">
+              <span><i class="fa-solid fa-graduation-cap"></i> กิจกรรมแนะแนว</span>
+              <a href="mailto:unchuree_t@suthi.ac.th"><i class="fa-regular fa-envelope"></i> ติดต่อแนะแนว</a>
+            </div>
+          </div>
+
+          <div class="org-person-card">
+            <div>
+              <div class="org-card-top">
+                <div class="org-mini-avatar green"><i class="fa-solid fa-book-bookmark"></i></div>
+                <div>
+                  <div class="org-dept-label green">งานห้องสมุด & ประชาสัมพันธ์วิชาการ</div>
+                  <h3 class="org-person-name">นายศรันพงศ์ บุญเตปิณ</h3>
+                </div>
+              </div>
+              <p class="org-duties">
+                หัวหน้างานห้องสมุดและแหล่งเรียนรู้ พร้อมดูแลงานประชาสัมพันธ์ข่าวสารและกิจกรรมกลุ่มบริหารวิชาการ
+              </p>
+            </div>
+            <div class="org-contact-foot">
+              <span><i class="fa-solid fa-bullhorn"></i> ห้องสมุด & สื่อสาร</span>
+              <a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener">ข้อมูลงาน <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: All 12 Sub-Department Heads -->
+      <div id="org-panel-subdepts" class="curriculum-panel">
+        <div class="org-grid">
+          <div class="org-person-card">
+            <div class="org-dept-label">งานพัฒนาหลักสูตรสถานศึกษา</div>
+            <h3 class="org-person-name">นางสาวเสาวรภย์ แสงอรุณ</h3>
+            <p class="org-duties" style="margin-top:6px;">พัฒนาและปรับปรุงหลักสูตรสถานศึกษา ม.1–ม.6 และโครงสร้างรายวิชาทั้ง 8 กลุ่มสาระการเรียนรู้</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label green">งานทะเบียนนักเรียน (นายทะเบียน)</div>
+            <h3 class="org-person-name">นางสาวสิรินภา ปั้นตระกูล</h3>
+            <p class="org-duties" style="margin-top:6px;">จัดทำเอกสารหลักฐานทางการศึกษา ปพ.1, ปพ.7 ทะเบียนประวัติและการย้ายเข้า-ออกนักเรียน</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label">งานสำนักงานวิชาการและจัดหนังสือเรียน</div>
+            <h3 class="org-person-name">นางศิรินภา ศิริราช</h3>
+            <p class="org-duties" style="margin-top:6px;">บริหารงานธุรการสำนักงานกลุ่มบริหารวิชาการ และการจัดสรรหนังสือเรียนตามนโยบายเรียนฟรี</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label green">งานแนะแนว</div>
+            <h3 class="org-person-name">นางสาวอัญชุรี ธาตุวิสัย</h3>
+            <p class="org-duties" style="margin-top:6px;">บริการแนะแนวการศึกษาต่อ TCAS อาชีพ ทุนการศึกษา และการรับรองผลงาน TCAS Verified</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label">งานห้องสมุด & งานประชาสัมพันธ์วิชาการ</div>
+            <h3 class="org-person-name">นายศรันพงศ์ บุญเตปิณ</h3>
+            <p class="org-duties" style="margin-top:6px;">บริการสืบค้นทรัพยากรห้องสมุด ส่งเสริมการอ่าน และประชาสัมพันธ์กิจกรรมวิชาการ</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label green">งานสารสนเทศกลุ่มบริหารวิชาการ</div>
+            <h3 class="org-person-name">นายบัณฑิต ปาริฉัตรกานน</h3>
+            <p class="org-duties" style="margin-top:6px;">จัดเก็บและวิเคราะห์ข้อมูลสารสนเทศทางการศึกษา สถิตินักเรียน และระบบฐานข้อมูลวิชาการ</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label">งานพัฒนาสื่อนวัตกรรมเทคโนโลยี</div>
+            <h3 class="org-person-name">นางสาวศริญญา เขื่อนแก้ว</h3>
+            <p class="org-duties" style="margin-top:6px;">ส่งเสริมการผลิตและใช้สื่อนวัตกรรมดิจิทัลในการจัดการเรียนการสอน</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label green">งานวิจัยเพื่อพัฒนาคุณภาพการศึกษา</div>
+            <h3 class="org-person-name">นางสาวเบญจมาศ แดงสิน</h3>
+            <p class="org-duties" style="margin-top:6px;">ส่งเสริมการทำวิจัยในชั้นเรียนของครูเพื่อยกระดับผลสัมฤทธิ์ทางการเรียน</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label">งานชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC)</div>
+            <h3 class="org-person-name">นางสาวอรณี ขวัญตา</h3>
+            <p class="org-duties" style="margin-top:6px;">ขับเคลื่อนกระบวนการ PLC แลกเปลี่ยนเรียนรู้และพัฒนาเทคนิคการสอนร่วมกัน</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label green">งานพัฒนาศักยภาพนักเรียนและความสามารถพิเศษ</div>
+            <h3 class="org-person-name">นายสุรเดช ข่าทิพย์พาที</h3>
+            <p class="org-duties" style="margin-top:6px;">ส่งเสริมนักเรียนเข้าร่วมแข่งขันทักษะวิชาการ โอลิมปิกวิชาการ สอวน. และเวทีระดับชาติ</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label">งานแผนงานกลุ่มบริหารวิชาการ</div>
+            <h3 class="org-person-name">นางสาวการดา พาหา</h3>
+            <p class="org-duties" style="margin-top:6px;">จัดทำแผนปฏิบัติการ โครงการ และติดตามประเมินผลการดำเนินงานกลุ่มบริหารวิชาการ</p>
+          </div>
+          <div class="org-person-card">
+            <div class="org-dept-label green">งานควบคุมภายในและพัฒนาบุคลากรวิชาการ</div>
+            <h3 class="org-person-name">นางสาวจีระพันธ์ บุษดาดำ</h3>
+            <p class="org-duties" style="margin-top:6px;">ดูแลระบบการควบคุมภายในและการอบรมพัฒนาสมรรถนะครูและบุคลากรสายวิชาการ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: สถิตินักเรียนแต่ละภาคเรียน -->
+  <section class="page-section" id="student-stats">
     <div class="section-inner">
       <div class="section-top-bar">
         <div>
@@ -2036,6 +2751,134 @@
     </div>
   </section>
 
+  <!-- Section 8: คำถามที่พบบ่อย (FAQ Accordion) -->
+  <section class="page-section bg-tinted" id="faq-section">
+    <div class="section-inner">
+      <div class="section-top-bar" style="max-width:960px; margin:0 auto 24px;">
+        <div>
+          <h2 class="section-heading">คำถามที่พบบ่อย (FAQ)</h2>
+          <p class="section-sub">รวมข้อสงสัยยอดฮิตเกี่ยวกับระบบตรวจเกรด เอกสารทางการศึกษา กิจกรรมจิตอาสา และการติดต่อกลุ่มบริหารวิชาการ</p>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faqAccordionList">
+        <div class="faq-item open">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <div class="faq-q-left">
+              <span class="faq-q-badge">ระบบตรวจเกรด</span>
+              <span>ลืมรหัสผ่านระบบตรวจสอบผลการเรียนออนไลน์ (CheckGrade) ต้องติดต่อที่ไหน?</span>
+            </div>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-panel">
+            นักเรียนสามารถใช้เลขประจำตัวนักเรียนในการเข้าสู่ระบบ หากลืมรหัสผ่านหรือข้อมูลไม่ถูกต้อง ให้ติดต่อแจ้งครูที่ปรึกษาประจำชั้น หรือติดต่อเจ้าหน้าที่ <strong>งานทะเบียนวัดผล กลุ่มบริหารวิชาการ</strong> ในวันและเวลาราชการ (08.00 – 16.30 น.) เพื่อรีเซ็ตรหัสผ่านให้ใหม่
+            <div style="margin-top:10px;">
+              <a href="https://online.checkgrade-suthi.com/" target="_blank" rel="noopener" style="color:var(--chula-pink-dark); font-weight:600; text-decoration:none;">
+                เข้าสู่ระบบตรวจสอบผลการเรียนออนไลน์ <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <div class="faq-q-left">
+              <span class="faq-q-badge green">งานทะเบียน</span>
+              <span>การขอใบรับรองผลการเรียน (ปพ.1) และใบรับรองความเป็นนักเรียน (ปพ.7) ใช้เวลากี่วันทำการ?</span>
+            </div>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-panel">
+            นักเรียนสามารถยื่นคำร้องขอเอกสารได้ที่ <strong>ห้องงานทะเบียน กลุ่มบริหารวิชาการ</strong> โดยเตรียมรูปถ่ายชุดนักเรียนขนาด 1.5 นิ้ว จำนวน 2 รูป (สำหรับ ปพ.1) ใช้เวลาดำเนินการประมาณ <strong>1–3 วันทำการ</strong> นับจากวันที่ยื่นคำร้องครบถ้วน
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <div class="faq-q-left">
+              <span class="faq-q-badge">จิตอาสา & TCAS</span>
+              <span>เกณฑ์การนับชั่วโมงกิจกรรมจิตอาสา และขั้นตอนการยื่น TCAS Verified เป็นอย่างไร?</span>
+            </div>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-panel">
+            นักเรียนต้องเข้าร่วมกิจกรรมเพื่อสังคมและสาธารณประโยชน์ตามเกณฑ์โครงสร้างหลักสูตรของแต่ละระดับชั้น โดยสามารถตรวจสอบยอดชั่วโมงสะสมได้ผ่านระบบออนไลน์ ส่วนนักเรียนชั้น ม.6 ที่ต้องการรับรองเกียรติบัตรหรือผลงานสำหรับยื่นพอร์ตโฟลิโอเข้ามหาวิทยาลัย สามารถอัปโหลดหลักฐานผ่านระบบ <strong>TCAS Verified</strong> ได้ตลอดปีการศึกษา
+            <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:16px;">
+              <a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener" style="color:var(--suthi-green); font-weight:600; text-decoration:none;">
+                เช็กชั่วโมงจิตอาสา <i class="fa-solid fa-arrow-right"></i>
+              </a>
+              <a href="https://sites.google.com/suthi.ac.th/acad/tcasverified" target="_blank" rel="noopener" style="color:var(--chula-pink-dark); font-weight:600; text-decoration:none;">
+                ระบบ TCAS Verified <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <div class="faq-q-left">
+              <span class="faq-q-badge green">วัดผลและประเมินผล</span>
+              <span>หากมีผลการเรียน "0", "ร" หรือ "มส" มีขั้นตอนการติดต่อขอสอบแก้ตัวอย่างไร?</span>
+            </div>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-panel">
+            ให้นักเรียนตรวจสอบรายวิชาที่ติด <strong>"0", "ร" หรือ "มส"</strong> จากระบบตรวจเกรด จากนั้นติดต่อครูผู้สอนประจำวิชานั้นโดยตรงเพื่อรับภาระงานซ่อมเสริมหรือนัดหมายวันสอบแก้ตัวตามปฏิทินกำหนดการซ่อมเสริมของกลุ่มบริหารวิชาการในแต่ละภาคเรียน
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question-btn" onclick="toggleFaq(this)">
+            <div class="faq-q-left">
+              <span class="faq-q-badge">การเดินทางและติดต่อ</span>
+              <span>ผู้ปกครองสามารถเดินทางมาติดต่อกลุ่มบริหารวิชาการได้อย่างไร และเปิดทำการเวลาใด?</span>
+            </div>
+            <span class="faq-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+          </button>
+          <div class="faq-answer-panel">
+            กลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม เปิดให้บริการวันจันทร์ – วันศุกร์ เวลา <strong>08.00 – 16.30 น.</strong> เดินทางสะดวกด้วยรถไฟฟ้า <strong>BTS สถานีสะพานตากสิน</strong> (เดินต่อประมาณ 5–7 นาทีบนถนนเจริญกรุง) หรือเรือด่วนเจ้าพระยาลงท่าเรือสาทร โทรศัพท์สอบถามได้ที่ <strong>02-211-4192</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Quick Contact & Back to Top Dock -->
+  <div class="floating-dock">
+    <button type="button" class="back-to-top-btn" id="backToTopBtn" onclick="scrollToTop()" aria-label="เลื่อนกลับด้านบน" title="เลื่อนกลับด้านบน">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="quick-contact-menu" id="quickContactMenu">
+      <div class="qc-menu-title">ติดต่อด่วน • กลุ่มบริหารวิชาการ</div>
+      <a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener" class="qc-link">
+        <span class="qc-icon" style="background:#DE5C8E;"><i class="fa-solid fa-globe"></i></span>
+        <span>เว็บไซต์วิชาการ suthi.ac.th</span>
+      </a>
+      <a href="https://suthi.ac.th/" target="_blank" rel="noopener" class="qc-link">
+        <span class="qc-icon" style="background:#1877F2;"><i class="fa-brands fa-facebook-f"></i></span>
+        <span>ข่าวสาร & เพจโรงเรียน</span>
+      </a>
+      <a href="tel:022114192" class="qc-link">
+        <span class="qc-icon" style="background:#2D8A68;"><i class="fa-solid fa-phone"></i></span>
+        <span>โทร 02-211-4192</span>
+      </a>
+      <a href="mailto:sarabun@suthi.ac.th" class="qc-link">
+        <span class="qc-icon" style="background:#141416;"><i class="fa-regular fa-envelope"></i></span>
+        <span>อีเมล sarabun@suthi.ac.th</span>
+      </a>
+      <a href="#footer-contact-map" class="qc-link" onclick="toggleQuickContactMenu()">
+        <span class="qc-icon" style="background:#EA4335;"><i class="fa-solid fa-location-dot"></i></span>
+        <span>แผนที่ & BTS สะพานตากสิน</span>
+      </a>
+    </div>
+
+    <button type="button" class="quick-contact-fab" id="quickContactFab" onclick="toggleQuickContactMenu()" aria-label="ช่องทางติดต่อด่วน">
+      <i class="fa-solid fa-headset"></i>
+      <span>ติดต่อด่วน</span>
+    </button>
+  </div>
+
   <!-- Modal 1: Article Reader -->
   <div class="modal-overlay" id="articleReaderModal" onclick="if(event.target===this) closeArticleModal()">
     <div class="modal-box" id="articleReaderContent"></div>
@@ -2052,14 +2895,33 @@
     </div>
   </div>
 
-  <!-- Footer -->
-  <footer>
+  <!-- Footer with Official Contact Details & Google Map -->
+  <footer id="footer-contact-map">
     <div class="footer-grid">
       <div>
         <div class="footer-title">กลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม</div>
-        <p style="color:#9CA3AF; margin-bottom:10px;">252 ถนนเจริญกรุง แขวงยานนาวา เขตสาทร กรุงเทพมหานคร 10120</p>
-        <p style="color:#9CA3AF; font-size:0.85rem;">สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2</p>
+        <p style="color:#9CA3AF; margin-bottom:12px; font-size:0.86rem;">
+          สำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2<br>
+          สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน กระทรวงศึกษาธิการ
+        </p>
+        <div class="footer-contact-row">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>เลขที่ 252 ถนนเจริญกรุง แขวงยานนาวา เขตสาทร กรุงเทพมหานคร 10120</span>
+        </div>
+        <div class="footer-contact-row">
+          <i class="fa-solid fa-phone"></i>
+          <span>โทรศัพท์: <a href="tel:022114192">02-211-4192</a>, <a href="tel:022116709">02-211-6709</a>, <a href="tel:022110686">02-211-0686</a></span>
+        </div>
+        <div class="footer-contact-row">
+          <i class="fa-solid fa-fax"></i>
+          <span>โทรสาร: 02-212-4495</span>
+        </div>
+        <div class="footer-contact-row">
+          <i class="fa-regular fa-envelope"></i>
+          <span>อีเมล: <a href="mailto:sarabun@suthi.ac.th">sarabun@suthi.ac.th</a> • <a href="mailto:news@suthi.ac.th">news@suthi.ac.th</a></span>
+        </div>
       </div>
+
       <div>
         <div class="footer-title">บริการนักเรียน</div>
         <ul class="footer-list">
@@ -2067,21 +2929,40 @@
           <li><a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener">ตรวจสอบชั่วโมงจิตอาสา</a></li>
           <li><a href="https://sites.google.com/suthi.ac.th/acad/tcasverified" target="_blank" rel="noopener">TCAS Verified</a></li>
           <li><a href="#curriculum-video">วิดีโอแนะนำหลักสูตร ม.1–ม.6</a></li>
+          <li><a href="#faq-section">คำถามที่พบบ่อย (FAQ)</a></li>
         </ul>
       </div>
+
       <div>
-        <div class="footer-title">ระบบสำหรับครู</div>
+        <div class="footer-title">ระบบครู & ข้อมูลโรงเรียน</div>
         <ul class="footer-list">
           <li><a href="https://suthiacademic.vercel.app/doc" target="_blank" rel="noopener">ระบบผลิตเอกสารสื่อการสอน</a></li>
           <li><a href="https://suthiacademic.vercel.app/doctest" target="_blank" rel="noopener">ระบบอัดสำเนาแบบทดสอบ</a></li>
           <li><a href="https://suthiacademic.vercel.app/syllabus" target="_blank" rel="noopener">ประมวลรายวิชา (Syllabus)</a></li>
-          <li><a href="https://suthiacademic.vercel.app/pickuppaper" target="_blank" rel="noopener">ระบบควบคุมคลังวัสดุ</a></li>
+          <li><a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener">ทำเนียบกลุ่มบริหารวิชาการ</a></li>
+          <li><a href="https://suthi.ac.th/" target="_blank" rel="noopener">เว็บไซต์หลัก www.suthi.ac.th</a></li>
         </ul>
       </div>
+
+      <div>
+        <div class="footer-title">แผนที่เดินทาง (BTS สะพานตากสิน)</div>
+        <div class="bts-access-badge">
+          <i class="fa-solid fa-train-subway"></i> เชื่อมต่อ BTS สะพานตากสิน (เดิน 5 นาที) & ท่าเรือสาทร
+        </div>
+        <div class="footer-map-box">
+          <iframe
+            src="https://maps.google.com/maps?q=%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AA%E0%B8%B8%E0%B8%97%E0%B8%98%E0%B8%B4%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            title="แผนที่โรงเรียนวัดสุทธิวราราม เชื่อมต่อ BTS สะพานตากสิน"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
     </div>
+
     <div class="footer-bottom">
       <div>© 2026 กลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม (Wat Suthiwararam School)</div>
-      <div>Academic Affairs Digital Campus</div>
+      <div>Academic Affairs Digital Campus • www.suthi.ac.th</div>
     </div>
   </footer>
 
@@ -3075,10 +3956,13 @@
       { label: "ภาพบรรยากาศการเรียนรู้และพัฒนาศักยภาพ", tag: "แกลเลอรี", url: "#gallery-section" },
       { label: "หลักสูตร ม.ต้น (5 กลุ่มการเรียน) และ ม.ปลาย (13 กลุ่มการเรียน)", tag: "หลักสูตร", url: "#curriculum-section" },
       { label: "วิดีโอแนะนำหลักสูตรสถานศึกษา ม.1–ม.6", tag: "วิดีโอ", url: "#curriculum-video" },
+      { label: "โครงสร้างการบริหารและทำเนียบหัวหน้างาน (นางสาวเยาวดี รูปพรม)", tag: "ทำเนียบ", url: "#organization-section" },
       { label: "ระบบบริหารงานผลิตเอกสารสื่อการสอน", tag: "ครู", url: "https://suthiacademic.vercel.app/doc" },
       { label: "ระบบอัดสำเนาแบบทดสอบ (งานวัดผล)", tag: "ครู", url: "https://suthiacademic.vercel.app/doctest" },
       { label: "คลังประมวลรายวิชา (Syllabus) 8 กลุ่มสาระฯ", tag: "ครู", url: "https://suthiacademic.vercel.app/syllabus" },
-      { label: "สถิตินักเรียนแต่ละภาคเรียน", tag: "สถิติ", url: "#student-stats" }
+      { label: "สถิตินักเรียนแต่ละภาคเรียน", tag: "สถิติ", url: "#student-stats" },
+      { label: "คำถามที่พบบ่อย FAQ (ลืมรหัสตรวจเกรด / ขอ ปพ.1 / แก้ 0 ร มส)", tag: "FAQ", url: "#faq-section" },
+      { label: "แผนที่เดินทาง BTS สะพานตากสิน และเบอร์โทรศัพท์ติดต่อ", tag: "ติดต่อ", url: "#footer-contact-map" }
     ];
 
     const searchInput = document.getElementById("heroQuickSearch");
@@ -3131,7 +4015,7 @@
     function triggerHeroSearch() { if (!searchInput.value.trim()) searchInput.focus(); else renderSearchResults(searchInput.value); }
     document.addEventListener("click", e => { if (!e.target.closest(".hero-search-box")) searchDropdown.classList.remove("active"); });
 
-    // Mobile Navigation & Curriculum Tabs
+    // Mobile Navigation & Curriculum & Org Tabs
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
     const navMenu = document.getElementById("navMenu");
 
@@ -3148,17 +4032,61 @@
     }
 
     function switchCurriculum(level, btn) {
-      document.querySelectorAll(".pill-tab-btn").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".curriculum-panel").forEach(p => p.classList.remove("active"));
+      const section = document.getElementById("curriculum-section");
+      section.querySelectorAll(".pill-tab-btn").forEach(b => b.classList.remove("active"));
+      section.querySelectorAll(".curriculum-panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("panel-" + level).classList.add("active");
     }
+
+    function switchOrgTab(tabKey, btn) {
+      const section = document.getElementById("organization-section");
+      section.querySelectorAll(".pill-tab-btn").forEach(b => b.classList.remove("active"));
+      section.querySelectorAll(".curriculum-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("org-panel-" + tabKey).classList.add("active");
+    }
+
+    // FAQ Accordion
+    function toggleFaq(btn) {
+      const item = btn.closest(".faq-item");
+      const wasOpen = item.classList.contains("open");
+      document.querySelectorAll("#faqAccordionList .faq-item").forEach(el => el.classList.remove("open"));
+      if (!wasOpen) item.classList.add("open");
+    }
+
+    // Floating Quick Contact & Back to Top
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    const quickContactMenu = document.getElementById("quickContactMenu");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 360) {
+        backToTopBtn.classList.add("visible");
+      } else {
+        backToTopBtn.classList.remove("visible");
+      }
+    }, { passive: true });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleQuickContactMenu() {
+      quickContactMenu.classList.toggle("open");
+    }
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".floating-dock")) {
+        quickContactMenu.classList.remove("open");
+      }
+    });
 
     // Keyboard shortcuts for Lightbox & Modals
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeArticleModal();
         closePhotoLightbox();
+        quickContactMenu.classList.remove("open");
       } else if (document.getElementById("photoLightboxModal").classList.contains("active")) {
         if (e.key === "ArrowRight") { stepSlide(1); openPhotoLightbox(); }
         if (e.key === "ArrowLeft") { stepSlide(-1); openPhotoLightbox(); }
