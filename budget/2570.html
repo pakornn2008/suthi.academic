@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบงบประมาณ ปีงบประมาณ พ.ศ. 2570 - โรงเรียนวัดสุทธิวราราม</title>
+    <!-- Bootstrap 5 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- ฟ้อนต์หลัก (Google Sans) และฟ้อนต์รอง (Sarabun) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Sarabun:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-pink: #d81b60;
+            --primary-pink-light: #fce4ec;
+            --primary-navy: #1a237e;
+            --primary-navy-light: #e8eaf6;
+            --bg-body: #f5f7fb;
+            --font-primary: 'Google Sans', 'Sarabun', sans-serif;
+            --font-secondary: 'Sarabun', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            background-color: var(--bg-body);
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
+
+        /* ใช้ Google Sans สำหรับหัวข้อ, เมนู, ปุ่ม และตัวเลขสำคัญ */
+        h1, h2, h3, h4, h5, h6,
+        .navbar, .nav-link-top, .btn, .badge,
+        .kpi-value, .kpi-label, .table thead th,
+        .accordion-button, .modal-title, .form-label {
+            font-family: var(--font-primary);
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 2px 14px rgba(26, 35, 126, 0.07);
+            border-bottom: 3px solid var(--primary-pink);
+            padding: 0.65rem 0;
+        }
+        .nav-link-top {
+            color: #475569;
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+        .nav-link-top:hover {
+            background-color: var(--primary-pink-light);
+            color: var(--primary-pink);
+        }
+        .nav-link-top.active {
+            background-color: var(--primary-navy);
+            color: #ffffff !important;
+        }
+
+        /* KPI Cards */
+        .kpi-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+        }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        }
+        .kpi-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            flex-shrink: 0;
+        }
+        .kpi-value {
+            font-weight: 700;
+            font-size: 1.35rem;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        /* Cards & Tables */
+        .content-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            background: #ffffff;
+        }
+        .table thead th {
+            background-color: var(--primary-navy);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.84rem;
+            vertical-align: middle;
+            border-color: #283593;
+            white-space: nowrap;
+            padding: 0.65rem 0.5rem;
+        }
+        .table thead tr:nth-child(2) th {
+            background-color: #283593;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+        .table tbody td {
+            font-family: var(--font-secondary);
+            font-size: 0.92rem;
+            vertical-align: middle;
+            padding: 0.6rem 0.55rem;
+        }
+        .clickable-row {
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+        .clickable-row:hover {
+            background-color: #f8fafc !important;
+        }
+        .num-col {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .num-highlight {
+            font-family: var(--font-primary);
+            font-weight: 700;
+            color: var(--primary-navy);
+        }
+
+        /* Badges */
+        .badge-dept {
+            background-color: var(--primary-navy-light);
+            color: var(--primary-navy);
+            font-weight: 600;
+            font-size: 0.78rem;
+            padding: 0.35em 0.65em;
+            border-radius: 6px;
+        }
+        .badge-proj {
+            background-color: var(--primary-pink-light);
+            color: var(--primary-pink);
+            font-weight: 600;
+            font-size: 0.74rem;
+            padding: 0.25em 0.55em;
+            border-radius: 5px;
+        }
+
+        /* Quick Filter Chips */
+        .filter-chip {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #475569;
+            border-radius: 20px;
+            padding: 0.3rem 0.85rem;
+            font-size: 0.82rem;
+            font-family: var(--font-primary);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .filter-chip:hover {
+            border-color: var(--primary-pink);
+            color: var(--primary-pink);
+        }
+        .filter-chip.active {
+            background: var(--primary-pink);
+            border-color: var(--primary-pink);
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        /* Dept Cards */
+        .dept-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .dept-card:hover {
+            border-color: var(--primary-pink);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.1);
+        }
+
+        /* View Switching */
+        .section-view {
+            display: none;
+        }
+        .section-view.active {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print Styles */
+        @media print {
+            .navbar, .no-print, .btn, .filter-chip, input, select { display: none !important; }
+            body { background: #fff; font-size: 11pt; }
+            .content-card, .kpi-card { box-shadow: none !important; border: 1px solid #ddd !important; }
+            .table thead th { background-color: #1a237e !important; color: #fff !important; -webkit-print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar ตามแนวทางที่กำหนด -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" style="cursor: pointer;" onclick="resetHome()">
+                <img src="https://suthi.ac.th/wp-content/uploads/2022/07/SUTHIWARARAM_SCHOOL_LOGO-1-200x300.png" alt="Logo" style="height: 48px;" class="me-3">
+                <div>
+                    <div class="fw-bold fs-6" style="color: var(--primary-pink); line-height: 1.15;">โรงเรียนวัดสุทธิวราราม</div>
+                    <div class="small fw-semibold" style="color: var(--primary-navy); font-size: 0.78rem;">ระบบงบประมาณ ปีงบประมาณ พ.ศ. 2570</div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse" id="navbarMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-2 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link-top active" id="nav-home" onclick="resetHome()"><i class="bi bi-pie-chart me-1"></i> ภาพรวมงบประมาณ</a></li>
+                    <li class="nav-item"><a class="nav-link-top" id="nav-dept" onclick="changeMode('dept')"><i class="bi bi-building me-1"></i> แยกตามกลุ่มสาระ/งาน</a></li>
+                    <li class="nav-item"><a class="nav-link-top" id="nav-project" onclick="changeMode('project')"><i class="bi bi-folder2-open me-1"></i> แยกตามโครงการ</a></li>
+                </ul>
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link-top text-secondary border bg-light" id="nav-admin" onclick="changeMode('admin')"><i class="bi bi-shield-lock-fill me-1"></i> ผู้ดูแลระบบ</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container py-4">
+
+        <!-- ==================== VIEW 1: ภาพรวมงบประมาณ (HOME) ==================== -->
+        <div id="view-home" class="section-view active">
+            
+            <!-- Title & Action Buttons -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+                <div>
+                    <span class="badge badge-proj mb-1">กลุ่มบริหารวิชาการ • ปีงบประมาณ พ.ศ. 2570</span>
+                    <h4 class="fw-bold mb-1" style="color: var(--primary-navy);">สรุปการจัดสรรงบประมาณ แยกตามโครงการและหน่วยงาน</h4>
+                    <p class="text-muted small mb-0">แสดงข้อมูลครบทั้ง 13 หน่วยงาน/กลุ่มสาระการเรียนรู้ และ 9 โครงการหลัก (คลิกที่รายการเพื่อดูรายละเอียด)</p>
+                </div>
+                <div class="d-flex gap-2 no-print">
+                    <button class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="bi bi-printer me-1"></i> พิมพ์รายงาน</button>
+                    <button class="btn btn-success btn-sm" onclick="exportCSV()"><i class="bi bi-file-earmark-excel me-1"></i> ส่งออก CSV</button>
+                </div>
+            </div>
+
+            <!-- KPI Summary Cards (4 ใบหลัก) -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-xl-3">
+                    <div class="card kpi-card h-100 border-start border-4" style="border-color: var(--primary-pink) !important;">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="kpi-icon me-3" style="background: var(--primary-pink-light); color: var(--primary-pink);">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small kpi-label">งบประมาณจัดสรรทั้งสิ้น</div>
+                                <div class="kpi-value text-dark" id="kpi-total">0.00</div>
+                                <div class="text-muted mt-1" style="font-size: 0.78rem;" id="kpi-act-count">รวม 152 กิจกรรม</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card kpi-card h-100 border-start border-4 border-primary">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="kpi-icon bg-primary-subtle text-primary me-3">
+                                <i class="bi bi-bank2"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small kpi-label">งบอุดหนุนภาครัฐรวม</div>
+                                <div class="kpi-value text-primary" id="kpi-subsidy">0.00</div>
+                                <div class="text-muted mt-1" style="font-size: 0.76rem;" id="kpi-subsidy-sub">รายหัว 0 | เรียนฟรี 0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card kpi-card h-100 border-start border-4 border-success">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="kpi-icon bg-success-subtle text-success me-3">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small kpi-label">เงินรายได้สถานศึกษา</div>
+                                <div class="kpi-value text-success" id="kpi-income">0.00</div>
+                                <div class="text-muted mt-1" style="font-size: 0.76rem;" id="kpi-income-pct">คิดเป็น 0% ของงบทั้งหมด</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="card kpi-card h-100 border-start border-4 border-warning">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="kpi-icon bg-warning-subtle text-warning me-3">
+                                <i class="bi bi-piggy-bank"></i>
+                            </div>
+                            <div>
+                                <div class="text-muted small kpi-label">เงินเหลือจ่าย และงบอื่น ๆ</div>
+                                <div class="kpi-value text-dark" id="kpi-other">0.00</div>
+                                <div class="text-muted mt-1" style="font-size: 0.76rem;" id="kpi-other-sub">เหลือจ่าย 0 | อื่นๆ 0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แถบแสดงสัดส่วนงบประมาณรวม (Visual Stacked Progress Bar) -->
+            <div class="card content-card mb-4 p-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold small" style="color: var(--primary-navy);"><i class="bi bi-layers-half me-1"></i> สัดส่วนโครงสร้างแหล่งเงินงบประมาณ ปี 2570</span>
+                    <span class="small text-muted">100% = <strong id="bar-total-label">28,443,213</strong> บาท</span>
+                </div>
+                <div class="progress" style="height: 14px; border-radius: 8px;" id="budgetStackedBar"></div>
+                <div class="d-flex flex-wrap gap-3 mt-2 small text-muted" id="budgetBarLegend"></div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-7">
+                    <div class="card content-card h-100">
+                        <div class="card-header bg-white border-0 pt-3 pb-0">
+                            <h6 class="fw-bold mb-0" style="color: var(--primary-navy);"><i class="bi bi-bar-chart-fill me-2 text-danger"></i>เปรียบเทียบงบประมาณแยกตามหน่วยงาน / กลุ่มสาระฯ</h6>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="deptChart" height="145"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card content-card h-100">
+                        <div class="card-header bg-white border-0 pt-3 pb-0">
+                            <h6 class="fw-bold mb-0" style="color: var(--primary-navy);"><i class="bi bi-pie-chart-fill me-2 text-primary"></i>สัดส่วนงบประมาณแยกตามแหล่งเงิน</h6>
+                        </div>
+                        <div class="card-body d-flex align-items-center justify-content-center">
+                            <canvas id="sourceChart" height="190"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตารางสรุปภาพรวม 13 หน่วยงาน x 6 แหล่งเงิน (Collapsible Summary Matrix) -->
+            <div class="card content-card mb-4">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center" style="cursor: pointer;" data-bs-toggle="collapse" data-bs-target="#summaryMatrixCollapse">
+                    <div>
+                        <h6 class="fw-bold mb-0" style="color: var(--primary-navy);"><i class="bi bi-table me-2 text-primary"></i>ตารางสรุปยอดงบประมาณรวม แยกตามหน่วยงานและแหล่งเงิน (13 หน่วยงาน)</h6>
+                        <small class="text-muted">คลิกเพื่อย่อ/ขยายตารางสรุปภาพรวมรายหน่วยงาน</small>
+                    </div>
+                    <span class="badge bg-light text-dark border"><i class="bi bi-chevron-down"></i></span>
+                </div>
+                <div id="summaryMatrixCollapse" class="collapse show">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>หน่วยงาน / กลุ่มสาระฯ</th>
+                                    <th class="text-center">จำนวนกิจกรรม</th>
+                                    <th class="text-end">อุดหนุนรายหัว</th>
+                                    <th class="text-end">เรียนฟรี 15 ปี</th>
+                                    <th class="text-end">รายได้สถานศึกษา</th>
+                                    <th class="text-end">เหลือจ่าย (อุดหนุน)</th>
+                                    <th class="text-end">เหลือจ่าย (รายได้)</th>
+                                    <th class="text-end">งบอื่น ๆ</th>
+                                    <th class="text-end bg-dark">รวมทั้งสิ้น (บาท)</th>
+                                    <th class="text-end">สัดส่วน</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deptMatrixBody"></tbody>
+                            <tfoot class="table-light fw-bold" id="deptMatrixFoot"></tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตารางรายการกิจกรรมทั้งหมด + ตัวกรอง -->
+            <div class="card content-card">
+                <div class="card-header bg-white py-3">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <h6 class="fw-bold mb-0" style="color: var(--primary-navy);"><i class="bi bi-list-check me-2 text-danger"></i>รายละเอียดกิจกรรมและงบประมาณทั้งหมด</h6>
+                        <!-- Quick Filter Chips -->
+                        <div class="d-flex flex-wrap gap-1 no-print" id="quickChips">
+                            <span class="filter-chip active" onclick="setQuickMode('all', this)">ทั้งหมด</span>
+                            <span class="filter-chip" onclick="setQuickMode('hasBudget', this)">เฉพาะมีงบประมาณ (&gt; 0)</span>
+                            <span class="filter-chip" onclick="setQuickMode('top10', this)">Top 10 งบสูงสุด</span>
+                            <span class="filter-chip" onclick="setQuickMode('zeroBudget', this)">งบ 0 บาท / ยกเลิก</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 align-items-center no-print">
+                        <div class="col-lg-3">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                                <input type="text" id="searchInput" class="form-control" placeholder="ค้นหากิจกรรม, ครูผู้รับผิดชอบ..." oninput="filterTable()">
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-lg-3">
+                            <select id="filterDept" class="form-select form-select-sm" onchange="filterTable()">
+                                <option value="">-- ทุกหน่วยงาน / กลุ่มสาระฯ --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 col-lg-3">
+                            <select id="filterProj" class="form-select form-select-sm" onchange="filterTable()">
+                                <option value="">-- ทุกโครงการ (9 โครงการ) --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 col-lg-2">
+                            <select id="filterSource" class="form-select form-select-sm" onchange="filterTable()">
+                                <option value="">-- ทุกแหล่งเงิน --</option>
+                                <option value="raihua">อุดหนุนรายหัว</option>
+                                <option value="free15">เรียนฟรี 15 ปี</option>
+                                <option value="income">เงินรายได้สถานศึกษา</option>
+                                <option value="remSub">เงินเหลือจ่าย (อุดหนุน)</option>
+                                <option value="remInc">เงินเหลือจ่าย (รายได้)</option>
+                                <option value="other">งบอื่น ๆ</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-1 text-end">
+                            <button class="btn btn-sm btn-light border w-100" title="ล้างตัวกรองทั้งหมด" onclick="clearFilters()"><i class="bi bi-arrow-counterclockwise"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered mb-0">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" class="text-center" style="width: 45px;">ที่</th>
+                                <th rowspan="2">หน่วยงาน / กลุ่มสาระฯ</th>
+                                <th rowspan="2" style="min-width: 260px;">โครงการ / กิจกรรมที่สอดคล้อง</th>
+                                <th colspan="2" class="text-center">งบอุดหนุน</th>
+                                <th rowspan="2" class="text-center">เงินรายได้<br>สถานศึกษา</th>
+                                <th colspan="2" class="text-center">เงินเหลือจ่าย</th>
+                                <th rowspan="2" class="text-center">อื่น ๆ</th>
+                                <th rowspan="2" class="text-center bg-dark">รวมงบประมาณ</th>
+                                <th rowspan="2">ผู้รับผิดชอบกิจกรรม</th>
+                            </tr>
+                            <tr>
+                                <th class="text-center">รายหัว</th>
+                                <th class="text-center">เรียนฟรี 15 ปี</th>
+                                <th class="text-center">อุดหนุน</th>
+                                <th class="text-center">รายได้</th>
+                            </tr>
+                        </thead>
+                        <tbody id="budgetTableBody"></tbody>
+                        <tfoot class="table-light fw-bold">
+                            <tr>
+                                <td colspan="3" class="text-end">รวมยอดตามเงื่อนไขที่แสดง (<span id="filteredCount">0</span> รายการ)</td>
+                                <td class="num-col" id="sum-raihua">0</td>
+                                <td class="num-col" id="sum-free15">0</td>
+                                <td class="num-col" id="sum-income">0</td>
+                                <td class="num-col" id="sum-rem-sub">0</td>
+                                <td class="num-col" id="sum-rem-inc">0</td>
+                                <td class="num-col" id="sum-other">0</td>
+                                <td class="num-col text-danger fs-6" id="sum-total">0</td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== VIEW 2: แยกตามกลุ่มสาระ/งาน ==================== -->
+        <div id="view-dept" class="section-view">
+            <h4 class="fw-bold mb-1" style="color: var(--primary-navy);">สรุปงบประมาณแยกตามหน่วยงาน / กลุ่มสาระการเรียนรู้ (13 หน่วยงาน)</h4>
+            <p class="text-muted small mb-4">แสดงสัดส่วนงบประมาณและจำนวนกิจกรรมของแต่ละหน่วยงาน คลิกเพื่อกรองดูรายการในตารางหลัก</p>
+            <div class="row g-3" id="deptCardsContainer"></div>
+        </div>
+
+        <!-- ==================== VIEW 3: แยกตามโครงการ ==================== -->
+        <div id="view-project" class="section-view">
+            <h4 class="fw-bold mb-1" style="color: var(--primary-navy);">สรุปงบประมาณแยกตามโครงการหลัก (9 โครงการ)</h4>
+            <p class="text-muted small mb-4">คลิกที่ชื่อโครงการเพื่อดูรายการกิจกรรมย่อยและหน่วยงานที่รับผิดชอบ</p>
+            <div class="accordion" id="projectAccordion"></div>
+        </div>
+
+        <!-- ==================== VIEW 4: ผู้ดูแลระบบ ==================== -->
+        <div id="view-admin" class="section-view">
+            <div class="card content-card">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="fw-bold mb-0" style="color: var(--primary-navy);"><i class="bi bi-shield-lock-fill me-2 text-danger"></i>จัดการข้อมูลกิจกรรมและงบประมาณ (ผู้ดูแลระบบ)</h5>
+                        <small class="text-muted">เพิ่มกิจกรรมใหม่ หรือปรับปรุงยอดจัดสรรงบประมาณ ปีงบประมาณ 2570</small>
+                    </div>
+                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addActivityModal">
+                        <i class="bi bi-plus-circle me-1"></i> เพิ่มกิจกรรมใหม่
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>หน่วยงาน</th>
+                                    <th>โครงการ</th>
+                                    <th>ชื่อกิจกรรม</th>
+                                    <th class="text-end">รวมงบประมาณ (บาท)</th>
+                                    <th>ผู้รับผิดชอบ</th>
+                                    <th class="text-center">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal ดูรายละเอียดกิจกรรมเมื่อคลิกแถว -->
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header text-white" style="background-color: var(--primary-navy);">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-file-text me-2"></i>รายละเอียดการจัดสรรงบประมาณ</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="detailModalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal เพิ่มกิจกรรม -->
+    <div class="modal fade" id="addActivityModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">เพิ่มกิจกรรมงบประมาณ ปี 2570</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addActivityForm" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">หน่วยงาน / กลุ่มสาระฯ</label>
+                            <select id="newDept" class="form-select form-select-sm" required></select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">โครงการ</label>
+                            <select id="newProj" class="form-select form-select-sm" required></select>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label small fw-bold">ชื่อกิจกรรม</label>
+                            <input type="text" id="newActName" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-bold">ผู้รับผิดชอบกิจกรรม</label>
+                            <input type="text" id="newResp" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">อุดหนุน (รายหัว)</label>
+                            <input type="number" id="newRaihua" class="form-control form-control-sm" value="0" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">อุดหนุน (เรียนฟรี 15 ปี)</label>
+                            <input type="number" id="newFree15" class="form-control form-control-sm" value="0" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">เงินรายได้สถานศึกษา</label>
+                            <input type="number" id="newIncome" class="form-control form-control-sm" value="0" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">เงินเหลือจ่าย (อุดหนุน)</label>
+                            <input type="number" id="newRemSub" class="form-control form-control-sm" value="0" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">เงินเหลือจ่าย (รายได้)</label>
+                            <input type="number" id="newRemInc" class="form-control form-control-sm" value="0" min="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">อื่น ๆ</label>
+                            <input type="number" id="newOther" class="form-control form-control-sm" value="0" min="0">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">ยกเลิก</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="saveNewActivity()">บันทึกข้อมูล</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ข้อมูลครบทั้ง 152 กิจกรรม จากไฟล์ Excel กลุ่มบริหารวิชาการ ปีงบประมาณ 2570
+        let budgetData = [
+            {"dept":"วิชาการ","pNo":"โครงการที่ 1","pName":"โครงการพัฒนาสุภาพบุรุษสุทธิวราราม","act":"กิจกรรมเตรียมความพร้อมปรับความรู้และทักษะ \"สุภาพบุรุษสุทธิวราราม\"","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":1132800,"resp":"ธมลวรรณ หลิมวงศ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"พัฒนาศักยภาพกีฬาฟุตบอล-ฟุตซอล สู่ความเป็นเลิศ","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":1000000,"other":0,"resp":"นายภิมุข ชัยชนะ"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"เรียนเสริมวันเสาร์ห้องเรียนมาตรฐาน ระดับชั้น ม.ต้น","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":500000,"resp":"นางธมลวรรณ หลิมวงศ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"เรียนเสริมวันเสาร์ห้องเรียนพิเศษ ระดับชั้น ม.ต้น","raihua":0,"free15":0,"income":96000,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ฝึกปฏิบัติการทักษะทางวิทยาศาสตร์ ระดับชั้น ม.ต้น","raihua":0,"free15":0,"income":733650,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ค่ายห้องเรียนพิเศษ ม.ต้น","raihua":0,"free15":0,"income":897710,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ค่ายห้องเรียนพิเศษ ม.ปลาย","raihua":0,"free15":0,"income":1194500,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"จ้างอาจารย์พิเศษภายนอก","raihua":0,"free15":0,"income":316800,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"เตรียมความพร้อมสู่มหาวิทยาลัย ม.6","raihua":0,"free15":0,"income":228660,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ทดสอบความสามารถพิเศษ","raihua":0,"free15":0,"income":40000,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ฝึกปฏิบัติทักษะตามกลุ่มการเรียน","raihua":0,"free15":0,"income":1075815,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ศึกษาแหล่งเรียนรู้ภายนอก (กิ๊ฟ ม.ปลาย)","raihua":0,"free15":0,"income":253250,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"การแข่งขันศิลปหัตถกรรม","raihua":80000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ปั้นดินสู่หมอ","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"ยกเลิกกิจกรรม"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"การให้บริการทางวิชาการ(เบี้ยเลี้ยงนักเรียน)","raihua":0,"free15":44665,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวการดา พาหา"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ห้องเรียนนวัตกรรม","raihua":0,"free15":0,"income":877800,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"กิจกรรมอบรมเชิงปฏิบัติการวิชาการ","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":15000,"other":0,"resp":"จีระพันธ์ บุษดาคำ"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"กิจกรรม PLC","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"อรณี ขวัญตา"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"พัฒนาหลักสูตรสถานศึกษา","raihua":10000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"ธมลวรรณ หลิมวงศ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"งานจัดการเรียนการสอน (รายจ่ายประจำ) *","raihua":1050000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายรัฐพล ศรีบูรณะพิทักษ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"Open House","raihua":0,"free15":101240,"income":0,"remSub":0,"remInc":0,"other":25000,"resp":"ธมลวรรณ หลิมวงศ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"งานระเบียน (รายจ่ายประจำ) *","raihua":200000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"สิรินภา ปั้นตระกูล"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"เอกสารงานทะเบียนวัดผล (รายจ่ายประจำ) *","raihua":200000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"สิรินภา ปั้นตระกูล"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"จัดซื้อหนังสือเรียนตามนโยบายเรียนฟรี 15 ปี","raihua":2930552,"free15":0,"income":140000,"remSub":80000,"remInc":0,"other":0,"resp":"เสาวรภย์ แสงอรุณ"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"วันพบครูของลูก","raihua":0,"free15":0,"income":77000,"remSub":0,"remInc":0,"other":0,"resp":"เพ็ญพิทยา ทองรัตน์แก้ว"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"ยกระดับคุณภาพการวัดและประเมินผล","raihua":40000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"เสาวรภย์ แสงอรุณ"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 8","pName":"โครงการพัฒนาสถานศึกษาตามนโยบาย จุดเน้น","act":"ประสานความร่วมมือการจัดสอบสหวิทยาเขตภาคีนพวัฒน์","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 8","pName":"โครงการพัฒนาสถานศึกษาตามนโยบาย จุดเน้น","act":"งานรับนักเรียน","raihua":90000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"ธมลวรรณ หลิมวงศ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 8","pName":"โครงการพัฒนาสถานศึกษาตามนโยบาย จุดเน้น","act":"Pre ม.1","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":60000,"resp":"ธมลวรรณ หลิมวงศ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"ประกันคุณภาพการศึกษา","raihua":30000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"รัฐพล ศรีบูรณะพิทักษ์"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"ปรับปรุงห้องนักเรียนห้องเรียนพิเศษ","raihua":0,"free15":0,"income":856275,"remSub":0,"remInc":0,"other":0,"resp":"นายลําพูล คงทวี"},
+            {"dept":"วิชาการ","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"บริหารสำนักงานกลุ่มสาระการเรียนรู้","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 1","pName":"โครงการพัฒนาสุภาพบุรุษสุทธิวราราม","act":"ลูกเสือกองร้อยพิเศษเพชรบงกช","raihua":20000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวรุจีพร โสภา"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 1","pName":"โครงการพัฒนาสุภาพบุรุษสุทธิวราราม","act":"เดินทางไกลและแรมคืนลูกเสือสามัญรุ่นใหญ่ (ม.1-ม.3)","raihua":669630,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายศรันพงศ์ บุญเตปิ๊"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 1","pName":"โครงการพัฒนาสุภาพบุรุษสุทธิวราราม","act":"อบรมนายหมู่ลูกเสือ","raihua":10000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายนฤเบศร์ แก้วเมือง"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 1","pName":"โครงการพัฒนาสุภาพบุรุษสุทธิวราราม","act":"ลูกเสือจิตอาสาพระราชทานและพิธีการทางลูกเสือ","raihua":10000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายศราวุฒิ ธนวงศ์วิวัฒน์"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 1","pName":"โครงการพัฒนาสุภาพบุรุษสุทธิวราราม","act":"เดินทางไกลและแรมคืนลูกเสือสามัญรุ่นใหญ่ (ม.1-ม.3)(ครู)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":45000,"resp":"-"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"เปิดโลกชุมนุม (วิชาการ)","raihua":20000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาววรัตถ์หทัย แก้วตาสาม"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"จิตอาสาเพื่อสังคมและสาธารณประโยชน์","raihua":5000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"พัฒนาบุคลากรกลุ่มกิจกรรมพัฒนาผู้เรียน","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"อบรมผู้บังคับบัญชาลูกเสือ","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"กิจกรรมพัฒนาผู้เรียน","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"สำนักงานกลุ่มกิจกรรมพัฒนาผู้เรียน (ตัดกับวิชาการ)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมติว TGAT/TPAT , A-LEVEL","raihua":38250,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายจตุพล บุญภิญโญ"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมติว O-NET","raihua":28800,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางอรวรรณ ประดับจันทร์"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมบรรยายพิเศษ","raihua":22200,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายจตุพล บุญภิญโญ"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 3","pName":"โครงการระบบดูแลช่วยเหลือนักเรียนอย่างมีคุณภาพ","act":"กิจกรรมนักเรียนเพื่อนที่ปรึกษา YC","raihua":20480,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาววรินทร ม่วงบุญศรี"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 3","pName":"โครงการระบบดูแลช่วยเหลือนักเรียนอย่างมีคุณภาพ","act":"กิจกรรมจัดหา งาน/รายได้พิเศษ ระหว่างเรียน","raihua":3500,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายจตุพล บุญภิญโญ"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 3","pName":"โครงการระบบดูแลช่วยเหลือนักเรียนอย่างมีคุณภาพ","act":"กิจกรรมทุนการศึกษา","raihua":45000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางอรวรรณ ประดับจันทร์"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 3","pName":"โครงการระบบดูแลช่วยเหลือนักเรียนอย่างมีคุณภาพ","act":"กิจกรรมทุนอาหารกลางวัน ม.ต้น","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวอัญชุรี ธาตุวิสัย"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"กิจกรรมพัฒนาบุคลากรงานแนะแนว","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":20000,"resp":"นางสาวอัญชุรี ธาตุวิสัย"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมการให้บริการแนะแนว","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวอัญชุรี ธาตุวิสัย"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 7","pName":"โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)","act":"กิจกรรมนิทรรศการแนะแนวการศึกษาและอาชีพ","raihua":17430,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายจตุพล บุญภิญโญ"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 7","pName":"โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)","act":"กิจกรรม Open House","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางอรทัย สิทธิจารย์"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 7","pName":"โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)","act":"กิจกรรมแนะแนวสัญจร","raihua":17800,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาววรินทร ม่วงบุญศรี"},
+            {"dept":"งานแนะแนว","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"กิจกรรมงานระบบบริหารกลุ่มงานแนะแนว (ตัดกับวิชาการ)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"งานห้องสมุด","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ตอบคำถามรายสัปดาห์","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":5000,"resp":"นิภาพร ภาคภูมิ"},
+            {"dept":"งานห้องสมุด","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"สัปดาห์ห้องสมุด","raihua":10000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":10000,"resp":"ศิรินภา ศิริราช"},
+            {"dept":"งานห้องสมุด","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมพัฒนาทรัพยากรสารสนเทศ","raihua":50000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"ศิรินภา ศิริราช"},
+            {"dept":"งานห้องสมุด","pNo":"โครงการที่ 6","pName":"โครงการพัฒนาภูมิทัศน์แหล่งเรียนรู้ สถานศึกษาปลอดภัย สร้างสวัสดิภาพอย่างยั่งยืน","act":"กิจกรรมพัฒนาห้องสมุด","raihua":100000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"ศุภกร สิทธิทา"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรม Youth Creative Programmer","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวนลินรัตน์ เจริญวรากรณ์"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมค่ายคอมพิวเตอร์ (Robot & Innovation Camp)","raihua":0,"free15":0,"income":66900,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวศริญญา เขื่อนแก้ว"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมส่งเสริมทักษะเพื่อการแข่งขันหุ่นยนต์และนวัตกรรม","raihua":0,"free15":0,"income":22500,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวปวิตตา ทองลอง"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมกลุ่มการเรียนเตรียมวิทยาศาสตร์เทคโนโลยี (220 คน)","raihua":0,"free15":88000,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายจิรพงศ์ กรมน้อย"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมค่าย SCC","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวเพ็ญพิทยา ทองรัตน์แก้ว"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมเตรียมความพร้อม สอวน. คอมพิวเตอร์","raihua":25000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายจิรพงศ์ กรมน้อย"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"กิจกรรมพัฒนาบุคลากรงานคอมพิวเตอร์","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวศริญญา เขื่อนแก้ว"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมพัฒนาสื่อคอมพิวเตอร์และห้องปฏิบัติการคอมพิวเตอร์ E2 (คอมฯ 45 เครื่อง +ปรับปรุงห้อง)","raihua":0,"free15":0,"income":2100000,"remSub":0,"remInc":0,"other":0,"resp":"นายจิรพงศ์ กรมน้อย"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมพัฒนาเครือข่าย (อินเทอร์เน็ต)","raihua":0,"free15":432000,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวศริญญา เขื่อนแก้ว"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมพัฒนาสื่อและนวัตกรรม (ผลส้มรายปี)","raihua":50000,"free15":0,"income":0,"remSub":50000,"remInc":0,"other":0,"resp":"นางสาวเพ็ญพิทยา ทองรัตน์แก้ว"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมซ่อมบำรุงอุปกรณ์คอมพิวเตอร์","raihua":0,"free15":0,"income":152000,"remSub":0,"remInc":0,"other":0,"resp":"นายประชานาถ พรมลี"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมบำรุงรักษาระบบคลังสื่อวีดิทัศน์ออนไลน์ (ระบบคลาวด์และฐานข้อมูล)","raihua":0,"free15":0,"income":5000,"remSub":0,"remInc":0,"other":0,"resp":"นายจิรพงศ์ กรมน้อย"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมพัฒนาเครือข่ายเทคโนโลยีสารสนเทศ (ภายใน)","raihua":0,"free15":0,"income":250000,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวเพ็ญพิทยา ทองรัตน์แก้ว"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมพัฒนาสื่อและนวัตกรรม (โดเมน+คลาวด์) ระบบเช็คเกรดออนไลน์ และ My Office","raihua":0,"free15":0,"income":10000,"remSub":0,"remInc":0,"other":0,"resp":"นายจิรพงศ์ กรมน้อย"},
+            {"dept":"งานคอมพิวเตอร์","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"กิจกรรมสำนักงานงานคอมพิวเตอร์","raihua":100000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวปวิตตา ทองลอง"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"วิทยาศาสตร์สุขภาพเพื่อการเรียนรู้","raihua":32800,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสุวิมล จันสุภาเสน"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"วันวิทยาศาสตร์และเทคโนโลยี","raihua":55000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายภูวดล เริงรัตน์"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ส่งเสริมความสามารถพิเศษด้านวิทยาศาสตร์","raihua":50000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายสุรเดช ข่าทิพย์พาที"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ห้องเรียนสีเขียวลด Carbon Footprint (ขอใช้เงินห้อง Gifted)","raihua":0,"free15":0,"income":12000,"remSub":0,"remInc":0,"other":0,"resp":"นายธิติภาส จันทรกุล"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"พัฒนาครูวิทย์","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางลดาวัลย์ รวิยะวงศ์"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"จัดซื้อสารเคมีและวัสดุ อุปกรณ์ วิทยาศาสตร์","raihua":50000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวเสาวรภย์ แสงอรุณ"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"ซ่อมบำรุงสื่อนวัตกรรมวิทยาศาสตร์","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวปาณิศา เพ็ชรมาศ"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 6","pName":"โครงการพัฒนาภูมิทัศน์แหล่งเรียนรู้ สถานศึกษาปลอดภัย สร้างสวัสดิภาพอย่างยั่งยืน","act":"จัดซื้อโต๊ะเก้าอี้ห้องปฏิบัติการ 944","raihua":300000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวกมลวรรณ รอดพันธ์"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 6","pName":"โครงการพัฒนาภูมิทัศน์แหล่งเรียนรู้ สถานศึกษาปลอดภัย สร้างสวัสดิภาพอย่างยั่งยืน","act":"กำจัดสารเคมี (ห้องเก็บสารเคมี)","raihua":150000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวสุวิมล ประดับวงษ์"},
+            {"dept":"กลุ่มฯวิทยาศาสตร์","pNo":"โครงการที่ 6","pName":"โครงการพัฒนาภูมิทัศน์แหล่งเรียนรู้ สถานศึกษาปลอดภัย สร้างสวัสดิภาพอย่างยั่งยืน","act":"พัฒนาแหล่งเรียนรู้ ชั้น 4 (The Living Library: ห้องสมุดธรรมชาติ )","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":100000,"resp":"นายอานนท์ เลิศประเสริฐ"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ปั้นนักคิด สู่ผู้นำวิศวกรรมอนาคต (เตรียมวิศวกรรมศาสตร์)","raihua":0,"free15":91200,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"บัณฑิต ปาริฉัตรกานน"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"Math Innovation สร้างสรรค์นวัตกรรมด้วยโครงงานคณิตศาสตร์","raihua":25000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"บัณฑิต ปาริฉัตรกานน"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ส่งเสริมความเป็นเลิศทางคณิตศาสตร์","raihua":35600,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"กชวกร กชวรินทร์"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"เวทีคณิตศาสตร์","raihua":10000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"อุเทน ทรัพย์สิริไพบูลย์"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ส่งเสริมศักยภาพนักเรียนกลุ่มการเรียนเตรียมวิศวกรรมเทคโนโลยี (ห้องเรียนพิเศษ)","raihua":0,"free15":37200,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"ลำพูล คงทวี"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"สื่อและนวัตกรรมการจัดการเรียนรู้คณิตศาสตร์","raihua":30000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"ธันย์ชนก จันทะวร"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"จัดการเรียนการสอนกลุ่มสาระการเรียนรู้คณิตศาสตร์","raihua":10000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"สุธัญญา สุขใจ"},
+            {"dept":"กลุ่มฯคณิตศาสตร์","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"งานสำนักงานกลุ่มสาระการเรียนรู้คณิตศาสตร์ (ตัดกับวิชาการ)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมจากวันสุนทรภู่สู่วันภาษาไทยแห่งชาติ","raihua":12600,"free15":0,"income":0,"remSub":0,"remInc":0,"other":20000,"resp":"นายสมศักดิ์ เพิ่มเติม"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมพัฒนาสมรรถนะการสื่อสารและทักษะเฉพาะทาง","raihua":31000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายรัฐพล ศรีบูรณะพิทักษ์"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรม NITADEST Leadership & Learning Camp","raihua":0,"free15":25200,"income":0,"remSub":0,"remInc":0,"other":100100,"resp":"นายรัฐพล ศรีบูรณะพิทักษ์"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมเพชรดีสู่เวทีการแข่งขัน","raihua":8000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวอรณี ขวัญตา"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมหมอภาษาพัฒนาการอ่านการเขียน","raihua":3300,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวพิมพิสุทธิ์ พันธุ์มณี"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมการประกวดสวดโอ้เอ้วิหารราย","raihua":37500,"free15":0,"income":0,"remSub":0,"remInc":0,"other":20000,"resp":"นายจิรายุ ชูอิน"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"กิจกรรมภาษาไทยสัญจร","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":50000,"resp":"นายธนวัฏ ปรีชาจารย์"},
+            {"dept":"กลุ่มฯภาษาไทย","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"งานจัดการเรียนการสอนการเรียนรู้ภาษาไทย","raihua":31700,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวเสาวลักษณ์ ศรีภักดี"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมเปิดโลกภาษา (Language Challenge)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":10000,"resp":"นางสาวสจีระพันธ์ บุษดาคำ"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ค่ายภาษาอังกฤษ (Intensive English Camp)","raihua":0,"free15":0,"income":664374,"remSub":0,"remInc":0,"other":0,"resp":"นายเฉลิมพล ดีสวัสดิ์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมวันคริสต์มาส (Christmas Day)","raihua":6000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":5000,"resp":"นายเชิดชัย อินทรรักษา"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมศึกษาแหล่งเรียนรู้นอกห้องเรียนกลุ่มเรียนภาษาจีนระดับม.ต้น","raihua":0,"free15":0,"income":32000,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวภัทรานิษฐ์ ดิลกกุลวรศิษฐ์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมศึกษาแหล่งเรียนรู้นอกห้องเรียนกลุ่มเรียนภาษาจีนระดับม.ปลาย","raihua":0,"free15":18800,"income":18300,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวภัทรานิษฐ์ ดิลกกุลวรศิษฐ์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมค่ายภาษาจีน (Intensive Chinese Camp)","raihua":0,"free15":0,"income":303247,"remSub":0,"remInc":0,"other":0,"resp":"นางสาววรรณนิศา เพียซ้ายสูงเนิน"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมค่ายฝรั่งเศส (Le camp de français)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายธนากร กายสง่า"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมการสอบตามมาตรฐานยุโรป CEFR","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวธิดามาศ ถนอมจิตต์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมศึกษาแหล่งเรียนรู้นอกห้องเรียนกลุ่มการเรียนภาษาอังกฤษ Intensive (Fun Day Trip)","raihua":0,"free15":0,"income":60200,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวการดา พาหา"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมศึกษาแหล่งเรียนรู้นอกห้องเรียนกลุ่มการเรียนเตรียมอักษรศาสตร์ ภาษาอังกฤษ (Fun Day Trip)","raihua":0,"free15":47600,"income":36000,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวอทิตยา ประสมศรี"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรม Suthi On Air","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวเบญจมาศ แดงสิน"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมงานวันชาติฝรั่งเศส (La Fête Nationale)","raihua":3000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":5000,"resp":"นางศิริลักษณ์ ปาทการ์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมค่ายเพื่อการสอบวัดระดับความรู้ภาษาฝรั่งเศส (DELF)","raihua":0,"free15":6600,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายธนากร กายสง่า"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมการสอบวัดระดับความรู้ภาษาจีน (HSK)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวภัทรานิษฐ์ ดิลกกุลวรศิษฐ์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมนักเรียนพบปะนานาชาติผ่านการใช้ภาษาอังกฤษออนไลน์ (SMILE)","raihua":5000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวประไพพรรณ พรธนโชติอนันต์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมศึกษาแหล่งเรียนรู้นอกห้องเรียนกลุ่มการเรียนภาษาฝรั่งเศส","raihua":0,"free15":8250,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางศิริลักษณ์ ปาทการ์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมจัดจ้างครูชาวต่างชาติ (333,000.00)","raihua":0,"free15":0,"income":4500000,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวอทิตยา ประสมศรี"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 6","pName":"โครงการพัฒนาภูมิทัศน์แหล่งเรียนรู้ สถานศึกษาปลอดภัย สร้างสวัสดิภาพอย่างยั่งยืน","act":"กิจกรรมพัฒนา ปรับปรุง และซ่อมแซมห้องปฏิบัติการทางภาษาต่างประเทศ","raihua":0,"free15":0,"income":800000,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวณัฏฐพร โปทาวี"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 6","pName":"โครงการพัฒนาภูมิทัศน์แหล่งเรียนรู้ สถานศึกษาปลอดภัย สร้างสวัสดิภาพอย่างยั่งยืน","act":"กิจกรรมปรับปรุงห้องศูนย์ภาษาจีน","raihua":0,"free15":0,"income":90000,"remSub":0,"remInc":0,"other":0,"resp":"นางสาววรรณนิศา เพียซ้ายสูงเนิน"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 7","pName":"โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)","act":"กิจกรรมเชิดสิงโต","raihua":15000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายนฤเบศร์ แก้วเมือง"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 7","pName":"โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)","act":"กิจกรรมวันตรุษจีน","raihua":7000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาววรรณนิศา เพียซ้ายสูงเนิน"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 7","pName":"โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)","act":"กิจกรรมแลกเปลี่ยนวัฒนธรรมทางภาษา","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":294000,"resp":"นางขวัญจฤตต์ แมนซิลล์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 7","pName":"โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)","act":"กิจกรรมแลกเปลี่ยนวัฒนธรรมจีน","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายนฤเบศร์ แก้วเมือง"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"กิจกรรมการส่งเสริมการจัดการเรียนรู้","raihua":7000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายเฉลิมพล ดีสวัสดิ์"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"กิจกรรมการรับสมัครนักเรียนห้องเรียนภาษาอังกฤษ Intensive (Intensive English Class)","raihua":0,"free15":0,"income":4000,"remSub":0,"remInc":0,"other":0,"resp":"นางสาววรัตถ์หทัย แก้วตาสาม"},
+            {"dept":"กลุ่มฯภาษาต่างประเทศ","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"กิจกรรมการรับสมัครนักเรียน ห้องเรียนภาษาจีนหลักสูตรเข้มข้น (Intensive Chinese Class)","raihua":0,"free15":0,"income":4000,"remSub":0,"remInc":0,"other":0,"resp":"นายนฤเบศร์ แก้วเมือง"},
+            {"dept":"กลุ่มฯสังคมศึกษาฯ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมประกวดมารยาท สวดมนต์ วิชาการ","raihua":5000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"วลัยพร ตรีไธสง"},
+            {"dept":"กลุ่มฯสังคมศึกษาฯ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"พัฒนาศักยภาพนักเรียนเตรียมสังคม","raihua":0,"free15":56180,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"อัญชิสา หรเวชกุล"},
+            {"dept":"กลุ่มฯสังคมศึกษาฯ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมอบรมและสอบธรรมศึกษา","raihua":5000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"อภิญญา แก้ววิเศษ"},
+            {"dept":"กลุ่มฯสังคมศึกษาฯ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมส่งเสริมความสามารถพิเศษด้านภูมิศาสตร์","raihua":25000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"วลัยพร ตรีไธสง"},
+            {"dept":"กลุ่มฯสังคมศึกษาฯ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"งานบริหารสังคม","raihua":5000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"อภิญญา แก้ววิเศษ"},
+            {"dept":"กลุ่มฯสังคมศึกษาฯ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"งานพัฒนาสื่อการเรียนการสอน","raihua":5000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"วลัยพร ตรีไธสง"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"สุภาพบุรุษสร้างงานสานอาชีพ","raihua":80000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวศศิประภา พรมมงคล"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"Home Eco. Fair","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":34000,"resp":"นางสาวธมลวรรณ หลิมวงศ์"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"Business Program Journey Camp","raihua":0,"free15":58800,"income":0,"remSub":0,"remInc":0,"other":296400,"resp":"นางสาวภรภัทร ชัยสุริยะเดชา"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ทำได้ขายเป็น","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":4500,"resp":"นางสาวภรภัทร ชัยสุริยะเดชา"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"BA On Tour","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":8200,"resp":"นางสาวภรภัทร ชัยสุริยะเดชา"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"BA สานใจ ไหว้ครู สู่อนาคต","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":5355,"resp":"นางศิรินภา ศิริราช"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"เติมพลังครูต่อยอดการเรียนรู้","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":27000,"resp":"นายศุภกร สิทธิทา"},
+            {"dept":"กลุ่มฯการงานอาชีพ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"จัดการเรียนการสอนกลุ่มสาระการเรียนรู้การงานอาชีพ","raihua":125000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวภรภัทร ชัยสุริยะเดชา"},
+            {"dept":"กลุ่มฯสุขศึกษาฯ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กีฬาสีพัชรบงกชเกมส์ 1 - 2570","raihua":43000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายภาคภูมิ ทำทอง"},
+            {"dept":"กลุ่มฯสุขศึกษาฯ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"ศึกษาดูงานกลุ่มการเรียนเตรียมวิทยาการการกีฬา","raihua":0,"free15":45200,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายภิมุข ชัยชนะ"},
+            {"dept":"กลุ่มฯสุขศึกษาฯ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"พัฒนาศักยภาพกีฬาประเภทบุคคล","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายศักดิ์ชัย ประชุมแดง"},
+            {"dept":"กลุ่มฯสุขศึกษาฯ","pNo":"โครงการที่ 4","pName":"โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ","act":"พัฒนาบุคลากรกลุ่มสาระการเรียนรู้สุขศึกาาและพลศึกษา","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":25000,"resp":"นายญาธิป กาญจนะ"},
+            {"dept":"กลุ่มฯสุขศึกษาฯ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"การจัดการเรียนการสอนสุขศึกษาและพลศึกษา","raihua":200000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวชิดชนก เอี่ยมเนตร"},
+            {"dept":"กลุ่มฯสุขศึกษาฯ","pNo":"โครงการที่ 9","pName":"โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ","act":"งานระบบริหารกลุ่มสาระการเรียนรู้สุขศึกษาและพลศึกษา (ตัดกับวิชาการ)","raihua":0,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"-"},
+            {"dept":"กลุ่มฯศิลปะ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมพัฒนาศักยภาพดนตรี-นาฏศิลป์","raihua":30000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายทศพร เกิดออมทรัพย์"},
+            {"dept":"กลุ่มฯศิลปะ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมส่งเสริมนักเรียนความสามารถพิเศษทัศนศิลป์","raihua":30000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นายสุรสิงห์ แก้วเศษ"},
+            {"dept":"กลุ่มฯศิลปะ","pNo":"โครงการที่ 2","pName":"โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ","act":"กิจกรรมพัฒนาทักษะของนักเรียนแผนเตรียมสถาปัตยกรรมและแผนเตรียมศิลปกรรม","raihua":0,"free15":0,"income":24800,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวสินีนาถ เฉลยสมัย"},
+            {"dept":"กลุ่มฯศิลปะ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมการจัดการเรียนการสอนดนตรี-นาฏศิลป์","raihua":30000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวสมฤทัย กลิ่นเกษร"},
+            {"dept":"กลุ่มฯศิลปะ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมการจัดการเรียนการสอนทัศนศิลป์","raihua":20000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวสินีนาถ เฉลยสมัย"},
+            {"dept":"กลุ่มฯศิลปะ","pNo":"โครงการที่ 5","pName":"โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน","act":"กิจกรรมจัดหาดูแลรักษาเครื่องดนตรีและเครื่องแต่งกาย","raihua":80000,"free15":0,"income":0,"remSub":0,"remInc":0,"other":0,"resp":"นางสาวสมฤทัย กลิ่นเกษร"}
+        ];
+
+        const allDepts = [
+            "วิชาการ", "กิจกรรมพัฒนาผู้เรียน", "งานแนะแนว", "งานห้องสมุด", "งานคอมพิวเตอร์",
+            "กลุ่มฯวิทยาศาสตร์", "กลุ่มฯคณิตศาสตร์", "กลุ่มฯภาษาไทย", "กลุ่มฯภาษาต่างประเทศ",
+            "กลุ่มฯสังคมศึกษาฯ", "กลุ่มฯการงานอาชีพ", "กลุ่มฯสุขศึกษาฯ", "กลุ่มฯศิลปะ"
+        ];
+
+        const allProjects = [
+            {no: "โครงการที่ 1", name: "โครงการพัฒนาสุภาพบุรุษสุทธิวราราม"},
+            {no: "โครงการที่ 2", name: "โครงการพัฒนาสมรรถนะและศักยภาพผู้เรียนในการนำตนเองสู่ความเป็นเลิศทางวิชาการ"},
+            {no: "โครงการที่ 3", name: "โครงการระบบดูแลช่วยเหลือนักเรียนอย่างมีคุณภาพ"},
+            {no: "โครงการที่ 4", name: "โครงการส่งเสริมครูและบุคลากรทางการศึกษาสู่ความเชี่ยวชาญทางวิชาชีพ"},
+            {no: "โครงการที่ 5", name: "โครงการพัฒนาหลักสูตร การจัดการเรียนการสอน"},
+            {no: "โครงการที่ 6", name: "โครงการพัฒนาภูมิทัศน์แหล่งเรียนรู้ สถานศึกษาปลอดภัย สร้างสวัสดิภาพอย่างยั่งยืน"},
+            {no: "โครงการที่ 7", name: "โครงการพัฒนาสถานศึกษาเป็นชุมชนแห่งการเรียนรู้ที่ยั่งยืน (SLC)"},
+            {no: "โครงการที่ 8", name: "โครงการพัฒนาสถานศึกษาตามนโยบาย จุดเน้น"},
+            {no: "โครงการที่ 9", name: "โครงการพัฒนาประสิทธิภาพการจัดการบริหารสถานศึกษาและการประกันคุณภาพตามหลักธรรมภิบาลอย่างมีคุณภาพ"}
+        ];
+
+        let quickMode = 'all';
+        let deptChartInstance = null;
+        let sourceChartInstance = null;
+
+        function fmt(num) {
+            return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        }
+        function fmtDec(num) {
+            return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        function getRowTotal(item) {
+            return (item.raihua || 0) + (item.free15 || 0) + (item.income || 0) + (item.remSub || 0) + (item.remInc || 0) + (item.other || 0);
+        }
+
+        // Navigation Functions
+        function setActiveNav(navId) {
+            document.querySelectorAll('.nav-link-top').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(navId);
+            if (target) target.classList.add('active');
+        }
+
+        function showSection(viewId) {
+            document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetHome() {
+            setActiveNav('nav-home');
+            showSection('view-home');
+            clearFilters();
+        }
+
+        function changeMode(mode) {
+            if (mode === 'dept') {
+                setActiveNav('nav-dept');
+                renderDeptView();
+                showSection('view-dept');
+            } else if (mode === 'project') {
+                setActiveNav('nav-project');
+                renderProjectView();
+                showSection('view-project');
+            } else if (mode === 'admin') {
+                setActiveNav('nav-admin');
+                renderAdminTable();
+                showSection('view-admin');
+            }
+        }
+
+        // Populate Dropdowns
+        function initDropdowns() {
+            const filterDept = document.getElementById('filterDept');
+            const newDept = document.getElementById('newDept');
+            allDepts.forEach(d => {
+                filterDept.innerHTML += `<option value="${d}">${d}</option>`;
+                newDept.innerHTML += `<option value="${d}">${d}</option>`;
+            });
+
+            const filterProj = document.getElementById('filterProj');
+            const newProj = document.getElementById('newProj');
+            allProjects.forEach(p => {
+                filterProj.innerHTML += `<option value="${p.no}">${p.no}: ${p.name}</option>`;
+                newProj.innerHTML += `<option value="${p.no}">${p.no}: ${p.name}</option>`;
+            });
+        }
+
+        // Update KPIs, Stacked Bar, Matrix Table & Charts
+        function updateDashboard() {
+            let tRaihua = 0, tFree15 = 0, tIncome = 0, tRemSub = 0, tRemInc = 0, tOther = 0;
+            const deptStats = {};
+            allDepts.forEach(d => {
+                deptStats[d] = { count: 0, raihua: 0, free15: 0, income: 0, remSub: 0, remInc: 0, other: 0, total: 0 };
+            });
+
+            budgetData.forEach(item => {
+                const rowTot = getRowTotal(item);
+                tRaihua += item.raihua;
+                tFree15 += item.free15;
+                tIncome += item.income;
+                tRemSub += item.remSub;
+                tRemInc += item.remInc;
+                tOther += item.other;
+
+                if (!deptStats[item.dept]) {
+                    deptStats[item.dept] = { count: 0, raihua: 0, free15: 0, income: 0, remSub: 0, remInc: 0, other: 0, total: 0 };
+                }
+                deptStats[item.dept].count += 1;
+                deptStats[item.dept].raihua += item.raihua;
+                deptStats[item.dept].free15 += item.free15;
+                deptStats[item.dept].income += item.income;
+                deptStats[item.dept].remSub += item.remSub;
+                deptStats[item.dept].remInc += item.remInc;
+                deptStats[item.dept].other += item.other;
+                deptStats[item.dept].total += rowTot;
+            });
+
+            const grandTotal = tRaihua + tFree15 + tIncome + tRemSub + tRemInc + tOther;
+            const safeGrand = grandTotal || 1;
+
+            document.getElementById('kpi-total').innerText = fmtDec(grandTotal);
+            document.getElementById('kpi-act-count').innerText = `รวม ${budgetData.length} กิจกรรม (13 หน่วยงาน)`;
+            document.getElementById('kpi-subsidy').innerText = fmtDec(tRaihua + tFree15);
+            document.getElementById('kpi-subsidy-sub').innerText = `รายหัว ${fmt(tRaihua)} | เรียนฟรี ${fmt(tFree15)}`;
+            document.getElementById('kpi-income').innerText = fmtDec(tIncome);
+            document.getElementById('kpi-income-pct').innerText = `คิดเป็น ${((tIncome / safeGrand) * 100).toFixed(1)}% ของงบทั้งหมด`;
+            document.getElementById('kpi-other').innerText = fmtDec(tRemSub + tRemInc + tOther);
+            document.getElementById('kpi-other-sub').innerText = `เหลือจ่าย ${fmt(tRemSub + tRemInc)} | อื่นๆ ${fmt(tOther)}`;
+            document.getElementById('bar-total-label').innerText = fmt(grandTotal);
+
+            // Stacked Progress Bar
+            const sources = [
+                { label: 'เงินรายได้สถานศึกษา', val: tIncome, color: '#00897b' },
+                { label: 'อุดหนุนรายหัว', val: tRaihua, color: '#1a237e' },
+                { label: 'งบอื่น ๆ', val: tOther, color: '#d81b60' },
+                { label: 'เงินเหลือจ่าย', val: tRemSub + tRemInc, color: '#fbc02d' },
+                { label: 'เรียนฟรี 15 ปี', val: tFree15, color: '#3949ab' }
+            ];
+            const barEl = document.getElementById('budgetStackedBar');
+            const legendEl = document.getElementById('budgetBarLegend');
+            barEl.innerHTML = '';
+            legendEl.innerHTML = '';
+            sources.forEach(s => {
+                const pct = ((s.val / safeGrand) * 100).toFixed(1);
+                barEl.innerHTML += `<div class="progress-bar" role="progressbar" style="width: ${pct}%; background-color: ${s.color};" title="${s.label}: ${fmt(s.val)} บาท (${pct}%)"></div>`;
+                legendEl.innerHTML += `<span><i class="bi bi-circle-fill me-1" style="color:${s.color}; font-size:0.65rem;"></i>${s.label} <strong>${pct}%</strong> (${fmt(s.val)} บ.)</span>`;
+            });
+
+            // Matrix Summary Table (13 หน่วยงาน)
+            const matrixBody = document.getElementById('deptMatrixBody');
+            matrixBody.innerHTML = '';
+            allDepts.forEach(d => {
+                const st = deptStats[d];
+                const pct = ((st.total / safeGrand) * 100).toFixed(1);
+                matrixBody.innerHTML += `
+                    <tr class="clickable-row" onclick="jumpToDept('${d}')">
+                        <td><span class="fw-semibold text-dark">${d}</span></td>
+                        <td class="text-center">${st.count}</td>
+                        <td class="num-col">${st.raihua ? fmt(st.raihua) : '-'}</td>
+                        <td class="num-col">${st.free15 ? fmt(st.free15) : '-'}</td>
+                        <td class="num-col">${st.income ? fmt(st.income) : '-'}</td>
+                        <td class="num-col">${st.remSub ? fmt(st.remSub) : '-'}</td>
+                        <td class="num-col">${st.remInc ? fmt(st.remInc) : '-'}</td>
+                        <td class="num-col">${st.other ? fmt(st.other) : '-'}</td>
+                        <td class="num-col num-highlight">${fmt(st.total)}</td>
+                        <td class="num-col text-muted small">${pct}%</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('deptMatrixFoot').innerHTML = `
+                <tr>
+                    <td>รวมทั้งสิ้น (13 หน่วยงาน)</td>
+                    <td class="text-center">${budgetData.length}</td>
+                    <td class="num-col">${fmt(tRaihua)}</td>
+                    <td class="num-col">${fmt(tFree15)}</td>
+                    <td class="num-col">${fmt(tIncome)}</td>
+                    <td class="num-col">${fmt(tRemSub)}</td>
+                    <td class="num-col">${fmt(tRemInc)}</td>
+                    <td class="num-col">${fmt(tOther)}</td>
+                    <td class="num-col text-danger">${fmt(grandTotal)}</td>
+                    <td class="num-col">100%</td>
+                </tr>
+            `;
+
+            // Bar Chart
+            const ctxDept = document.getElementById('deptChart').getContext('2d');
+            if (deptChartInstance) deptChartInstance.destroy();
+            deptChartInstance = new Chart(ctxDept, {
+                type: 'bar',
+                data: {
+                    labels: allDepts,
+                    datasets: [{
+                        label: 'งบประมาณจัดสรร (บาท)',
+                        data: allDepts.map(d => deptStats[d].total),
+                        backgroundColor: '#1a237e',
+                        hoverBackgroundColor: '#d81b60',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { ticks: { font: { family: 'Google Sans', size: 10 }, maxRotation: 45, minRotation: 35 } },
+                        y: { beginAtZero: true, ticks: { font: { family: 'Google Sans', size: 10 }, callback: v => v.toLocaleString() } }
+                    }
+                }
+            });
+
+            // Doughnut Chart
+            const ctxSource = document.getElementById('sourceChart').getContext('2d');
+            if (sourceChartInstance) sourceChartInstance.destroy();
+            sourceChartInstance = new Chart(ctxSource, {
+                type: 'doughnut',
+                data: {
+                    labels: ['รายได้สถานศึกษา', 'อุดหนุนรายหัว', 'งบอื่น ๆ', 'เงินเหลือจ่าย', 'เรียนฟรี 15 ปี'],
+                    datasets: [{
+                        data: [tIncome, tRaihua, tOther, tRemSub + tRemInc, tFree15],
+                        backgroundColor: ['#00897b', '#1a237e', '#d81b60', '#fbc02d', '#3949ab']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'right', labels: { font: { family: 'Google Sans', size: 11 } } }
+                    }
+                }
+            });
+        }
+
+        // Quick Filter Chips
+        function setQuickMode(mode, el) {
+            quickMode = mode;
+            document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            filterTable();
+        }
+
+        // Render Main Table
+        function filterTable() {
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            const deptFilter = document.getElementById('filterDept').value;
+            const projFilter = document.getElementById('filterProj').value;
+            const sourceFilter = document.getElementById('filterSource').value;
+
+            let filtered = budgetData.filter(item => {
+                const tot = getRowTotal(item);
+                const matchDept = !deptFilter || item.dept === deptFilter;
+                const matchProj = !projFilter || item.pNo === projFilter;
+                const matchSource = !sourceFilter || (item[sourceFilter] && item[sourceFilter] > 0);
+                const matchText = !q ||
+                    item.act.toLowerCase().includes(q) ||
+                    item.resp.toLowerCase().includes(q) ||
+                    item.dept.toLowerCase().includes(q) ||
+                    item.pName.toLowerCase().includes(q);
+
+                let matchQuick = true;
+                if (quickMode === 'hasBudget') matchQuick = tot > 0;
+                else if (quickMode === 'zeroBudget') matchQuick = tot === 0;
+
+                return matchDept && matchProj && matchSource && matchText && matchQuick;
+            });
+
+            if (quickMode === 'top10') {
+                filtered = [...filtered].sort((a, b) => getRowTotal(b) - getRowTotal(a)).slice(0, 10);
+            }
+
+            const tbody = document.getElementById('budgetTableBody');
+            tbody.innerHTML = '';
+
+            let sRaihua = 0, sFree15 = 0, sIncome = 0, sRemSub = 0, sRemInc = 0, sOther = 0, sTotal = 0;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="11" class="text-center py-4 text-muted">ไม่พบข้อมูลกิจกรรมที่ตรงกับเงื่อนไขการค้นหา</td></tr>`;
+            } else {
+                filtered.forEach((item, idx) => {
+                    const rowTotal = getRowTotal(item);
+                    sRaihua += item.raihua;
+                    sFree15 += item.free15;
+                    sIncome += item.income;
+                    sRemSub += item.remSub;
+                    sRemInc += item.remInc;
+                    sOther += item.other;
+                    sTotal += rowTotal;
+
+                    const isCancelled = item.resp.includes('ยกเลิก');
+                    const origIndex = budgetData.indexOf(item);
+                    tbody.innerHTML += `
+                        <tr class="clickable-row ${isCancelled ? 'table-secondary text-muted' : ''}" onclick="openDetailModal(${origIndex})">
+                            <td class="text-center text-muted">${idx + 1}</td>
+                            <td><span class="badge badge-dept">${item.dept}</span></td>
+                            <td>
+                                <div class="mb-1"><span class="badge badge-proj">${item.pNo}</span> <small class="text-muted">${item.pName}</small></div>
+                                <div class="fw-semibold text-dark">${item.act}</div>
+                            </td>
+                            <td class="num-col">${item.raihua ? fmt(item.raihua) : '-'}</td>
+                            <td class="num-col">${item.free15 ? fmt(item.free15) : '-'}</td>
+                            <td class="num-col">${item.income ? fmt(item.income) : '-'}</td>
+                            <td class="num-col">${item.remSub ? fmt(item.remSub) : '-'}</td>
+                            <td class="num-col">${item.remInc ? fmt(item.remInc) : '-'}</td>
+                            <td class="num-col">${item.other ? fmt(item.other) : '-'}</td>
+                            <td class="num-col num-highlight">${fmt(rowTotal)}</td>
+                            <td class="small">${item.resp}</td>
+                        </tr>
+                    `;
+                });
+            }
+
+            document.getElementById('filteredCount').innerText = filtered.length;
+            document.getElementById('sum-raihua').innerText = fmt(sRaihua);
+            document.getElementById('sum-free15').innerText = fmt(sFree15);
+            document.getElementById('sum-income').innerText = fmt(sIncome);
+            document.getElementById('sum-rem-sub').innerText = fmt(sRemSub);
+            document.getElementById('sum-rem-inc').innerText = fmt(sRemInc);
+            document.getElementById('sum-other').innerText = fmt(sOther);
+            document.getElementById('sum-total').innerText = fmt(sTotal);
+        }
+
+        function clearFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterDept').value = '';
+            document.getElementById('filterProj').value = '';
+            document.getElementById('filterSource').value = '';
+            quickMode = 'all';
+            document.querySelectorAll('.filter-chip').forEach((c, i) => {
+                c.classList.toggle('active', i === 0);
+            });
+            filterTable();
+        }
+
+        // Open Activity Detail Modal
+        function openDetailModal(index) {
+            const item = budgetData[index];
+            if (!item) return;
+            const tot = getRowTotal(item);
+            const body = document.getElementById('detailModalBody');
+            body.innerHTML = `
+                <div class="mb-2"><span class="badge badge-dept me-1">${item.dept}</span> <span class="badge badge-proj">${item.pNo}</span></div>
+                <h6 class="fw-bold text-dark mb-1">${item.act}</h6>
+                <p class="small text-muted mb-3">${item.pName}</p>
+                <div class="p-3 rounded-3 mb-3 d-flex justify-content-between align-items-center" style="background: var(--primary-navy-light);">
+                    <span class="fw-semibold" style="color: var(--primary-navy);">งบประมาณจัดสรรรวม</span>
+                    <span class="fs-4 fw-bold" style="color: var(--primary-pink); font-family: var(--font-primary);">${fmtDec(tot)} บาท</span>
+                </div>
+                <table class="table table-sm table-bordered mb-3">
+                    <thead class="table-light">
+                        <tr><th>ประเภทแหล่งเงินงบประมาณ</th><th class="text-end">จำนวนเงิน (บาท)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>งบอุดหนุน (รายหัว)</td><td class="num-col">${fmtDec(item.raihua)}</td></tr>
+                        <tr><td>งบอุดหนุน (เรียนฟรี 15 ปี)</td><td class="num-col">${fmtDec(item.free15)}</td></tr>
+                        <tr><td>เงินรายได้สถานศึกษา</td><td class="num-col">${fmtDec(item.income)}</td></tr>
+                        <tr><td>เงินเหลือจ่าย (อุดหนุน)</td><td class="num-col">${fmtDec(item.remSub)}</td></tr>
+                        <tr><td>เงินเหลือจ่าย (รายได้)</td><td class="num-col">${fmtDec(item.remInc)}</td></tr>
+                        <tr><td>งบประมาณอื่น ๆ</td><td class="num-col">${fmtDec(item.other)}</td></tr>
+                    </tbody>
+                </table>
+                <div class="small text-muted"><i class="bi bi-person-badge me-1"></i> ผู้รับผิดชอบกิจกรรม: <strong class="text-dark">${item.resp}</strong></div>
+            `;
+            new bootstrap.Modal(document.getElementById('detailModal')).show();
+        }
+
+        // View 2: แยกตามกลุ่มสาระ/งาน
+        function renderDeptView() {
+            const container = document.getElementById('deptCardsContainer');
+            container.innerHTML = '';
+            const grand = budgetData.reduce((acc, cur) => acc + getRowTotal(cur), 0) || 1;
+            allDepts.forEach(d => {
+                const items = budgetData.filter(x => x.dept === d);
+                const total = items.reduce((acc, cur) => acc + getRowTotal(cur), 0);
+                const pct = ((total / grand) * 100).toFixed(1);
+                container.innerHTML += `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card dept-card h-100 bg-white" onclick="jumpToDept('${d}')">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="fw-bold mb-0" style="color: var(--primary-navy);">${d}</h6>
+                                    <span class="badge bg-light text-dark border">${items.length} กิจกรรม</span>
+                                </div>
+                                <div class="fs-5 fw-bold mb-2" style="color: var(--primary-pink); font-family: var(--font-primary);">${fmtDec(total)} <small class="fs-6 fw-normal text-muted">บาท</small></div>
+                                <div class="progress mb-2" style="height: 6px;">
+                                    <div class="progress-bar" style="width: ${pct}%; background-color: var(--primary-navy);"></div>
+                                </div>
+                                <div class="d-flex justify-content-between small text-muted">
+                                    <span>สัดส่วน ${pct}%</span>
+                                    <span class="text-primary fw-semibold">ดูรายการ <i class="bi bi-arrow-right"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function jumpToDept(deptName) {
+            setActiveNav('nav-home');
+            showSection('view-home');
+            document.getElementById('filterDept').value = deptName;
+            filterTable();
+            document.getElementById('budgetTableBody').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // View 3: แยกตามโครงการ
+        function renderProjectView() {
+            const acc = document.getElementById('projectAccordion');
+            acc.innerHTML = '';
+            allProjects.forEach((p, idx) => {
+                const items = budgetData.filter(x => x.pNo === p.no);
+                const total = items.reduce((sum, cur) => sum + getRowTotal(cur), 0);
+                let rowsHtml = items.map((it, i) => `
+                    <tr>
+                        <td class="text-center">${i + 1}</td>
+                        <td><span class="badge badge-dept">${it.dept}</span></td>
+                        <td>${it.act}</td>
+                        <td class="num-col num-highlight">${fmt(getRowTotal(it))}</td>
+                        <td class="small">${it.resp}</td>
+                    </tr>
+                `).join('');
+
+                if (!rowsHtml) {
+                    rowsHtml = `<tr><td colspan="5" class="text-center text-muted py-3">ยังไม่มีรายการกิจกรรมที่จัดสรรงบประมาณในโครงการนี้</td></tr>`;
+                }
+
+                acc.innerHTML += `
+                    <div class="accordion-item mb-2 border rounded-3 overflow-hidden shadow-sm">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button ${idx === 0 ? '' : 'collapsed'} bg-white fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#projCol${idx}">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center w-100 pe-3 gap-2">
+                                    <div><span class="badge badge-proj me-2">${p.no}</span> ${p.name}</div>
+                                    <div class="text-primary fw-bold">${fmtDec(total)} บาท <span class="badge bg-secondary ms-1">${items.length} กิจกรรม</span></div>
+                                </div>
+                            </button>
+                        </h2>
+                        <div id="projCol${idx}" class="accordion-collapse collapse ${idx === 0 ? 'show' : ''}" data-bs-parent="#projectAccordion">
+                            <div class="accordion-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-striped mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="text-center" style="width:50px;">ที่</th>
+                                                <th>หน่วยงาน</th>
+                                                <th>ชื่อกิจกรรม</th>
+                                                <th class="text-end">งบประมาณ (บาท)</th>
+                                                <th>ผู้รับผิดชอบ</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>${rowsHtml}</tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // View 4: ผู้ดูแลระบบ
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+            budgetData.forEach((item, idx) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${item.dept}</td>
+                        <td>${item.pNo}</td>
+                        <td>${item.act}</td>
+                        <td class="num-col num-highlight">${fmt(getRowTotal(item))}</td>
+                        <td>${item.resp}</td>
+                        <td class="text-center">
+                            <button class="btn btn-outline-danger btn-sm py-0 px-2" onclick="deleteActivity(${idx})"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function saveNewActivity() {
+            const dept = document.getElementById('newDept').value;
+            const pNo = document.getElementById('newProj').value;
+            const projObj = allProjects.find(p => p.no === pNo);
+            const act = document.getElementById('newActName').value.trim();
+            const resp = document.getElementById('newResp').value.trim();
+
+            if (!act || !resp) {
+                alert('กรุณากรอกชื่อกิจกรรมและผู้รับผิดชอบให้ครบถ้วน');
+                return;
+            }
+
+            budgetData.unshift({
+                dept: dept,
+                pNo: pNo,
+                pName: projObj ? projObj.name : '',
+                act: act,
+                raihua: Number(document.getElementById('newRaihua').value) || 0,
+                free15: Number(document.getElementById('newFree15').value) || 0,
+                income: Number(document.getElementById('newIncome').value) || 0,
+                remSub: Number(document.getElementById('newRemSub').value) || 0,
+                remInc: Number(document.getElementById('newRemInc').value) || 0,
+                other: Number(document.getElementById('newOther').value) || 0,
+                resp: resp
+            });
+
+            document.getElementById('addActivityForm').reset();
+            bootstrap.Modal.getInstance(document.getElementById('addActivityModal')).hide();
+            updateDashboard();
+            filterTable();
+            renderAdminTable();
+        }
+
+        function deleteActivity(index) {
+            if (confirm('ยืนยันการลบรายการกิจกรรมนี้?')) {
+                budgetData.splice(index, 1);
+                updateDashboard();
+                filterTable();
+                renderAdminTable();
+            }
+        }
+
+        // Export CSV
+        function exportCSV() {
+            let csv = '\uFEFFหน่วยงาน,รหัสโครงการ,ชื่อโครงการ,ชื่อกิจกรรม,อุดหนุนรายหัว,เรียนฟรี 15 ปี,เงินรายได้สถานศึกษา,เงินเหลือจ่าย(อุดหนุน),เงินเหลือจ่าย(รายได้),อื่นๆ,รวมงบประมาณ,ผู้รับผิดชอบ\n';
+            budgetData.forEach(r => {
+                csv += `"${r.dept}","${r.pNo}","${r.pName}","${r.act.replace(/"/g, '""')}",${r.raihua},${r.free15},${r.income},${r.remSub},${r.remInc},${r.other},${getRowTotal(r)},"${r.resp}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'งบประมาณ_กลุ่มบริหารวิชาการ_2570.csv';
+            a.click();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initDropdowns();
+            updateDashboard();
+            filterTable();
+        });
+    </script>
+</body>
+</html>
