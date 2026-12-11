@@ -50,17 +50,25 @@
       --border-color: #E5E7EB;
       --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
       --shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.08);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+      overflow-x: clip;
+    }
 
     body {
       font-family: 'IBM Plex Sans Thai', sans-serif;
       background-color: var(--bg-white);
       color: var(--text-main);
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       -webkit-text-size-adjust: 100%;
     }
 
@@ -110,51 +118,44 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.85);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 8px 28px rgba(20, 20, 22, 0.06);
     }
 
     .nav-container {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 12px 24px;
+      padding: 11px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text-main);
+      min-width: 0;
     }
 
-    .nav-brand img { height: 44px; width: auto; flex-shrink: 0; }
-    .nav-divider { width: 1px; height: 28px; background: var(--border-color); }
-    .nav-title { font-weight: 700; font-size: 1.05rem; color: var(--text-main); line-height: 1.2; }
-    .nav-subtitle { font-size: 0.78rem; color: var(--chula-pink); font-weight: 600; }
+    .nav-brand img { height: 42px; width: auto; flex-shrink: 0; }
+    .nav-divider { width: 1px; height: 28px; background: var(--border-color); flex-shrink: 0; }
+    .nav-title { font-weight: 700; font-size: 1.04rem; color: var(--text-main); line-height: 1.2; white-space: nowrap; }
+    .nav-subtitle { font-size: 0.77rem; color: var(--chula-pink); font-weight: 600; white-space: nowrap; }
 
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .nav-menu {
+    /* Desktop Menu */
+    .nav-menu-desktop {
       display: flex;
       align-items: center;
       gap: 18px;
@@ -180,11 +181,337 @@
       width: 0;
       height: 2px;
       background: var(--chula-pink);
-      transition: width 0.25s ease;
+      border-radius: 2px;
+      transition: width 0.25s var(--ease-out-expo);
     }
 
-    .nav-link:hover { color: var(--chula-pink); }
-    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--chula-pink);
+      font-weight: 600;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Mobile Header Actions */
+    .mobile-nav-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mobile-quick-grade-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 9999px;
+      background: var(--chula-pink-soft);
+      border: 1px solid var(--chula-pink-border);
+      color: var(--chula-pink-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 38px;
+      transition: all 0.2s;
+    }
+
+    .mobile-quick-grade-btn:active {
+      transform: scale(0.96);
+      background: var(--chula-pink);
+      color: #FFFFFF;
+    }
+
+    .mobile-menu-btn {
+      background: #141416;
+      border: none;
+      color: #FFFFFF;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(20, 20, 22, 0.16);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .mobile-menu-btn:active { transform: scale(0.94); }
+
+    .hamburger-bars {
+      width: 18px;
+      height: 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hamburger-bars span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 2px;
+      transition: transform 0.28s var(--ease-out-expo), opacity 0.2s ease, width 0.25s ease;
+    }
+
+    .hamburger-bars span:nth-child(2) { width: 72%; align-self: flex-end; }
+
+    /* =================================================================
+       MODERN MOBILE SLIDE-OVER APP DRAWER
+       ================================================================= */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 15, 18, 0.58);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 1800;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 370px);
+      background: #FFFFFF;
+      z-index: 1900;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.18);
+      transform: translateX(102%);
+      transition: transform 0.36s var(--ease-out-expo);
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #141416 0%, #2A1621 60%, #5B1939 100%);
+      color: #FFFFFF;
+      padding: 20px 20px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-brand-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drawer-brand-info img {
+      width: 40px;
+      height: auto;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .drawer-close-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .drawer-close-btn:hover { background: var(--chula-pink); }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 18px 24px;
+      overscroll-behavior: contain;
+    }
+
+    .drawer-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    /* 2x2 Quick Portal Bento inside Mobile Drawer */
+    .drawer-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .drawer-quick-tile {
+      background: var(--bg-gray);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-quick-tile:active {
+      transform: scale(0.97);
+      border-color: var(--chula-pink);
+      background: var(--chula-pink-soft);
+    }
+
+    .drawer-quick-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--chula-pink-soft);
+      color: var(--chula-pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .drawer-quick-icon.green {
+      background: var(--suthi-green-soft);
+      color: var(--suthi-green);
+    }
+
+    .drawer-quick-tile strong {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .drawer-quick-tile span {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* Rich Navigation List inside Mobile Drawer */
+    .drawer-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: transparent;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-nav-item:hover,
+    .drawer-nav-item.active {
+      background: var(--chula-pink-soft);
+      border-color: var(--chula-pink-border);
+    }
+
+    .drawer-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .drawer-nav-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--bg-gray);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .drawer-nav-item.active .drawer-nav-icon,
+    .drawer-nav-item:hover .drawer-nav-icon {
+      background: var(--chula-pink);
+      color: #FFFFFF;
+    }
+
+    .drawer-nav-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .drawer-nav-item.active .drawer-nav-title {
+      color: var(--chula-pink-dark);
+      font-weight: 700;
+    }
+
+    .drawer-nav-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .drawer-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-call-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #141416;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
 
     /* Pill Buttons */
     .btn-pill-outline {
@@ -468,7 +795,7 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-card);
-      transition: all 0.25s ease;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s, box-shadow 0.25s;
     }
 
     .bento-tile:hover { transform: translateY(-3px); border-color: var(--chula-pink); box-shadow: var(--shadow-hover); }
@@ -563,7 +890,7 @@
 
     .cat-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
-    /* Horizontal News Carousel */
+    /* Horizontal News Carousel + Skeleton Placeholders */
     .news-carousel-track {
       display: flex;
       gap: 20px;
@@ -571,10 +898,26 @@
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       padding-bottom: 8px;
+      min-height: 345px;
       scrollbar-width: none;
     }
 
     .news-carousel-track::-webkit-scrollbar { display: none; }
+
+    .skeleton-card {
+      flex: 0 0 282px;
+      height: 338px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+      background-size: 200% 100%;
+      animation: shimmerSkeleton 1.4s infinite linear;
+    }
+
+    @keyframes shimmerSkeleton {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
 
     .chula-news-card {
       flex: 0 0 282px;
@@ -589,7 +932,7 @@
       color: inherit;
       cursor: pointer;
       box-shadow: var(--shadow-card);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .chula-news-card:hover {
@@ -735,7 +1078,7 @@
     .arrow-pill-btn:hover { border-color: var(--text-main); background: var(--text-main); color: #FFFFFF; }
 
     /* =================================================================
-       AUTO-PLAYING ATMOSPHERE PHOTO SLIDESHOW SECTION
+       AUTO-PLAYING ATMOSPHERE PHOTO SLIDESHOW SECTION (GPU SMOOTH)
        ================================================================= */
     .gallery-tabs-row {
       display: flex;
@@ -830,11 +1173,12 @@
       display: block;
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.55s ease, transform 5s ease-out;
+      will-change: transform, opacity;
+      transition: opacity 0.5s ease, transform 5s ease-out;
     }
 
     .slide-main-image.zooming { transform: scale(1.045); }
-    .slide-main-image.fading { opacity: 0.18; }
+    .slide-main-image.fading { opacity: 0.22; }
 
     .slideshow-top-hud {
       position: absolute;
@@ -973,6 +1317,7 @@
     }
 
     .slideshow-thumbs-strip {
+      position: relative;
       display: flex;
       gap: 10px;
       padding: 14px 18px;
@@ -993,7 +1338,7 @@
       cursor: pointer;
       padding: 0;
       background: #09090B;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
 
     .slide-thumb-btn img {
@@ -1081,7 +1426,12 @@
 
     .pill-tab-btn.active { background: var(--chula-pink); border-color: var(--chula-pink); color: #FFFFFF; }
     .curriculum-panel { display: none; }
-    .curriculum-panel.active { display: block; }
+    .curriculum-panel.active { display: block; animation: fadeInPanel 0.3s ease; }
+
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .program-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 
@@ -1090,13 +1440,18 @@
       border: 1px solid var(--border-color);
       border-radius: 16px;
       padding: 20px;
-      transition: all 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s, box-shadow 0.25s;
     }
 
-    .program-card:hover { border-color: var(--chula-pink); box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .program-card:hover { border-color: var(--chula-pink); box-shadow: var(--shadow-hover); transform: translateY(-3px); }
     .program-tag { display: inline-block; font-size: 0.72rem; font-weight: 600; color: var(--chula-pink); background: var(--chula-pink-soft); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px; }
     .program-card h3 { font-size: 1.04rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
-    .program-card p { font-size: 0.88rem; color: var(--text-secondary); }
+    .program-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 12px; }
+    .program-more { font-size: 0.8rem; font-weight: 600; color: var(--chula-pink-dark); display: inline-flex; align-items: center; gap: 5px; }
 
     /* Services Grid */
     .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px; }
@@ -1111,7 +1466,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.25s;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s, box-shadow 0.25s;
     }
 
     .service-card:hover { border-color: var(--chula-pink); box-shadow: var(--shadow-hover); transform: translateY(-3px); }
@@ -1135,7 +1490,7 @@
     .service-link-label { font-size: 0.85rem; font-weight: 600; color: var(--chula-pink); display: inline-flex; align-items: center; gap: 6px; }
 
     /* =================================================================
-       ORGANIZATION STRUCTURE & DIRECTORY (ทำเนียบผู้บริหารและหัวหน้างาน)
+       ORGANIZATION STRUCTURE & DIRECTORY
        ================================================================= */
     .exec-hero-card {
       background: linear-gradient(135deg, #141416 0%, #261620 60%, #581838 100%);
@@ -1242,7 +1597,7 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: var(--shadow-card);
-      transition: all 0.25s ease;
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.2s, box-shadow 0.25s;
     }
 
     .org-person-card:hover {
@@ -1323,7 +1678,7 @@
     .org-contact-foot a:hover { text-decoration: underline; }
 
     /* =================================================================
-       STUDENT STATISTICS SPOTLIGHT & DASHBOARD (DMC SHEET FORMAT)
+       STUDENT STATISTICS SPOTLIGHT & DASHBOARD
        ================================================================= */
     .stats-shell {
       background: var(--bg-white);
@@ -1462,6 +1817,7 @@
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
+      min-height: 82px;
     }
 
     .grade-mini-pill {
@@ -1519,7 +1875,7 @@
     }
 
     /* =================================================================
-       FAQ ACCORDION SECTION (คำถามที่พบบ่อย)
+       FAQ ACCORDION SECTION
        ================================================================= */
     .faq-list {
       display: flex;
@@ -1603,15 +1959,14 @@
 
     .faq-answer-panel {
       display: none;
-      padding: 0 22px 20px;
+      padding: 14px 22px 20px;
       color: var(--text-secondary);
       font-size: 0.94rem;
       line-height: 1.7;
       border-top: 1px solid #F3F4F6;
-      padding-top: 14px;
     }
 
-    .faq-item.open .faq-answer-panel { display: block; }
+    .faq-item.open .faq-answer-panel { display: block; animation: fadeInPanel 0.25s ease; }
 
     /* =================================================================
        FLOATING QUICK CONTACT & BACK TO TOP WIDGET
@@ -1619,7 +1974,7 @@
     .floating-dock {
       position: fixed;
       right: 22px;
-      bottom: 22px;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
       z-index: 1500;
       display: flex;
       flex-direction: column;
@@ -1643,7 +1998,7 @@
       opacity: 0;
       visibility: hidden;
       transform: translateY(10px);
-      transition: all 0.25s ease;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background 0.2s, color 0.2s;
     }
 
     .back-to-top-btn.visible {
@@ -1670,7 +2025,7 @@
       box-shadow: 0 18px 40px rgba(20, 20, 22, 0.18);
     }
 
-    .quick-contact-menu.open { display: flex; }
+    .quick-contact-menu.open { display: flex; animation: fadeInPanel 0.2s ease; }
 
     .qc-menu-title {
       font-size: 0.78rem;
@@ -1729,12 +2084,13 @@
       box-shadow: 0 16px 34px rgba(222, 92, 142, 0.48);
     }
 
-    /* Modals (Article Reader + Photo Lightbox) */
+    /* Modals (Article Reader + Program Detail + Photo Lightbox) */
     .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(20, 20, 22, 0.75);
       backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 2000;
       display: none;
       align-items: center;
@@ -1754,6 +2110,7 @@
       padding: 28px;
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-hover);
+      animation: fadeInPanel 0.25s ease;
     }
 
     .article-cover-full {
@@ -1882,39 +2239,22 @@
     }
 
     @media (max-width: 960px) {
-      .mobile-menu-btn { display: flex; }
-
-      .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: #FFFFFF;
-        flex-direction: column;
-        align-items: stretch;
-        padding: 16px 24px 24px;
-        gap: 8px;
-        border-bottom: 1px solid var(--border-color);
-        box-shadow: var(--shadow-hover);
-      }
-
-      .nav-menu.open { display: flex; }
-      .nav-link { padding: 10px 14px; border-radius: 12px; background: var(--bg-gray); }
-      .nav-link::after { display: none; }
+      .nav-menu-desktop { display: none; }
+      .mobile-nav-actions { display: flex; }
     }
 
     @media (max-width: 640px) {
-      .top-utility-bar { padding: 8px 16px; }
-      .top-utility-inner { justify-content: center; text-align: center; }
+      .top-utility-bar { display: none; }
       .nav-container { padding: 10px 16px; }
-      .nav-brand img { height: 38px; }
+      .nav-brand img { height: 36px; }
       .nav-divider { display: none; }
-      .hero-modern { padding: 32px 16px 36px; }
+      .nav-title { font-size: 0.96rem; }
+      .nav-subtitle { font-size: 0.72rem; }
+      .hero-modern { padding: 28px 16px 36px; }
       .hero-bento { grid-template-columns: 1fr; }
       .hero-metrics-strip { grid-template-columns: 1fr; gap: 14px; }
       .page-section { padding: 44px 16px; }
-      .chula-news-card { flex: 0 0 84%; }
+      .chula-news-card, .skeleton-card { flex: 0 0 84%; }
       .slide-nav-circle { width: 38px; height: 38px; }
       .slide-nav-circle.prev { left: 10px; }
       .slide-nav-circle.next { right: 10px; }
@@ -1926,7 +2266,7 @@
       .pill-tabs .pill-tab-btn { width: 100%; justify-content: center; }
       .faq-question-btn { padding: 16px; font-size: 0.95rem; }
       .faq-q-left { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .floating-dock { right: 14px; bottom: 14px; }
+      .floating-dock { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
       .quick-contact-fab span { display: none; }
       .quick-contact-fab { width: 52px; height: 52px; padding: 0; justify-content: center; font-size: 1.2rem; }
       .footer-grid { grid-template-columns: 1fr; gap: 24px; }
@@ -1935,7 +2275,7 @@
 </head>
 <body>
 
-  <!-- Top Utility Bar -->
+  <!-- Top Utility Bar (Desktop/Tablet) -->
   <div class="top-utility-bar">
     <div class="top-utility-inner">
       <div>กลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม • Wat Suthiwararam School</div>
@@ -1949,9 +2289,9 @@
   </div>
 
   <!-- Sticky White Navbar -->
-  <nav class="navbar">
+  <nav class="navbar" id="mainNavbar">
     <div class="nav-container">
-      <a href="https://suthi.ac.th/" class="nav-brand" target="_blank" rel="noopener">
+      <a href="#top" class="nav-brand">
         <img src="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png" alt="ตราโรงเรียนวัดสุทธิวราราม">
         <div class="nav-divider"></div>
         <div>
@@ -1960,21 +2300,164 @@
         </div>
       </a>
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#news-section" class="nav-link" onclick="closeMobileMenu()">ข่าวสาร</a></li>
-        <li><a href="#gallery-section" class="nav-link" onclick="closeMobileMenu()">ภาพบรรยากาศ</a></li>
-        <li><a href="#curriculum-section" class="nav-link" onclick="closeMobileMenu()">หลักสูตร ม.1–ม.6</a></li>
-        <li><a href="#student-services" class="nav-link" onclick="closeMobileMenu()">บริการวิชาการ</a></li>
-        <li><a href="#organization-section" class="nav-link" onclick="closeMobileMenu()">ทำเนียบวิชาการ</a></li>
-        <li><a href="#student-stats" class="nav-link" onclick="closeMobileMenu()">สถิตินักเรียน</a></li>
-        <li><a href="#faq-section" class="nav-link" onclick="closeMobileMenu()">คำถามที่พบบ่อย</a></li>
+      <!-- Desktop Menu -->
+      <ul class="nav-menu-desktop" id="desktopNavMenu">
+        <li><a href="#news-section" class="nav-link" data-section="news-section">ข่าวสาร</a></li>
+        <li><a href="#gallery-section" class="nav-link" data-section="gallery-section">ภาพบรรยากาศ</a></li>
+        <li><a href="#curriculum-section" class="nav-link" data-section="curriculum-section">หลักสูตร ม.1–ม.6</a></li>
+        <li><a href="#student-services" class="nav-link" data-section="student-services">บริการวิชาการ</a></li>
+        <li><a href="#organization-section" class="nav-link" data-section="organization-section">ทำเนียบวิชาการ</a></li>
+        <li><a href="#student-stats" class="nav-link" data-section="student-stats">สถิตินักเรียน</a></li>
+        <li><a href="#faq-section" class="nav-link" data-section="faq-section">คำถามที่พบบ่อย</a></li>
       </ul>
+
+      <!-- Mobile Quick Action + Hamburger Drawer Trigger -->
+      <div class="mobile-nav-actions">
+        <a href="https://online.checkgrade-suthi.com/" target="_blank" rel="noopener" class="mobile-quick-grade-btn">
+          <i class="fa-solid fa-square-poll-vertical"></i> ตรวจเกรด
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          <span class="hamburger-bars">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
     </div>
   </nav>
+
+  <!-- Modern Mobile Slide-Over App Drawer -->
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileDrawer()"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="เมนูหลักสำหรับมือถือ">
+    <div class="drawer-header">
+      <div class="drawer-brand-info">
+        <img src="https://suthi.ac.th/wp-content/uploads/2022/11/SUTHIWARARAM_SCHOOL_LOGO.png" alt="ตราโรงเรียนวัดสุทธิวราราม">
+        <div>
+          <div style="font-weight:700; font-size:0.98rem; line-height:1.2;">กลุ่มบริหารวิชาการ</div>
+          <div style="font-size:0.74rem; color:#F9A8D4; font-weight:500;">โรงเรียนวัดสุทธิวราราม</div>
+        </div>
+      </div>
+      <button type="button" class="drawer-close-btn" onclick="closeMobileDrawer()" aria-label="ปิดเมนู">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section-label">ทางลัดระบบออนไลน์ (Quick Access)</div>
+      <div class="drawer-quick-grid">
+        <a href="https://online.checkgrade-suthi.com/" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+          <strong>ตรวจเกรดออนไลน์</strong>
+          <span>CheckGrade 24/7</span>
+        </a>
+        <a href="https://stvolunteer.vercel.app/" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon green"><i class="fa-solid fa-hand-holding-heart"></i></div>
+          <strong>ชั่วโมงจิตอาสา</strong>
+          <span>เช็กยอดกิจกรรม</span>
+        </a>
+        <a href="https://sites.google.com/suthi.ac.th/acad/tcasverified" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon"><i class="fa-solid fa-certificate"></i></div>
+          <strong>TCAS Verified</strong>
+          <span>รับรองผลงานพอร์ต</span>
+        </a>
+        <a href="https://suthiacademic.vercel.app/portal" target="_blank" rel="noopener" class="drawer-quick-tile">
+          <div class="drawer-quick-icon green"><i class="fa-solid fa-laptop-code"></i></div>
+          <strong>Suthi Portal</strong>
+          <span>ศูนย์บริการวิชาการ</span>
+        </a>
+      </div>
+
+      <div class="drawer-section-label">หมวดหมู่เนื้อหาในหน้าเว็บ</div>
+      <nav class="drawer-nav-list" id="mobileDrawerNavList">
+        <a href="#news-section" class="drawer-nav-item" data-section="news-section" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left">
+            <div class="drawer-nav-icon"><i class="fa-solid fa-newspaper"></i></div>
+            <div>
+              <div class="drawer-nav-title">ข่าวสารและกิจกรรม</div>
+              <div class="drawer-nav-sub">อัปเดตประกาศล่าสุดจากฐานข้อมูล</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:#9CA3AF;"></i>
+        </a>
+
+        <a href="#gallery-section" class="drawer-nav-item" data-section="gallery-section" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left">
+            <div class="drawer-nav-icon"><i class="fa-solid fa-images"></i></div>
+            <div>
+              <div class="drawer-nav-title">ภาพบรรยากาศการเรียนรู้</div>
+              <div class="drawer-nav-sub">สไลด์กิจกรรมนักเรียนและพัฒนาครู</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:#9CA3AF;"></i>
+        </a>
+
+        <a href="#curriculum-section" class="drawer-nav-item" data-section="curriculum-section" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left">
+            <div class="drawer-nav-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="drawer-nav-title">หลักสูตรสถานศึกษา ม.1–ม.6</div>
+              <div class="drawer-nav-sub">วิดีโอแนะนำและ 18 กลุ่มการเรียน</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:#9CA3AF;"></i>
+        </a>
+
+        <a href="#student-services" class="drawer-nav-item" data-section="student-services" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left">
+            <div class="drawer-nav-icon"><i class="fa-solid fa-grid-2"></i></div>
+            <div>
+              <div class="drawer-nav-title">บริการวิชาการ & ระบบครู</div>
+              <div class="drawer-nav-sub">ระบบนักเรียนและเครื่องมือการสอน</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:#9CA3AF;"></i>
+        </a>
+
+        <a href="#organization-section" class="drawer-nav-item" data-section="organization-section" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left">
+            <div class="drawer-nav-icon"><i class="fa-solid fa-sitemap"></i></div>
+            <div>
+              <div class="drawer-nav-title">ทำเนียบผู้บริหารและหัวหน้างาน</div>
+              <div class="drawer-nav-sub">โครงสร้าง 12 งานย่อยกลุ่มบริหารวิชาการ</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:#9CA3AF;"></i>
+        </a>
+
+        <a href="#student-stats" class="drawer-nav-item" data-section="student-stats" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left">
+            <div class="drawer-nav-icon"><i class="fa-solid fa-chart-column"></i></div>
+            <div>
+              <div class="drawer-nav-title">สถิตินักเรียนแต่ละภาคเรียน</div>
+              <div class="drawer-nav-sub">กราฟและตารางข้อมูล DMC ล่าสุด</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:#9CA3AF;"></i>
+        </a>
+
+        <a href="#faq-section" class="drawer-nav-item" data-section="faq-section" onclick="closeMobileDrawer()">
+          <div class="drawer-nav-left">
+            <div class="drawer-nav-icon"><i class="fa-solid fa-circle-question"></i></div>
+            <div>
+              <div class="drawer-nav-title">คำถามที่พบบ่อย (FAQ)</div>
+              <div class="drawer-nav-sub">ตอบข้อสงสัย ปพ.1 แก้ 0/ร/มส และติดต่อ</div>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="font-size:0.75rem; color:#9CA3AF;"></i>
+        </a>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      <a href="tel:022114192" class="drawer-call-btn">
+        <i class="fa-solid fa-phone" style="color:var(--chula-pink);"></i> โทร 02-211-4192
+      </a>
+      <a href="#footer-contact-map" onclick="closeMobileDrawer()" class="btn-pill-pink" style="padding:10px 14px; min-height:40px; border-radius:12px; font-size:0.84rem;">
+        <i class="fa-solid fa-location-dot"></i> แผนที่
+      </a>
+    </div>
+  </aside>
 
   <!-- Ultra-Modern Hero Header -->
   <header class="hero-modern" id="top">
@@ -2129,7 +2612,12 @@
       </div>
 
       <div class="category-filter-bar" id="categoryFilterBar" role="tablist" aria-label="หมวดหมู่ข่าวสาร"></div>
-      <div class="news-carousel-track" id="newsCarouselTrack"></div>
+      <div class="news-carousel-track" id="newsCarouselTrack">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
 
       <div class="carousel-controls-bar">
         <div class="carousel-dots" id="carouselDots" aria-label="ตัวบอกตำแหน่งสไลด์"></div>
@@ -2145,7 +2633,7 @@
     </div>
   </section>
 
-  <!-- Section 2: สไลด์รูปภาพบรรยากาศแบบอัตโนมัติ -->
+  <!-- Section 2: สไลด์รูปภาพบรรยากาศแบบอัตโนมัติ (ไม่ดึงหน้าจอกลับขึ้นด้านบน) -->
   <section class="page-section bg-tinted" id="gallery-section">
     <div class="section-inner">
       <div class="section-top-bar">
@@ -2223,7 +2711,7 @@
       <div class="section-top-bar">
         <div>
           <h2 class="section-heading">หลักสูตรสถานศึกษา ม.1–ม.6</h2>
-          <p class="section-sub">จัดการเรียนรู้ทันสมัย รองรับสมรรถนะอาชีพในอนาคต ใจกลางเมืองย่านสะพานปลา (BTS สะพานตากสิน)</p>
+          <p class="section-sub">คลิกที่แต่ละกลุ่มการเรียนเพื่อดูจุดเน้นรายวิชาและแนวทางการศึกษาต่อในระบบ TCAS</p>
         </div>
       </div>
 
@@ -2259,51 +2747,11 @@
       </div>
 
       <div id="panel-m1-3" class="curriculum-panel active">
-        <div class="program-grid">
-          <div class="program-card">
-            <span class="program-tag">ม.ต้น • กลุ่มที่ 1</span>
-            <h3>กลุ่มการเรียนทั่วไป</h3>
-            <p>ปูพื้นฐานความรู้รอบด้าน เหมาะสำหรับนักเรียนที่กำลังค้นหาความถนัดและเป้าหมายของตนเอง</p>
-          </div>
-          <div class="program-card">
-            <span class="program-tag">ม.ต้น • กลุ่มที่ 2</span>
-            <h3>กลุ่มการเรียนวิทยาศาสตร์และเทคโนโลยี</h3>
-            <p>มุ่งเน้นทักษะกระบวนการคิดทางวิทยาศาสตร์และการประยุกต์ใช้เทคโนโลยีสมัยใหม่</p>
-          </div>
-          <div class="program-card">
-            <span class="program-tag">ม.ต้น • กลุ่มที่ 3</span>
-            <h3>กลุ่มการเรียนภาษาจีนเข้มข้น (Intensive)</h3>
-            <p>ส่งเสริมทักษะการสื่อสารภาษาจีนอย่างเข้มข้นควบคู่การเรียนรู้วัฒนธรรมจีน</p>
-          </div>
-          <div class="program-card">
-            <span class="program-tag">ม.ต้น • กลุ่มที่ 4</span>
-            <h3>กลุ่มการเรียนภาษาอังกฤษเข้มข้น (Intensive)</h3>
-            <p>พัฒนาความคล่องแคล่วในการใช้ภาษาอังกฤษเพื่อการสื่อสารในชีวิตจริง</p>
-          </div>
-          <div class="program-card">
-            <span class="program-tag">ม.ต้น • กลุ่มที่ 5</span>
-            <h3>ห้องเรียนพิเศษวิทย์–คณิต (Gifted)</h3>
-            <p>โครงการพิเศษสำหรับผู้มีความถนัดทางคณิตศาสตร์และวิทยาศาสตร์ในระดับเข้มข้นสูง</p>
-          </div>
-        </div>
+        <div class="program-grid" id="grid-m1-3"></div>
       </div>
 
       <div id="panel-m4-6" class="curriculum-panel">
-        <div class="program-grid">
-          <div class="program-card"><span class="program-tag">ม.ปลาย • วิศวกรรม</span><h3>เตรียมวิศวกรรมศาสตร์</h3><p>ปูพื้นฐานความรู้และความถนัดเฉพาะทางด้านวิศวกรรมศาสตร์</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • สถาปัตยกรรม</span><h3>เตรียมสถาปัตยกรรมศาสตร์</h3><p>พัฒนาทักษะการออกแบบ การเขียนแบบ และความคิดสร้างสรรค์ทางสถาปัตยกรรม</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • เทคโนโลยี</span><h3>เตรียมวิทยาศาสตร์และเทคโนโลยี</h3><p>รองรับสายงานโปรแกรมเมอร์ เทคโนโลยีสารสนเทศ และระบบคอมพิวเตอร์</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • สุขภาพ</span><h3>เตรียมวิทยาศาสตร์สุขภาพ</h3><p>เตรียมความพร้อมสู่คณะแพทยศาสตร์ เภสัชศาสตร์ และสายวิทยาศาสตร์สุขภาพ</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • นวัตกรรม</span><h3>เตรียมวิศวกรรมเทคโนโลยี</h3><p>เน้นการคิดค้นสิ่งประดิษฐ์ นวัตกรรม และการปฏิบัติการทดลองในห้องแล็บเข้มข้น</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • ธุรกิจ</span><h3>เตรียมบริหารธุรกิจ</h3><p>ส่งเสริมทักษะการคำนวณ การบัญชี การเงิน และการบริหารธุรกิจ</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • สื่อสารมวลชน</span><h3>เตรียมนิเทศศาสตร์</h3><p>ฝึกทักษะการพูด การแสดง และการเตรียมพร้อมสู่วงการสื่อสารมวลชนและบันเทิง</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • ภาษาอังกฤษ</span><h3>เตรียมศิลปศาสตร์ ภาษาอังกฤษ (Intensive)</h3><p>เน้นการสื่อสารภาษาอังกฤษระดับสูงเพื่อการศึกษาต่อและการทำงานระดับสากล</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • ภาษาจีน</span><h3>เตรียมศิลปศาสตร์ ภาษาจีน</h3><p>เชี่ยวชาญภาษาและวัฒนธรรมจีน รองรับสายงานมัคคุเทศก์ การโรงแรม และธุรกิจ</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • ภาษาฝรั่งเศส</span><h3>เตรียมศิลปศาสตร์ ภาษาฝรั่งเศส</h3><p>พัฒนาทักษะภาษาและวัฒนธรรมฝรั่งเศสเพื่ออาชีพด้านการท่องเที่ยวและการทูต</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • ดนตรี</span><h3>เตรียมศิลปศาสตร์ ดนตรีสากล</h3><p>ส่งเสริมศักยภาพด้านทฤษฎีและปฏิบัติการดนตรีสากลสู่ระดับอุดมศึกษา</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • รัฐศาสตร์/นิติศาสตร์</span><h3>เตรียมสังคมศาสตร์</h3><p>ปูพื้นฐานสู่อาชีพนักกฎหมาย สังคมสงเคราะห์ และการบริหารงานปกครอง</p></div>
-          <div class="program-card"><span class="program-tag">ม.ปลาย • กีฬา</span><h3>เตรียมวิทยาการกีฬา</h3><p>รองรับผู้สนใจด้านวิทยาศาสตร์การกีฬา การฝึกสอน และกายภาพบำบัด</p></div>
-        </div>
+        <div class="program-grid" id="grid-m4-6"></div>
       </div>
     </div>
   </section>
@@ -2411,13 +2859,13 @@
     </div>
   </section>
 
-  <!-- Section 6: โครงสร้างการบริหารและทำเนียบหัวหน้างาน (อ้างอิง suthi.ac.th/department/academic/) -->
+  <!-- Section 6: โครงสร้างการบริหารและทำเนียบหัวหน้างาน -->
   <section class="page-section bg-tinted" id="organization-section">
     <div class="section-inner">
       <div class="section-top-bar">
         <div>
           <h2 class="section-heading">โครงสร้างการบริหารและทำเนียบหัวหน้างาน</h2>
-          <p class="section-sub">ผู้บริหารและหัวหน้างานย่อยกลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม (อ้างอิงข้อมูลจาก www.suthi.ac.th)</p>
+          <p class="section-sub">ผู้บริหารและหัวหน้างานย่อยกลุ่มบริหารวิชาการ โรงเรียนวัดสุทธิวราราม (อ้างอิงจาก www.suthi.ac.th)</p>
         </div>
         <a href="https://suthi.ac.th/department/academic/" target="_blank" rel="noopener" class="btn-pill-outline">
           ดูทำเนียบบุคลากรฉบับเต็ม <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -2879,7 +3327,7 @@
     </button>
   </div>
 
-  <!-- Modal 1: Article Reader -->
+  <!-- Modal 1: Article & Program Detail Reader -->
   <div class="modal-overlay" id="articleReaderModal" onclick="if(event.target===this) closeArticleModal()">
     <div class="modal-box" id="articleReaderContent"></div>
   </div>
@@ -2989,7 +3437,194 @@
     let statsDataStore = [];
 
     // =================================================================
-    // GALLERY DATA
+    // CURRICULUM DATA (18 PROGRAMS INTERACTIVE DETAIL)
+    // =================================================================
+    const curriculumCatalog = {
+      "m1-3": [
+        {
+          tag: "ม.ต้น • กลุ่มที่ 1",
+          title: "กลุ่มการเรียนทั่วไป",
+          summary: "ปูพื้นฐานความรู้รอบด้าน เหมาะสำหรับนักเรียนที่กำลังค้นหาความถนัดและเป้าหมายของตนเอง",
+          focus: "เสริมสร้างสมรรถนะพื้นฐานครบทั้ง 8 กลุ่มสาระการเรียนรู้ พร้อมรายวิชาเลือกเสรีที่หลากหลายเพื่อค้นพบศักยภาพเฉพาะตัว",
+          pathway: "สามารถเลือกศึกษาต่อระดับชั้น ม.4 ได้ครบทุกแผนการเรียนทั้งสายวิทย์-คณิต ศิลป์-ภาษา และสายอาชีพ"
+        },
+        {
+          tag: "ม.ต้น • กลุ่มที่ 2",
+          title: "กลุ่มการเรียนวิทยาศาสตร์และเทคโนโลยี",
+          summary: "มุ่งเน้นทักษะกระบวนการคิดทางวิทยาศาสตร์และการประยุกต์ใช้เทคโนโลยีสมัยใหม่",
+          focus: "เรียนปฏิบัติการทดลองทางวิทยาศาสตร์ คณิตศาสตร์ประยุกต์ วิทยาการคำนวณ การเขียนโค้ด (Coding) และโครงงานนวัตกรรม",
+          pathway: "ต่อยอดสู่แผนการเรียนเตรียมวิศวกรรมศาสตร์ เตรียมวิทยาศาสตร์สุขภาพ และเตรียมวิทยาศาสตร์และเทคโนโลยีในระดับ ม.ปลาย"
+        },
+        {
+          tag: "ม.ต้น • กลุ่มที่ 3",
+          title: "กลุ่มการเรียนภาษาจีนเข้มข้น (Intensive)",
+          summary: "ส่งเสริมทักษะการสื่อสารภาษาจีนอย่างเข้มข้นควบคู่การเรียนรู้วัฒนธรรมจีน",
+          focus: "ฝึกทักษะฟัง-พูด-อ่าน-เขียนภาษาจีนกับครูเจ้าของภาษา เตรียมความพร้อมสอบวัดระดับ HSK และกิจกรรมแลกเปลี่ยนวัฒนธรรม",
+          pathway: "ต่อยอดสู่กลุ่มการเรียนเตรียมศิลปศาสตร์ ภาษาจีน เตรียมบริหารธุรกิจ และสาขาวิชานานาชาติ"
+        },
+        {
+          tag: "ม.ต้น • กลุ่มที่ 4",
+          title: "กลุ่มการเรียนภาษาอังกฤษเข้มข้น (Intensive)",
+          summary: "พัฒนาความคล่องแคล่วในการใช้ภาษาอังกฤษเพื่อการสื่อสารในชีวิตจริง",
+          focus: "เน้นการสื่อสารภาษาอังกฤษเชิงวิชาการและการนำเสนอ (Presentation) ร่วมกับครูต่างชาติ เพิ่มชั่วโมงการเรียนภาษาอังกฤษเข้มข้น",
+          pathway: "ต่อยอดสู่กลุ่มการเรียนเตรียมศิลปศาสตร์ ภาษาอังกฤษ (Intensive) และหลักสูตรนานาชาติในระดับอุดมศึกษา"
+        },
+        {
+          tag: "ม.ต้น • กลุ่มที่ 5",
+          title: "ห้องเรียนพิเศษวิทย์–คณิต (Gifted)",
+          summary: "โครงการพิเศษสำหรับผู้มีความถนัดทางคณิตศาสตร์และวิทยาศาสตร์ในระดับเข้มข้นสูง",
+          focus: "หลักสูตรเจาะลึกด้านคณิตศาสตร์ ฟิสิกส์ เคมี ชีววิทยา และการทำวิจัยทางวิทยาศาสตร์ พร้อมค่ายวิชาการและติวโอลิมปิก สอวน.",
+          pathway: "ต่อยอดสู่กลุ่มการเรียนเตรียมวิทยาศาสตร์สุขภาพ เตรียมวิศวกรรมศาสตร์ และคณะสายวิทยาศาสตร์ชั้นนำ"
+        }
+      ],
+      "m4-6": [
+        {
+          tag: "ม.ปลาย • วิศวกรรม",
+          title: "เตรียมวิศวกรรมศาสตร์",
+          summary: "ปูพื้นฐานความรู้และความถนัดเฉพาะทางด้านวิศวกรรมศาสตร์",
+          focus: "เข้มข้นวิชาคณิตศาสตร์ ฟิสิกส์ เคมี พื้นฐานวิศวกรรม (TPAT3) การออกแบบเชิงวิศวกรรม และการปฏิบัติการทดลอง",
+          pathway: "คณะวิศวกรรมศาสตร์ทุกสาขา (โยธา ไฟฟ้า เครื่องกล คอมพิวเตอร์ อุตสาหการ เคมี)"
+        },
+        {
+          tag: "ม.ปลาย • สถาปัตยกรรม",
+          title: "เตรียมสถาปัตยกรรมศาสตร์",
+          summary: "พัฒนาทักษะการออกแบบ การเขียนแบบ และความคิดสร้างสรรค์ทางสถาปัตยกรรม",
+          focus: "คณิตศาสตร์ ฟิสิกส์ การวาดเส้นสถาปัตยกรรม การออกแบบเบื้องต้น (TPAT4) และการจัดทำพอร์ตโฟลิโอผลงานออกแบบ",
+          pathway: "คณะสถาปัตยกรรมศาสตร์ การออกแบบอุตสาหกรรม ออกแบบภายใน และภูมิสถาปัตยกรรม"
+        },
+        {
+          tag: "ม.ปลาย • เทคโนโลยี",
+          title: "เตรียมวิทยาศาสตร์และเทคโนโลยี",
+          summary: "รองรับสายงานโปรแกรมเมอร์ เทคโนโลยีสารสนเทศ และระบบคอมพิวเตอร์",
+          focus: "การเขียนโปรแกรมคอมพิวเตอร์ โครงสร้างข้อมูล ปัญญาประดิษฐ์ (AI) วิทยาการข้อมูล และเทคโนโลยีดิจิทัลสมัยใหม่",
+          pathway: "คณะวิทยาการคอมพิวเตอร์ เทคโนโลยีสารสนเทศ (IT) วิศวกรรมซอฟต์แวร์ และวิทยาการข้อมูล (Data Science)"
+        },
+        {
+          tag: "ม.ปลาย • สุขภาพ",
+          title: "เตรียมวิทยาศาสตร์สุขภาพ",
+          summary: "เตรียมความพร้อมสู่คณะแพทยศาสตร์ เภสัชศาสตร์ และสายวิทยาศาสตร์สุขภาพ",
+          focus: "เข้มข้นชีววิทยา เคมี ฟิสิกส์ คณิตศาสตร์ และความถนัดแพทย์ (TPAT1) พร้อมกิจกรรมศึกษาดูงานสายการแพทย์",
+          pathway: "คณะแพทยศาสตร์ ทันตแพทยศาสตร์ เภสัชศาสตร์ สัตวแพทยศาสตร์ พยาบาลศาสตร์ และสหเวชศาสตร์"
+        },
+        {
+          tag: "ม.ปลาย • นวัตกรรม",
+          title: "เตรียมวิศวกรรมเทคโนโลยี",
+          summary: "เน้นการคิดค้นสิ่งประดิษฐ์ นวัตกรรม และการปฏิบัติการทดลองในห้องแล็บเข้มข้น",
+          focus: "การบูรณาการ STEM หุ่นยนต์ อิเล็กทรอนิกส์ ระบบอัตโนมัติ และการสร้างโครงงานนวัตกรรมส่งประกวดระดับชาติ",
+          pathway: "คณะวิศวกรรมหุ่นยนต์และระบบอัตโนมัติ วิศวกรรมเมคคาทรอนิกส์ และเทคโนโลยีอุตสาหกรรม"
+        },
+        {
+          tag: "ม.ปลาย • ธุรกิจ",
+          title: "เตรียมบริหารธุรกิจ",
+          summary: "ส่งเสริมทักษะการคำนวณ การบัญชี การเงิน และการบริหารธุรกิจ",
+          focus: "คณิตศาสตร์ประยุกต์ เศรษฐศาสตร์ การบัญชีเบื้องต้น การตลาดดิจิทัล และการเขียนแผนธุรกิจสำหรับผู้ประกอบการรุ่นใหม่",
+          pathway: "คณะพาณิชยศาสตร์และการบัญชี บริหารธุรกิจ เศรษฐศาสตร์ และการเงินการธนาคาร"
+        },
+        {
+          tag: "ม.ปลาย • สื่อสารมวลชน",
+          title: "เตรียมนิเทศศาสตร์",
+          summary: "ฝึกทักษะการพูด การแสดง และการเตรียมพร้อมสู่วงการสื่อสารมวลชนและบันเทิง",
+          focus: "การผลิตสื่อดิจิทัล การเขียนบท การถ่ายภาพและตัดต่อวิดีโอ วาทศิลป์ และการสื่อสารการตลาดยุคใหม่",
+          pathway: "คณะนิเทศศาสตร์ วารสารศาสตร์และสื่อสารมวลชน และวิทยาลัยนวัตกรรมสื่อสารสังคม"
+        },
+        {
+          tag: "ม.ปลาย • ภาษาอังกฤษ",
+          title: "เตรียมศิลปศาสตร์ ภาษาอังกฤษ (Intensive)",
+          summary: "เน้นการสื่อสารภาษาอังกฤษระดับสูงเพื่อการศึกษาต่อและการทำงานระดับสากล",
+          focus: "ภาษาอังกฤษเพื่อการสื่อสารเชิงวิชาการ การเขียนเชิงสร้างสรรค์ การแปล และการเตรียมสอบวัดระดับ IELTS / TOEFL / TGAT",
+          pathway: "คณะอักษรศาสตร์ ศิลปศาสตร์ มนุษยศาสตร์ และหลักสูตรนานาชาติ (BBA / EBA / BALAC)"
+        },
+        {
+          tag: "ม.ปลาย • ภาษาจีน",
+          title: "เตรียมศิลปศาสตร์ ภาษาจีน",
+          summary: "เชี่ยวชาญภาษาและวัฒนธรรมจีน รองรับสายงานมัคคุเทศก์ การโรงแรม และธุรกิจ",
+          focus: "ทักษะภาษาจีนเชิงธุรกิจ การสื่อสารในงานบริการ การเตรียมสอบ HSK ระดับ 4–5 และวัฒนธรรมจีนร่วมสมัย",
+          pathway: "คณะศิลปศาสตร์/มนุษยศาสตร์ สาขาภาษาจีน ธุรกิจระหว่างประเทศ และการท่องเที่ยวและการโรงแรม"
+        },
+        {
+          tag: "ม.ปลาย • ภาษาฝรั่งเศส",
+          title: "เตรียมศิลปศาสตร์ ภาษาฝรั่งเศส",
+          summary: "พัฒนาทักษะภาษาและวัฒนธรรมฝรั่งเศสเพื่ออาชีพด้านการท่องเที่ยวและการทูต",
+          focus: "การสื่อสารภาษาฝรั่งเศส ไวยากรณ์ วรรณคดีและวัฒนธรรมฝรั่งเศส และการเตรียมสอบวัดระดับ DELF",
+          pathway: "คณะอักษรศาสตร์ ศิลปศาสตร์ รัฐศาสตร์ความสัมพันธ์ระหว่างประเทศ และอุตสาหกรรมการบิน/การท่องเที่ยว"
+        },
+        {
+          tag: "ม.ปลาย • ดนตรี",
+          title: "เตรียมศิลปศาสตร์ ดนตรีสากล",
+          summary: "ส่งเสริมศักยภาพด้านทฤษฎีและปฏิบัติการดนตรีสากลสู่ระดับอุดมศึกษา",
+          focus: "ทฤษฎีดนตรีสากล โสตทักษะ การรวมวงดนตรี การเรียบเรียงเสียงประสาน และทักษะเครื่องดนตรีเอก",
+          pathway: "คณะดุริยางคศาสตร์ วิทยาลัยดุริยางคศิลป์ ศิลปกรรมศาสตร์ และครุศาสตร์ดนตรีศึกษา"
+        },
+        {
+          tag: "ม.ปลาย • รัฐศาสตร์/นิติศาสตร์",
+          title: "เตรียมสังคมศาสตร์",
+          summary: "ปูพื้นฐานสู่อาชีพนักกฎหมาย สังคมสงเคราะห์ และการบริหารงานปกครอง",
+          focus: "กฎหมายเบื้องต้น รัฐศาสตร์ ประวัติศาสตร์ สังคมวิทยา การคิดวิเคราะห์เชิงวิพากษ์ และการโต้วาทีเชิงวิชาการ",
+          pathway: "คณะนิติศาสตร์ รัฐศาสตร์ สังคมสงเคราะห์ศาสตร์ และรัฐประศาสนศาสตร์"
+        },
+        {
+          tag: "ม.ปลาย • กีฬา",
+          title: "เตรียมวิทยาการกีฬา",
+          summary: "รองรับผู้สนใจด้านวิทยาศาสตร์การกีฬา การฝึกสอน และกายภาพบำบัด",
+          focus: "กายวิภาคศาสตร์และสรีรวิทยาการออกกำลังกาย โภชนาการการกีฬา จิตวิทยาการกีฬา และทักษะปฏิบัติการกีฬา",
+          pathway: "คณะวิทยาศาสตร์การกีฬา พลศึกษา สหเวชศาสตร์ และเวชศาสตร์การกีฬา"
+        }
+      ]
+    };
+
+    function renderCurriculumCards() {
+      ["m1-3", "m4-6"].forEach(level => {
+        const container = document.getElementById("grid-" + level);
+        container.innerHTML = curriculumCatalog[level].map((prog, idx) => `
+          <div class="program-card" onclick="openProgramModal('${level}', ${idx})" role="button" tabindex="0">
+            <div>
+              <span class="program-tag">${prog.tag}</span>
+              <h3>${prog.title}</h3>
+              <p>${prog.summary}</p>
+            </div>
+            <span class="program-more">ดูจุดเน้นและแนวทางศึกษาต่อ <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        `).join("");
+      });
+    }
+
+    function openProgramModal(level, idx) {
+      const prog = curriculumCatalog[level]?.[idx];
+      if (!prog) return;
+      const container = document.getElementById("articleReaderContent");
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px;">
+          <span class="program-tag" style="margin:0; font-size:0.8rem; padding:4px 12px;">${prog.tag}</span>
+          <button onclick="closeArticleModal()" aria-label="ปิดหน้าต่าง" style="background:#F3F4F6; border:none; width:36px; height:36px; border-radius:50%; font-size:1.1rem; cursor:pointer;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <h2 style="font-size:1.4rem; font-weight:700; color:var(--text-main); margin-bottom:8px;">${prog.title}</h2>
+        <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:18px;">${prog.summary}</p>
+
+        <div style="background:var(--bg-gray); border:1px solid var(--border-color); border-radius:16px; padding:16px 18px; margin-bottom:14px;">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--chula-pink-dark); margin-bottom:6px;">
+            <i class="fa-solid fa-book-open"></i> จุดเน้นการเรียนรู้และรายวิชาเพิ่มเติม
+          </div>
+          <p style="font-size:0.92rem; color:var(--text-main); line-height:1.65;">${prog.focus}</p>
+        </div>
+
+        <div style="background:var(--suthi-green-soft); border:1px solid #A7F3D0; border-radius:16px; padding:16px 18px;">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--suthi-green); margin-bottom:6px;">
+            <i class="fa-solid fa-graduation-cap"></i> แนวทางการศึกษาต่อในอนาคต
+          </div>
+          <p style="font-size:0.92rem; color:var(--text-main); line-height:1.65;">${prog.pathway}</p>
+        </div>
+
+        <div style="margin-top:22px; display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" onclick="closeArticleModal()" class="btn-pill-outline" style="min-height:40px; padding:8px 18px;">ปิดหน้าต่าง</button>
+        </div>
+      `;
+      document.getElementById("articleReaderModal").classList.add("active");
+    }
+
+    // =================================================================
+    // GALLERY DATA & SMOOTH NON-JUMPING SLIDESHOW
     // =================================================================
     const galleryThemes = {
       students: {
@@ -3113,11 +3748,14 @@
       document.getElementById("slideCaptionSub").textContent = `${themeObj.title} • โรงเรียนวัดสุทธิวราราม`;
       document.getElementById("slideCounterBadge").textContent = `${currentSlideIndex + 1} / ${total}`;
 
-      const thumbBtns = document.querySelectorAll(".slide-thumb-btn");
+      // Scroll horizontal strip ONLY — never triggers vertical page jump!
+      const strip = document.getElementById("slideshowThumbsStrip");
+      const thumbBtns = strip.querySelectorAll(".slide-thumb-btn");
       thumbBtns.forEach((btn, idx) => {
         btn.classList.toggle("active", idx === currentSlideIndex);
-        if (idx === currentSlideIndex) {
-          btn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        if (idx === currentSlideIndex && strip) {
+          const targetScrollLeft = btn.offsetLeft - (strip.clientWidth / 2) + (btn.offsetWidth / 2);
+          strip.scrollTo({ left: Math.max(0, targetScrollLeft), behavior: "smooth" });
         }
       });
 
@@ -3314,7 +3952,7 @@
         track.insertAdjacentHTML("beforeend", `
           <article class="chula-news-card" onclick="openArticleModal('${item.news_id}')" role="button" tabindex="0">
             <div class="news-thumb" style="background: ${fallbackBg};">
-              ${item.cover_image ? `<img src="${item.cover_image}" alt="${item.title}" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ""}
+              ${item.cover_image ? `<img src="${item.cover_image}" alt="${item.title}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ""}
               <div class="news-thumb-overlay">
                 <div class="news-badges-top">
                   <span class="news-cat-badge" style="background:${cat.color};">${cat.category_name}</span>
@@ -3385,7 +4023,7 @@
           <div style="margin-top:20px;">
             <h4 style="font-size:0.9rem; font-weight:700; margin-bottom:8px;">ภาพประกอบเพิ่มเติม</h4>
             <div class="article-gallery-grid">
-              ${galleryList.map(url => `<img src="${url}" alt="ภาพประกอบข่าว" referrerpolicy="no-referrer" onerror="this.style.display='none'">`).join("")}
+              ${galleryList.map(url => `<img src="${url}" alt="ภาพประกอบข่าว" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`).join("")}
             </div>
           </div>
         ` : ""}
@@ -3408,7 +4046,7 @@
     }
 
     // =================================================================
-    // GOOGLE SHEETS JSONP READER (NO CORS ERRORS)
+    // GOOGLE SHEETS JSONP READER
     // =================================================================
     function parseGvizDate(cell) {
       if (!cell || cell.v === null || cell.v === undefined) return "";
@@ -3464,7 +4102,7 @@
     }
 
     // =================================================================
-    // DMC / OBEC STUDENT STATS PARSER (EXACT SHEET COLUMNS)
+    // DMC / OBEC STUDENT STATS PARSER
     // =================================================================
     function extractNumber(cell) {
       if (!cell || cell.v === null || cell.v === undefined) return 0;
@@ -3945,7 +4583,7 @@
       if (!dots.length) return;
       const activeIndex = Math.min(dots.length - 1, Math.max(0, Math.round(newsTrack.scrollLeft / cardWidth)));
       dots.forEach((dot, idx) => dot.classList.toggle("active", idx === activeIndex));
-    });
+    }, { passive: true });
 
     // Hero Quick Search
     const staticDirectory = [
@@ -4015,22 +4653,79 @@
     function triggerHeroSearch() { if (!searchInput.value.trim()) searchInput.focus(); else renderSearchResults(searchInput.value); }
     document.addEventListener("click", e => { if (!e.target.closest(".hero-search-box")) searchDropdown.classList.remove("active"); });
 
-    // Mobile Navigation & Curriculum & Org Tabs
+    // =================================================================
+    // MOBILE SLIDE-OVER DRAWER & SCROLLSPY (NO SCROLL POSITION JUMP)
+    // =================================================================
     const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-    const navMenu = document.getElementById("navMenu");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const mobileDrawerBackdrop = document.getElementById("mobileDrawerBackdrop");
 
-    mobileMenuBtn.addEventListener("click", () => {
-      const isOpen = navMenu.classList.toggle("open");
-      mobileMenuBtn.setAttribute("aria-expanded", isOpen);
-      mobileMenuBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
-    });
-
-    function closeMobileMenu() {
-      navMenu.classList.remove("open");
-      mobileMenuBtn.setAttribute("aria-expanded", "false");
-      mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    function openMobileDrawer() {
+      mobileDrawer.classList.add("open");
+      mobileDrawerBackdrop.classList.add("open");
+      mobileMenuBtn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
     }
 
+    function closeMobileDrawer() {
+      mobileDrawer.classList.remove("open");
+      mobileDrawerBackdrop.classList.remove("open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    mobileMenuBtn.addEventListener("click", () => {
+      if (mobileDrawer.classList.contains("open")) closeMobileDrawer();
+      else openMobileDrawer();
+    });
+
+    // Active Section ScrollSpy + Navbar Shadow + Back to Top
+    const mainNavbar = document.getElementById("mainNavbar");
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    const quickContactMenu = document.getElementById("quickContactMenu");
+    const observedSections = ["news-section", "gallery-section", "curriculum-section", "student-services", "organization-section", "student-stats", "faq-section"];
+
+    function updateScrollState() {
+      const y = window.scrollY;
+      mainNavbar.classList.toggle("scrolled", y > 16);
+      backToTopBtn.classList.toggle("visible", y > 360);
+
+      let currentSectionId = "";
+      for (const secId of observedSections) {
+        const el = document.getElementById(secId);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 160 && rect.bottom >= 160) {
+            currentSectionId = secId;
+            break;
+          }
+        }
+      }
+
+      if (currentSectionId) {
+        document.querySelectorAll("#desktopNavMenu .nav-link, #mobileDrawerNavList .drawer-nav-item").forEach(link => {
+          link.classList.toggle("active", link.getAttribute("data-section") === currentSectionId);
+        });
+      }
+    }
+
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleQuickContactMenu() {
+      quickContactMenu.classList.toggle("open");
+    }
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".floating-dock")) {
+        quickContactMenu.classList.remove("open");
+      }
+    });
+
+    // Curriculum & Org Tabs
     function switchCurriculum(level, btn) {
       const section = document.getElementById("curriculum-section");
       section.querySelectorAll(".pill-tab-btn").forEach(b => b.classList.remove("active"));
@@ -4055,37 +4750,12 @@
       if (!wasOpen) item.classList.add("open");
     }
 
-    // Floating Quick Contact & Back to Top
-    const backToTopBtn = document.getElementById("backToTopBtn");
-    const quickContactMenu = document.getElementById("quickContactMenu");
-
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 360) {
-        backToTopBtn.classList.add("visible");
-      } else {
-        backToTopBtn.classList.remove("visible");
-      }
-    }, { passive: true });
-
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function toggleQuickContactMenu() {
-      quickContactMenu.classList.toggle("open");
-    }
-
-    document.addEventListener("click", e => {
-      if (!e.target.closest(".floating-dock")) {
-        quickContactMenu.classList.remove("open");
-      }
-    });
-
-    // Keyboard shortcuts for Lightbox & Modals
+    // Keyboard shortcuts for Lightbox, Drawer & Modals
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeArticleModal();
         closePhotoLightbox();
+        closeMobileDrawer();
         quickContactMenu.classList.remove("open");
       } else if (document.getElementById("photoLightboxModal").classList.contains("active")) {
         if (e.key === "ArrowRight") { stepSlide(1); openPhotoLightbox(); }
@@ -4095,10 +4765,12 @@
 
     // Initialize Everything on DOMContentLoaded
     document.addEventListener("DOMContentLoaded", () => {
+      renderCurriculumCards();
       renderGalleryThumbs();
       updateSlideDisplay(false);
       startAutoSlideLoop();
       loadAllSheetData();
+      updateScrollState();
     });
   </script>
 </body>
