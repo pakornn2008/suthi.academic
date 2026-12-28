@@ -244,13 +244,13 @@
           </span>
         </span>
         <span class="hidden sm:inline text-slate-400">•</span>
-        <span class="text-slate-600">โรงเรียนชายล้วน 100% (72 ห้องเรียน)</span>
+        <span id="school-room-banner" class="text-slate-600">โรงเรียนชายล้วน 100% (72 ห้องเรียน)</span>
       </div>
 
       <!-- ป้ายรับรองข้อมูลทางการ (ไม่มีลิงก์ออกไปชีต) -->
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50/90 text-emerald-700 border border-emerald-200/70 text-xs font-semibold">
         <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-600"></i>
-        <span>ข้อมูลทางการ สพม.กทม. เขต 2</span>
+        <span id="data-sync-status">ข้อมูลทางการ สพม.กทม. เขต 2</span>
       </div>
     </div>
 
@@ -426,47 +426,13 @@
           </div>
         </div>
 
-        <!-- ตัวเลือกภาคเรียน -->
+        <!-- ตัวเลือกภาคเรียน (สร้างอัตโนมัติตามข้อมูลในชีต) -->
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-semibold text-slate-500 mr-1">เลือกภาคเรียนที่แสดง:</span>
-            <button
-              type="button"
-              data-term="2-2569"
-              onclick="setSelectedTerm('2-2569')"
-              class="term-pill-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-[#111C35] text-white border-[#111C35]"
-            >
-              2/2569 (ล่าสุด)
-            </button>
-            <button
-              type="button"
-              data-term="1-2569"
-              onclick="setSelectedTerm('1-2569')"
-              class="term-pill-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-            >
-              1/2569
-            </button>
-            <button
-              type="button"
-              data-term="2-2568"
-              onclick="setSelectedTerm('2-2568')"
-              class="term-pill-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-            >
-              2/2568
-            </button>
-            <button
-              type="button"
-              data-term="1-2568"
-              onclick="setSelectedTerm('1-2568')"
-              class="term-pill-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-            >
-              1/2568
-            </button>
-          </div>
+          <div id="term-pills-container" class="flex flex-wrap items-center gap-2"></div>
 
           <div class="text-xs text-slate-400 flex items-center gap-1.5">
             <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-[#D83A6F]"></i>
-            <span>คลิกที่แถวระดับชั้นเพื่อดูกราฟแนวโน้ม 4 ภาคเรียน</span>
+            <span id="term-click-hint">คลิกที่แถวระดับชั้นเพื่อดูกราฟแนวโน้มทุกภาคเรียน</span>
           </div>
         </div>
       </section>
@@ -509,30 +475,8 @@
             </p>
           </div>
 
-          <!-- ปุ่มลัดเปรียบเทียบ -->
-          <div class="flex flex-wrap items-center gap-2 no-print">
-            <button
-              type="button"
-              onclick="applyComparePreset('2-2569', '1-2569')"
-              class="preset-btn pill-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-pink-50 text-[#D83A6F] hover:bg-pink-100 border border-pink-200/70 transition-colors cursor-pointer"
-            >
-              รายเทอม: 2/2569 เทียบ 1/2569
-            </button>
-            <button
-              type="button"
-              onclick="applyComparePreset('2-2569', '2-2568')"
-              class="preset-btn pill-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/70 transition-colors cursor-pointer"
-            >
-              รายปี (เทอม 2): 2/2569 เทียบ 2/2568
-            </button>
-            <button
-              type="button"
-              onclick="applyComparePreset('1-2569', '1-2568')"
-              class="preset-btn pill-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer"
-            >
-              รายปี (เทอม 1): 1/2569 เทียบ 1/2568
-            </button>
-          </div>
+          <!-- ปุ่มลัดเปรียบเทียบ (สร้างอัตโนมัติตามภาคเรียนล่าสุดในชีต) -->
+          <div id="compare-presets-container" class="flex flex-wrap items-center gap-2 no-print"></div>
         </div>
 
         <!-- Dropdown เลือกคู่ช่วงเวลา + ปุ่มสลับ -->
@@ -545,12 +489,7 @@
               id="compare-base-select"
               onchange="renderComparisonView()"
               class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#0F172A] focus:outline-none focus:border-[#111C35]"
-            >
-              <option value="2-2569" selected>ปีการศึกษา 2569 ภาคเรียนที่ 2 (ล่าสุด)</option>
-              <option value="1-2569">ปีการศึกษา 2569 ภาคเรียนที่ 1</option>
-              <option value="2-2568">ปีการศึกษา 2568 ภาคเรียนที่ 2</option>
-              <option value="1-2568">ปีการศึกษา 2568 ภาคเรียนที่ 1</option>
-            </select>
+            ></select>
           </div>
 
           <div class="md:col-span-1 flex justify-center">
@@ -572,12 +511,7 @@
               id="compare-target-select"
               onchange="renderComparisonView()"
               class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-semibold text-[#0F172A] focus:outline-none focus:border-[#D83A6F]"
-            >
-              <option value="2-2569">ปีการศึกษา 2569 ภาคเรียนที่ 2 (ล่าสุด)</option>
-              <option value="1-2569" selected>ปีการศึกษา 2569 ภาคเรียนที่ 1</option>
-              <option value="2-2568">ปีการศึกษา 2568 ภาคเรียนที่ 2</option>
-              <option value="1-2568">ปีการศึกษา 2568 ภาคเรียนที่ 1</option>
-            </select>
+            ></select>
           </div>
         </div>
 
@@ -590,7 +524,7 @@
         <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-[#0F172A]" id="compare-table-title">
-              ตารางเปรียบเทียบรายระดับชั้น (2/2569 เทียบกับ 1/2569)
+              ตารางเปรียบเทียบรายระดับชั้น
             </h3>
             <p class="text-xs text-slate-500">
               แสดงจำนวนนักเรียน จำนวนห้องเรียน ค่าเฉลี่ยต่อห้อง ผลต่างจำนวนคน และร้อยละการเปลี่ยนแปลง
@@ -608,16 +542,16 @@
         </div>
       </section>
 
-      <!-- ส่วนวิเคราะห์อัตราการเลื่อนชั้นและคงอยู่ข้ามปีการศึกษา (2568/2 -> 2569/1) -->
+      <!-- ส่วนวิเคราะห์อัตราการเลื่อนชั้นและคงอยู่ข้ามปีการศึกษา -->
       <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-[#0F172A] flex items-center gap-2">
               <i data-lucide="trending-up" class="w-5 h-5 text-emerald-600"></i>
-              <span>การวิเคราะห์อัตราการเลื่อนชั้นและคงอยู่ข้ามปีการศึกษา (2/2568 → 1/2569)</span>
+              <span id="cohort-section-title">การวิเคราะห์อัตราการเลื่อนชั้นและคงอยู่ข้ามปีการศึกษา</span>
             </h3>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-              ติดตามจำนวนนักเรียนรุ่นเดียวกันเมื่อเลื่อนชั้นขึ้นสู่ปีการศึกษา 2569 ภาคเรียนที่ 1 รวมถึงยอดรับเข้าใหม่ ม.1 และ ม.4
+            <p id="cohort-section-subtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              ติดตามจำนวนนักเรียนรุ่นเดียวกันเมื่อเลื่อนชั้นขึ้นสู่ปีการศึกษาถัดไป รวมถึงยอดรับเข้าใหม่ ม.1 และ ม.4
             </p>
           </div>
           <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700">
@@ -644,8 +578,8 @@
               <h2 class="text-base sm:text-lg font-bold text-[#0F172A]">
                 กราฟแท่งเปรียบเทียบจำนวนนักเรียนรายระดับชั้น (ม.1 – ม.6)
               </h2>
-              <p class="text-xs text-slate-500">
-                เปรียบเทียบภาคเรียนล่าสุด (2/2569) กับภาคเรียนก่อนหน้า (1/2569) และปีก่อนหน้า (2/2568)
+              <p id="chart-bars-subtitle" class="text-xs text-slate-500">
+                เปรียบเทียบภาคเรียนล่าสุดกับภาคเรียนก่อนหน้าและปีก่อนหน้า
               </p>
             </div>
           </div>
@@ -657,7 +591,7 @@
         <!-- กราฟโดนัทสัดส่วน ม.ต้น vs ม.ปลาย -->
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">
+            <h3 id="chart-donut-title" class="text-base sm:text-lg font-bold text-[#0F172A]">
               สัดส่วนโครงสร้างช่วงชั้น (2/2569)
             </h3>
             <p class="text-xs text-slate-500">
@@ -669,8 +603,8 @@
             <canvas id="chart-level-donut"></canvas>
             <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
               <span class="text-xs text-slate-400">รวมทั้งหมด</span>
-              <span class="kpi-number text-2xl font-bold text-[#0F172A] tabular-nums">2,504</span>
-              <span class="text-[11px] text-slate-500">คน (72 ห้อง)</span>
+              <span id="donut-center-total" class="kpi-number text-2xl font-bold text-[#0F172A] tabular-nums">2,504</span>
+              <span id="donut-center-rooms" class="text-[11px] text-slate-500">คน (72 ห้อง)</span>
             </div>
           </div>
 
@@ -680,8 +614,8 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
                 <span>ม.ต้น (ม.1–ม.3)</span>
               </div>
-              <div class="kpi-number text-base font-bold text-blue-950 mt-1 tabular-nums">1,295 คน</div>
-              <div class="text-[11px] text-blue-600 tabular-nums">สัดส่วน 51.72%</div>
+              <div id="donut-lower-count" class="kpi-number text-base font-bold text-blue-950 mt-1 tabular-nums">1,295 คน</div>
+              <div id="donut-lower-share" class="text-[11px] text-blue-600 tabular-nums">สัดส่วน 51.72%</div>
             </div>
 
             <div class="bg-pink-50/70 border border-pink-100 rounded-xl p-2.5">
@@ -689,21 +623,21 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-[#D83A6F]"></span>
                 <span>ม.ปลาย (ม.4–ม.6)</span>
               </div>
-              <div class="kpi-number text-base font-bold text-pink-950 mt-1 tabular-nums">1,209 คน</div>
-              <div class="text-[11px] text-[#D83A6F] tabular-nums">สัดส่วน 48.28%</div>
+              <div id="donut-upper-count" class="kpi-number text-base font-bold text-pink-950 mt-1 tabular-nums">1,209 คน</div>
+              <div id="donut-upper-share" class="text-[11px] text-[#D83A6F] tabular-nums">สัดส่วน 48.28%</div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- แถวที่ 2: กราฟเส้นแนวโน้ม 4 ภาคเรียน + กราฟเทียบเกณฑ์ สพฐ. 40 คน/ห้อง -->
+      <!-- แถวที่ 2: กราฟเส้นแนวโน้มทุกภาคเรียน + กราฟเทียบเกณฑ์ สพฐ. 40 คน/ห้อง -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
-        <!-- กราฟเส้นแนวโน้ม 4 ภาคเรียน -->
+        <!-- กราฟเส้นแนวโน้มทุกภาคเรียน -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="mb-4">
-            <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">
-              กราฟเส้นแนวโน้มจำนวนนักเรียน 4 ภาคเรียน (1/2568 – 2/2569)
+            <h3 id="chart-trend-title" class="text-base sm:text-lg font-bold text-[#0F172A]">
+              กราฟเส้นแนวโน้มจำนวนนักเรียนรายภาคเรียน
             </h3>
             <p class="text-xs text-slate-500">
               แสดงความเปลี่ยนแปลงของยอดรวมทั้งโรงเรียน ระดับ ม.ต้น และระดับ ม.ปลาย
@@ -717,7 +651,7 @@
         <!-- กราฟเปรียบเทียบค่าเฉลี่ยนักเรียนต่อห้องกับเกณฑ์มาตรฐาน สพฐ. (40 คน/ห้อง) -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6">
           <div class="mb-4">
-            <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">
+            <h3 id="chart-density-title" class="text-base sm:text-lg font-bold text-[#0F172A]">
               ค่าเฉลี่ยนักเรียนต่อห้องเทียบเกณฑ์มาตรฐาน สพฐ. (2/2569)
             </h3>
             <p class="text-xs text-slate-500">
@@ -744,7 +678,7 @@
   >
     <div
       onclick="event.stopPropagation()"
-      class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-5 animate-panel"
+      class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-5 animate-panel"
     >
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3.5">
         <div>
@@ -765,23 +699,23 @@
         </button>
       </div>
 
-      <!-- สถิติย้อนหลังครบทั้ง 4 ภาคเรียน -->
+      <!-- สถิติย้อนหลังครบทุกภาคเรียน -->
       <div>
-        <div class="text-xs font-semibold text-slate-500 mb-2.5">
-          สถิติจำนวนนักเรียนและค่าเฉลี่ยต่อห้องครบทั้ง 4 ภาคเรียน
+        <div id="modal-terms-subtitle" class="text-xs font-semibold text-slate-500 mb-2.5">
+          สถิติจำนวนนักเรียนและค่าเฉลี่ยต่อห้องครบทุกภาคเรียน
         </div>
-        <div id="modal-terms-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums"></div>
+        <div id="modal-terms-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 tabular-nums"></div>
       </div>
 
-      <!-- กราฟแนวโน้ม 4 ภาคเรียนของระดับชั้นนี้ -->
+      <!-- กราฟแนวโน้มทุกภาคเรียนของระดับชั้นนี้ -->
       <div class="bg-slate-50/70 rounded-xl p-3 border border-slate-100">
-        <div class="relative h-48 w-full">
+        <div class="relative h-52 w-full">
           <canvas id="chart-modal-grade"></canvas>
         </div>
       </div>
 
       <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
-        <span>เกณฑ์มาตรฐาน สพฐ. 40 คน/ห้อง (480 คน/12 ห้อง)</span>
+        <span id="modal-obec-note">เกณฑ์มาตรฐาน สพฐ. 40 คน/ห้อง (480 คน/12 ห้อง)</span>
         <button
           type="button"
           onclick="closeGradeModal()"
@@ -801,95 +735,42 @@
       <div class="font-medium text-slate-600">
         © โรงเรียนวัดสุทธิวราราม (รหัสโรงเรียน 10012030) • สังกัดสำนักงานเขตพื้นที่การศึกษามัธยมศึกษากรุงเทพมหานคร เขต 2
       </div>
-      <div>
-        ระบบรายงานสถิติจำนวนนักเรียนอย่างเป็นทางการ (ปีการศึกษา 2568 – 2569)
+      <div id="footer-year-range">
+        ระบบรายงานสถิติจำนวนนักเรียนอย่างเป็นทางการ (ปีการศึกษา 2565 – 2569)
       </div>
     </div>
   </footer>
 
   <!-- =======================================================================
-       JAVASCRIPT LOGIC & DATA ENGINE
+       JAVASCRIPT LOGIC & GOOGLE SHEETS LIVE DATA ENGINE
   ======================================================================== -->
   <script>
     // -------------------------------------------------------------------------
-    // 1. ฐานข้อมูลสถิตินักเรียนโรงเรียนวัดสุทธิวราราม (ฝังในโค้ดอย่างปลอดภัย)
+    // 1. การตั้งค่าเชื่อมต่อ Google Sheets (ดึงข้อมูลปัจจุบันแบบเรียลไทม์)
     // -------------------------------------------------------------------------
-    const TERMS_DB = {
-      '2-2569': {
-        id: '2-2569',
-        shortLabel: '2/2569',
-        fullLabel: 'ปีการศึกษา 2569 ภาคเรียนที่ 2',
-        year: '2569',
-        term: '2',
-        isLatest: true,
-        prevTermId: '1-2569',
-        prevYearId: '2-2568',
-        grades: {
-          m1: { students: 453, rooms: 12 },
-          m2: { students: 432, rooms: 12 },
-          m3: { students: 410, rooms: 12 },
-          m4: { students: 432, rooms: 12 },
-          m5: { students: 389, rooms: 12 },
-          m6: { students: 388, rooms: 12 }
-        }
-      },
-      '1-2569': {
-        id: '1-2569',
-        shortLabel: '1/2569',
-        fullLabel: 'ปีการศึกษา 2569 ภาคเรียนที่ 1',
-        year: '2569',
-        term: '1',
-        isLatest: false,
-        prevTermId: '2-2568',
-        prevYearId: '1-2568',
-        grades: {
-          m1: { students: 452, rooms: 12 },
-          m2: { students: 447, rooms: 12 },
-          m3: { students: 414, rooms: 12 },
-          m4: { students: 436, rooms: 12 },
-          m5: { students: 392, rooms: 12 },
-          m6: { students: 390, rooms: 12 }
-        }
-      },
-      '2-2568': {
-        id: '2-2568',
-        shortLabel: '2/2568',
-        fullLabel: 'ปีการศึกษา 2568 ภาคเรียนที่ 2',
-        year: '2568',
-        term: '2',
-        isLatest: false,
-        prevTermId: '1-2568',
-        prevYearId: null,
-        grades: {
-          m1: { students: 463, rooms: 12 },
-          m2: { students: 460, rooms: 12 },
-          m3: { students: 358, rooms: 12 },
-          m4: { students: 432, rooms: 12 },
-          m5: { students: 398, rooms: 12 },
-          m6: { students: 406, rooms: 12 }
-        }
-      },
-      '1-2568': {
-        id: '1-2568',
-        shortLabel: '1/2568',
-        fullLabel: 'ปีการศึกษา 2568 ภาคเรียนที่ 1',
-        year: '2568',
-        term: '1',
-        isLatest: false,
-        prevTermId: null,
-        prevYearId: null,
-        grades: {
-          m1: { students: 469, rooms: 12 },
-          m2: { students: 466, rooms: 12 },
-          m3: { students: 359, rooms: 12 },
-          m4: { students: 434, rooms: 12 },
-          m5: { students: 400, rooms: 12 },
-          m6: { students: 408, rooms: 12 }
-        }
-      }
-    };
+    const SHEET_ID = '1qN_lNbNkY3I7ty0uAmSB8sAiBjkVFMAxXOXA8WKf1TM';
+    const SHEET_NAME = 'ชีต1';
+    const GVIZ_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-    const TERM_ORDER_CHRONOLOGICAL = ['1-2568', '2-2568', '1-2569', '2-2569'];
+    // ฐานข้อมูลสำรอง (ตรงกับข้อมูลปัจจุบันในชีต ใช้แสดงทันทีระหว่างรอโหลดหรือกรณีออฟไลน์)
+    const FALLBACK_ROWS = [
+      { year: 2569, term: 2, grades: { m1: { students: 453, rooms: 12 }, m2: { students: 432, rooms: 12 }, m3: { students: 410, rooms: 12 }, m4: { students: 432, rooms: 12 }, m5: { students: 389, rooms: 12 }, m6: { students: 388, rooms: 12 } } },
+      { year: 2569, term: 1, grades: { m1: { students: 452, rooms: 12 }, m2: { students: 447, rooms: 12 }, m3: { students: 414, rooms: 12 }, m4: { students: 436, rooms: 12 }, m5: { students: 392, rooms: 12 }, m6: { students: 390, rooms: 12 } } },
+      { year: 2568, term: 2, grades: { m1: { students: 463, rooms: 12 }, m2: { students: 460, rooms: 12 }, m3: { students: 358, rooms: 12 }, m4: { students: 432, rooms: 12 }, m5: { students: 398, rooms: 12 }, m6: { students: 406, rooms: 12 } } },
+      { year: 2568, term: 1, grades: { m1: { students: 469, rooms: 12 }, m2: { students: 466, rooms: 12 }, m3: { students: 359, rooms: 12 }, m4: { students: 434, rooms: 12 }, m5: { students: 400, rooms: 12 }, m6: { students: 408, rooms: 12 } } },
+      { year: 2567, term: 2, grades: { m1: { students: 469, rooms: 12 }, m2: { students: 388, rooms: 11 }, m3: { students: 391, rooms: 11 }, m4: { students: 420, rooms: 12 }, m5: { students: 421, rooms: 12 }, m6: { students: 435, rooms: 12 } } },
+      { year: 2567, term: 1, grades: { m1: { students: 472, rooms: 12 }, m2: { students: 392, rooms: 11 }, m3: { students: 398, rooms: 11 }, m4: { students: 424, rooms: 12 }, m5: { students: 424, rooms: 12 }, m6: { students: 437, rooms: 12 } } },
+      { year: 2566, term: 2, grades: { m1: { students: 399, rooms: 12 }, m2: { students: 413, rooms: 11 }, m3: { students: 454, rooms: 12 }, m4: { students: 439, rooms: 12 }, m5: { students: 451, rooms: 12 }, m6: { students: 451, rooms: 12 } } },
+      { year: 2566, term: 1, grades: { m1: { students: 404, rooms: 12 }, m2: { students: 409, rooms: 11 }, m3: { students: 476, rooms: 12 }, m4: { students: 441, rooms: 12 }, m5: { students: 459, rooms: 12 }, m6: { students: 466, rooms: 12 } } },
+      { year: 2565, term: 2, grades: { m1: { students: 415, rooms: 12 }, m2: { students: 482, rooms: 12 }, m3: { students: 451, rooms: 12 }, m4: { students: 459, rooms: 12 }, m5: { students: 465, rooms: 12 }, m6: { students: 457, rooms: 12 } } },
+      { year: 2565, term: 1, grades: { m1: { students: 418, rooms: 12 }, m2: { students: 490, rooms: 12 }, m3: { students: 450, rooms: 11 }, m4: { students: 460, rooms: 12 }, m5: { students: 464, rooms: 12 }, m6: { students: 457, rooms: 12 } } }
+    ];
+
+    let TERMS_DB = {};
+    let TERM_ORDER_CHRONOLOGICAL = [];
+    let TERM_ORDER_DESC = [];
+    let LATEST_TERM_ID = '';
+
     const GRADE_KEYS = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'];
 
     const GRADE_META = {
@@ -902,14 +783,13 @@
     };
 
     const OBEC_STD_PER_ROOM = 40;
-    const OBEC_MAX_PER_GRADE = 480;
 
     // -------------------------------------------------------------------------
     // 2. Application State
     // -------------------------------------------------------------------------
     let state = {
       activeTab: 'home',
-      selectedTermId: '2-2569',
+      selectedTermId: '',
       levelFilter: 'all',
       searchQuery: ''
     };
@@ -923,7 +803,273 @@
     };
 
     // -------------------------------------------------------------------------
-    // 3. Helper Functions สำหรับคำนวณสถิติ
+    // 3. Google Sheets Loader & Parser (CSV + JSONP Fallback)
+    // -------------------------------------------------------------------------
+    function toNumber(val) {
+      if (val === null || val === undefined) return 0;
+      const cleaned = String(val).replace(/,/g, '').trim();
+      const num = Number(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            currentVal += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentVal += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            currentRow.push(currentVal);
+            currentVal = '';
+          } else if (ch === '\r' && next === '\n') {
+            currentRow.push(currentVal);
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+            i++;
+          } else if (ch === '\n' || ch === '\r') {
+            currentRow.push(currentVal);
+            rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+          } else {
+            currentVal += ch;
+          }
+        }
+      }
+
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal);
+        rows.push(currentRow);
+      }
+
+      return rows.filter((r) => r.some((cell) => String(cell || '').trim() !== ''));
+    }
+
+    function findColIndex(headers, exactNames, fallbackIndex) {
+      const normalized = headers.map((h) => String(h || '').replace(/\s+/g, ' ').trim());
+      for (const name of exactNames) {
+        const idx = normalized.indexOf(name);
+        if (idx !== -1) return idx;
+      }
+      return fallbackIndex;
+    }
+
+    function extractParsedRowsFromTable(headers, dataRows) {
+      const idxYear = findColIndex(headers, ['ปีการศึกษา'], 0);
+      const idxTerm = findColIndex(headers, ['ภาคเรียน'], 1);
+
+      const gradeColMap = {
+        m1: {
+          total: findColIndex(headers, ['รวมม.1', 'รวม ม.1'], 52),
+          male: findColIndex(headers, ['ม.1 ชาย'], 50),
+          female: findColIndex(headers, ['ม.1 หญิง'], 51),
+          rooms: findColIndex(headers, ['ม.1 ห้อง'], 53)
+        },
+        m2: {
+          total: findColIndex(headers, ['รวมม.2', 'รวม ม.2'], 56),
+          male: findColIndex(headers, ['ม.2 ชาย'], 54),
+          female: findColIndex(headers, ['ม.2 หญิง'], 55),
+          rooms: findColIndex(headers, ['ม.2 ห้อง'], 57)
+        },
+        m3: {
+          total: findColIndex(headers, ['รวมม.3', 'รวม ม.3'], 60),
+          male: findColIndex(headers, ['ม.3 ชาย'], 58),
+          female: findColIndex(headers, ['ม.3 หญิง'], 59),
+          rooms: findColIndex(headers, ['ม.3 ห้อง'], 61)
+        },
+        m4: {
+          total: findColIndex(headers, ['รวมม.4', 'รวม ม.4'], 68),
+          male: findColIndex(headers, ['ม.4 ชาย'], 66),
+          female: findColIndex(headers, ['ม.4 หญิง'], 67),
+          rooms: findColIndex(headers, ['ม.4 ห้อง'], 69)
+        },
+        m5: {
+          total: findColIndex(headers, ['รวมม.5', 'รวม ม.5'], 72),
+          male: findColIndex(headers, ['ม.5 ชาย'], 70),
+          female: findColIndex(headers, ['ม.5 หญิง'], 71),
+          rooms: findColIndex(headers, ['ม.5 ห้อง'], 73)
+        },
+        m6: {
+          total: findColIndex(headers, ['รวมม.6', 'รวม ม.6'], 76),
+          male: findColIndex(headers, ['ม.6 ชาย'], 74),
+          female: findColIndex(headers, ['ม.6 หญิง'], 75),
+          rooms: findColIndex(headers, ['ม.6 ห้อง'], 77)
+        }
+      };
+
+      const parsed = [];
+
+      dataRows.forEach((row) => {
+        const year = toNumber(row[idxYear]);
+        const term = toNumber(row[idxTerm]);
+        if (!year || !term) return;
+
+        const grades = {};
+        let rowStudentSum = 0;
+
+        GRADE_KEYS.forEach((k) => {
+          const map = gradeColMap[k];
+          let students = toNumber(row[map.total]);
+          if (students === 0) {
+            students = toNumber(row[map.male]) + toNumber(row[map.female]);
+          }
+          const rooms = toNumber(row[map.rooms]) || 12;
+          grades[k] = { students, rooms };
+          rowStudentSum += students;
+        });
+
+        if (rowStudentSum > 0) {
+          parsed.push({ year, term, grades });
+        }
+      });
+
+      return parsed;
+    }
+
+    function buildDatabase(parsedRows) {
+      if (!parsedRows || parsedRows.length === 0) return false;
+
+      // กรณีมีภาคเรียนซ้ำ ให้ใช้แถวล่าสุดที่พบ
+      const uniqueMap = new Map();
+      parsedRows.forEach((item) => {
+        const id = `${item.term}-${item.year}`;
+        uniqueMap.set(id, item);
+      });
+
+      const sortedAsc = Array.from(uniqueMap.values()).sort(
+        (a, b) => (a.year * 10 + a.term) - (b.year * 10 + b.term)
+      );
+
+      const db = {};
+      const orderAsc = [];
+
+      sortedAsc.forEach((item, index) => {
+        const id = `${item.term}-${item.year}`;
+        orderAsc.push(id);
+        db[id] = {
+          id,
+          shortLabel: `${item.term}/${item.year}`,
+          fullLabel: `ปีการศึกษา ${item.year} ภาคเรียนที่ ${item.term}`,
+          year: String(item.year),
+          term: String(item.term),
+          isLatest: index === sortedAsc.length - 1,
+          prevTermId: null,
+          prevYearId: null,
+          grades: item.grades
+        };
+      });
+
+      // เชื่อมโยงภาคเรียนก่อนหน้า (QoQ) และปีการศึกษาก่อนหน้า (YoY)
+      orderAsc.forEach((id, index) => {
+        const current = db[id];
+        current.prevTermId = index > 0 ? orderAsc[index - 1] : null;
+        const prevYearCandidate = `${current.term}-${Number(current.year) - 1}`;
+        current.prevYearId = db[prevYearCandidate] ? prevYearCandidate : null;
+      });
+
+      TERMS_DB = db;
+      TERM_ORDER_CHRONOLOGICAL = orderAsc;
+      TERM_ORDER_DESC = [...orderAsc].reverse();
+      LATEST_TERM_ID = orderAsc[orderAsc.length - 1];
+
+      if (!state.selectedTermId || !TERMS_DB[state.selectedTermId]) {
+        state.selectedTermId = LATEST_TERM_ID;
+      }
+
+      return true;
+    }
+
+    async function fetchSheetViaCSV() {
+      const response = await fetch(`${GVIZ_CSV_URL}&_t=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const csvText = await response.text();
+      const rows = parseCSV(csvText);
+      if (rows.length < 2) throw new Error('ไม่พบข้อมูลในชีต');
+      return extractParsedRowsFromTable(rows[0], rows.slice(1));
+    }
+
+    function fetchSheetViaJSONP() {
+      return new Promise((resolve, reject) => {
+        const callbackName = `gvizCallback_${Date.now()}`;
+        const script = document.createElement('script');
+        const timeoutId = setTimeout(() => {
+          cleanup();
+          reject(new Error('หมดเวลาเชื่อมต่อ Google Sheets'));
+        }, 10000);
+
+        function cleanup() {
+          clearTimeout(timeoutId);
+          delete window[callbackName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[callbackName] = (payload) => {
+          cleanup();
+          try {
+            if (!payload || !payload.table) throw new Error('รูปแบบข้อมูลไม่ถูกต้อง');
+            const headers = payload.table.cols.map((c) => c.label || '');
+            const dataRows = payload.table.rows.map((r) =>
+              (r.c || []).map((cell) => (cell ? (cell.v !== null && cell.v !== undefined ? cell.v : '') : ''))
+            );
+            resolve(extractParsedRowsFromTable(headers, dataRows));
+          } catch (err) {
+            reject(err);
+          }
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('โหลดสคริปต์ Google Sheets ไม่สำเร็จ'));
+        };
+
+        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json;responseHandler:${callbackName}&sheet=${encodeURIComponent(SHEET_NAME)}&_t=${Date.now()}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function loadLiveSheetData() {
+      const statusEl = document.getElementById('data-sync-status');
+      try {
+        let parsedRows = [];
+        try {
+          parsedRows = await fetchSheetViaCSV();
+        } catch (csvErr) {
+          parsedRows = await fetchSheetViaJSONP();
+        }
+
+        if (parsedRows.length > 0 && buildDatabase(parsedRows)) {
+          refreshEntireUI(true);
+          if (statusEl) {
+            statusEl.textContent = 'ข้อมูลทางการ สพม.กทม. เขต 2';
+          }
+        }
+      } catch (err) {
+        console.warn('ไม่สามารถดึงข้อมูลล่าสุดจาก Google Sheets ได้ ใช้ฐานข้อมูลสำรองแทน:', err);
+        if (statusEl) {
+          statusEl.textContent = 'ข้อมูลทางการ สพม.กทม. เขต 2 (ออฟไลน์)';
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Helper Functions สำหรับคำนวณสถิติ
     // -------------------------------------------------------------------------
     function getTermSummary(termId) {
       const term = TERMS_DB[termId];
@@ -940,20 +1086,20 @@
         lower: {
           students: lowerStudents,
           rooms: lowerRooms,
-          avg: +(lowerStudents / lowerRooms).toFixed(2),
-          share: +((lowerStudents / totalStudents) * 100).toFixed(2)
+          avg: lowerRooms ? +(lowerStudents / lowerRooms).toFixed(2) : 0,
+          share: totalStudents ? +((lowerStudents / totalStudents) * 100).toFixed(2) : 0
         },
         upper: {
           students: upperStudents,
           rooms: upperRooms,
-          avg: +(upperStudents / upperRooms).toFixed(2),
-          share: +((upperStudents / totalStudents) * 100).toFixed(2)
+          avg: upperRooms ? +(upperStudents / upperRooms).toFixed(2) : 0,
+          share: totalStudents ? +((upperStudents / totalStudents) * 100).toFixed(2) : 0
         },
         total: {
           students: totalStudents,
           rooms: totalRooms,
-          avg: +(totalStudents / totalRooms).toFixed(2),
-          capacityPct: +((totalStudents / (totalRooms * OBEC_STD_PER_ROOM)) * 100).toFixed(2)
+          avg: totalRooms ? +(totalStudents / totalRooms).toFixed(2) : 0,
+          capacityPct: totalRooms ? +((totalStudents / (totalRooms * OBEC_STD_PER_ROOM)) * 100).toFixed(2) : 0
         }
       };
     }
@@ -1003,7 +1149,114 @@
     }
 
     // -------------------------------------------------------------------------
-    // 4. การสลับแท็บหลัก (Navigation)
+    // 5. สร้างตัวเลือกภาคเรียน (Pills, Dropdowns, Presets, Footer) แบบไดนามิก
+    // -------------------------------------------------------------------------
+    function renderTermControls() {
+      // 1) ปุ่มเลือกภาคเรียนในหน้าแรก
+      const pillsContainer = document.getElementById('term-pills-container');
+      const pillsHtml = TERM_ORDER_DESC.map((id) => {
+        const t = TERMS_DB[id];
+        const isActive = id === state.selectedTermId;
+        const label = t.isLatest ? `${t.shortLabel} (ล่าสุด)` : t.shortLabel;
+        const cls = isActive
+          ? 'term-pill-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer bg-[#111C35] text-white border-[#111C35]'
+          : 'term-pill-btn pill-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+        return `<button type="button" data-term="${id}" onclick="setSelectedTerm('${id}')" class="${cls}">${label}</button>`;
+      }).join('');
+
+      pillsContainer.innerHTML = `<span class="text-xs font-semibold text-slate-500 mr-1">เลือกภาคเรียนที่แสดง:</span>${pillsHtml}`;
+
+      const termCount = TERM_ORDER_CHRONOLOGICAL.length;
+      document.getElementById('term-click-hint').textContent = `คลิกที่แถวระดับชั้นเพื่อดูกราฟแนวโน้ม ${termCount} ภาคเรียน`;
+
+      // 2) Dropdown เลือกคู่เปรียบเทียบในแท็บเปรียบเทียบ
+      const baseSelect = document.getElementById('compare-base-select');
+      const targetSelect = document.getElementById('compare-target-select');
+      const prevBaseVal = baseSelect.value;
+      const prevTargetVal = targetSelect.value;
+
+      const optionsHtml = TERM_ORDER_DESC.map((id) => {
+        const t = TERMS_DB[id];
+        const suffix = t.isLatest ? ' (ล่าสุด)' : '';
+        return `<option value="${id}">${t.fullLabel}${suffix}</option>`;
+      }).join('');
+
+      baseSelect.innerHTML = optionsHtml;
+      targetSelect.innerHTML = optionsHtml;
+
+      const latest = TERMS_DB[LATEST_TERM_ID];
+      const defaultTarget = latest.prevTermId || LATEST_TERM_ID;
+
+      baseSelect.value = TERMS_DB[prevBaseVal] ? prevBaseVal : LATEST_TERM_ID;
+      targetSelect.value = TERMS_DB[prevTargetVal] ? prevTargetVal : defaultTarget;
+
+      // 3) ปุ่มลัดเปรียบเทียบ (Presets)
+      const presetsContainer = document.getElementById('compare-presets-container');
+      const presets = [];
+      if (latest.prevTermId) {
+        presets.push({
+          base: latest.id,
+          target: latest.prevTermId,
+          label: `รายเทอม: ${latest.shortLabel} เทียบ ${TERMS_DB[latest.prevTermId].shortLabel}`,
+          cls: 'bg-pink-50 text-[#D83A6F] hover:bg-pink-100 border-pink-200/70'
+        });
+      }
+      if (latest.prevYearId) {
+        presets.push({
+          base: latest.id,
+          target: latest.prevYearId,
+          label: `รายปี (เทอม ${latest.term}): ${latest.shortLabel} เทียบ ${TERMS_DB[latest.prevYearId].shortLabel}`,
+          cls: 'bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200/70'
+        });
+      }
+      if (latest.prevTermId && TERMS_DB[latest.prevTermId].prevYearId) {
+        const pTerm = TERMS_DB[latest.prevTermId];
+        const pTermPrevYear = TERMS_DB[pTerm.prevYearId];
+        presets.push({
+          base: pTerm.id,
+          target: pTermPrevYear.id,
+          label: `รายปี (เทอม ${pTerm.term}): ${pTerm.shortLabel} เทียบ ${pTermPrevYear.shortLabel}`,
+          cls: 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200'
+        });
+      }
+
+      presetsContainer.innerHTML = presets
+        .map(
+          (p) => `
+          <button
+            type="button"
+            onclick="applyComparePreset('${p.base}', '${p.target}')"
+            class="preset-btn pill-btn px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${p.cls}"
+          >
+            ${p.label}
+          </button>`
+        )
+        .join('');
+
+      // 4) อัปเดตช่วงปีการศึกษาที่ Footer
+      const firstYear = TERMS_DB[TERM_ORDER_CHRONOLOGICAL[0]].year;
+      const lastYear = TERMS_DB[LATEST_TERM_ID].year;
+      const yearRangeText = firstYear === lastYear ? `ปีการศึกษา ${lastYear}` : `ปีการศึกษา ${firstYear} – ${lastYear}`;
+      document.getElementById('footer-year-range').textContent = `ระบบรายงานสถิติจำนวนนักเรียนอย่างเป็นทางการ (${yearRangeText})`;
+    }
+
+    function refreshEntireUI(keepSelection = false) {
+      if (!keepSelection || !TERMS_DB[state.selectedTermId]) {
+        state.selectedTermId = LATEST_TERM_ID;
+      }
+      renderTermControls();
+      updateKPICards();
+      renderHomeGradeRows();
+      if (state.activeTab === 'compare') {
+        renderComparisonView();
+      } else if (state.activeTab === 'charts') {
+        renderAllCharts();
+      }
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. การสลับแท็บหลัก (Navigation)
     // -------------------------------------------------------------------------
     function switchMainTab(tabId) {
       state.activeTab = tabId;
@@ -1041,7 +1294,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 5. อัปเดต 4 การ์ด KPI และหน้าแรก (Home View)
+    // 7. อัปเดต 4 การ์ด KPI และหน้าแรก (Home View)
     // -------------------------------------------------------------------------
     function updateKPICards() {
       const current = getTermSummary(state.selectedTermId);
@@ -1050,6 +1303,7 @@
 
       // Banner ด้านบน
       document.getElementById('current-term-banner').textContent = `กำลังแสดงข้อมูล: ${current.fullLabel}`;
+      document.getElementById('school-room-banner').textContent = `โรงเรียนชายล้วน 100% (${current.total.rooms} ห้องเรียน)`;
       const latestBadge = document.getElementById('latest-badge');
       if (current.isLatest) {
         latestBadge.classList.remove('hidden');
@@ -1130,7 +1384,8 @@
             const item = current.grades[key];
             const avgPerRoom = (item.students / item.rooms).toFixed(2);
             const sharePct = ((item.students / current.total.students) * 100).toFixed(2);
-            const capacityPct = ((item.students / OBEC_MAX_PER_GRADE) * 100).toFixed(1);
+            const gradeMaxCapacity = item.rooms * OBEC_STD_PER_ROOM;
+            const capacityPct = ((item.students / gradeMaxCapacity) * 100).toFixed(1);
             const prevStudents = prevTerm ? prevTerm.grades[key].students : null;
             const delta = calcDelta(item.students, prevStudents);
             const isLower = meta.levelKey === 'lower';
@@ -1179,7 +1434,7 @@
                       ${item.students.toLocaleString()} <span class="text-xs font-normal text-slate-500">คน</span>
                     </span>
                     <span class="text-[11px] text-slate-400 tabular-nums">
-                      ${capacityPct}% ของเกณฑ์ (480)
+                      ${capacityPct}% ของเกณฑ์ (${gradeMaxCapacity})
                     </span>
                   </div>
                   <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -1234,7 +1489,7 @@
         <!-- รวม ม.ต้น -->
         <div class="bg-blue-50/60 border border-blue-100 rounded-xl px-4 py-3 grid grid-cols-1 lg:grid-cols-12 gap-2 items-center text-xs sm:text-sm">
           <div class="lg:col-span-3 font-heading font-bold text-blue-950">รวมระดับมัธยมศึกษาตอนต้น (ม.1–ม.3)</div>
-          <div class="lg:col-span-2 text-blue-700 font-medium">36 ห้องเรียน • สัดส่วน ${current.lower.share}%</div>
+          <div class="lg:col-span-2 text-blue-700 font-medium">${current.lower.rooms} ห้องเรียน • สัดส่วน ${current.lower.share}%</div>
           <div class="lg:col-span-3 font-heading font-bold text-blue-950 tabular-nums">${current.lower.students.toLocaleString()} คน</div>
           <div class="lg:col-span-2">${formatDeltaBadge(lowerDelta, true)}</div>
           <div class="lg:col-span-1 text-right font-heading font-bold text-blue-950 tabular-nums">${current.lower.avg} <span class="text-[10px] font-normal">คน/ห้อง</span></div>
@@ -1246,7 +1501,7 @@
         <!-- รวม ม.ปลาย -->
         <div class="bg-pink-50/60 border border-pink-100 rounded-xl px-4 py-3 grid grid-cols-1 lg:grid-cols-12 gap-2 items-center text-xs sm:text-sm">
           <div class="lg:col-span-3 font-heading font-bold text-pink-950">รวมระดับมัธยมศึกษาตอนปลาย (ม.4–ม.6)</div>
-          <div class="lg:col-span-2 text-[#D83A6F] font-medium">36 ห้องเรียน • สัดส่วน ${current.upper.share}%</div>
+          <div class="lg:col-span-2 text-[#D83A6F] font-medium">${current.upper.rooms} ห้องเรียน • สัดส่วน ${current.upper.share}%</div>
           <div class="lg:col-span-3 font-heading font-bold text-pink-950 tabular-nums">${current.upper.students.toLocaleString()} คน</div>
           <div class="lg:col-span-2">${formatDeltaBadge(upperDelta, true)}</div>
           <div class="lg:col-span-1 text-right font-heading font-bold text-pink-950 tabular-nums">${current.upper.avg} <span class="text-[10px] font-normal">คน/ห้อง</span></div>
@@ -1258,7 +1513,7 @@
         <!-- รวมทั้งหมด -->
         <div class="bg-[#111C35] text-white rounded-xl px-4 py-3.5 grid grid-cols-1 lg:grid-cols-12 gap-2 items-center text-xs sm:text-sm shadow-sm">
           <div class="lg:col-span-3 font-heading font-bold">รวมทั้งหมดทั้งโรงเรียน (ม.1–ม.6)</div>
-          <div class="lg:col-span-2 text-slate-300">72 ห้องเรียน • 100.00%</div>
+          <div class="lg:col-span-2 text-slate-300">${current.total.rooms} ห้องเรียน • 100.00%</div>
           <div class="lg:col-span-3 font-heading text-base font-bold text-pink-300 tabular-nums">${current.total.students.toLocaleString()} คน</div>
           <div class="lg:col-span-2">${formatDeltaBadge(totalDelta, true)}</div>
           <div class="lg:col-span-1 text-right font-heading font-bold text-white tabular-nums">${current.total.avg} <span class="text-[10px] font-normal text-slate-300">คน/ห้อง</span></div>
@@ -1312,7 +1567,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 6. แท็บที่ 2: เปรียบเทียบรายปี / เทอม & Cohort Progression
+    // 8. แท็บที่ 2: เปรียบเทียบรายปี / เทอม & Cohort Progression
     // -------------------------------------------------------------------------
     function applyComparePreset(baseId, targetId) {
       document.getElementById('compare-base-select').value = baseId;
@@ -1332,6 +1587,8 @@
     function renderComparisonView() {
       const baseId = document.getElementById('compare-base-select').value;
       const targetId = document.getElementById('compare-target-select').value;
+      if (!TERMS_DB[baseId] || !TERMS_DB[targetId]) return;
+
       const base = getTermSummary(baseId);
       const target = getTermSummary(targetId);
 
@@ -1407,7 +1664,7 @@
         ${rowsHtml}
         <tr class="bg-blue-50/60 font-bold text-blue-950 border-t border-blue-100">
           <td class="py-3 px-4">รวมมัธยมศึกษาตอนต้น (ม.1–ม.3)</td>
-          <td class="py-3 px-3 text-center">36</td>
+          <td class="py-3 px-3 text-center">${base.lower.rooms}</td>
           <td class="py-3 px-3 text-right">${base.lower.students.toLocaleString()} คน</td>
           <td class="py-3 px-3 text-right">${base.lower.avg}</td>
           <td class="py-3 px-3 text-right">${target.lower.students.toLocaleString()} คน</td>
@@ -1416,7 +1673,7 @@
         </tr>
         <tr class="bg-pink-50/60 font-bold text-pink-950 border-t border-pink-100">
           <td class="py-3 px-4">รวมมัธยมศึกษาตอนปลาย (ม.4–ม.6)</td>
-          <td class="py-3 px-3 text-center">36</td>
+          <td class="py-3 px-3 text-center">${base.upper.rooms}</td>
           <td class="py-3 px-3 text-right">${base.upper.students.toLocaleString()} คน</td>
           <td class="py-3 px-3 text-right">${base.upper.avg}</td>
           <td class="py-3 px-3 text-right">${target.upper.students.toLocaleString()} คน</td>
@@ -1425,7 +1682,7 @@
         </tr>
         <tr class="bg-[#111C35] text-white font-bold">
           <td class="py-3.5 px-4">รวมทั้งหมดทั้งโรงเรียน (ม.1–ม.6)</td>
-          <td class="py-3.5 px-3 text-center">72</td>
+          <td class="py-3.5 px-3 text-center">${base.total.rooms}</td>
           <td class="py-3.5 px-3 text-right text-pink-300">${base.total.students.toLocaleString()} คน</td>
           <td class="py-3.5 px-3 text-right">${base.total.avg}</td>
           <td class="py-3.5 px-3 text-right">${target.total.students.toLocaleString()} คน</td>
@@ -1439,86 +1696,117 @@
     }
 
     function renderCohortProgression() {
-      const t68_1 = TERMS_DB['1-2568'].grades;
-      const t68_2 = TERMS_DB['2-2568'].grades;
-      const t69_1 = TERMS_DB['1-2569'].grades;
+      // หาคู่เปลี่ยนผ่านปีการศึกษาล่าสุดที่มีข้อมูลครบ (2/ปีก่อน -> 1/ปีล่าสุด และ 1/ปีก่อน)
+      const yearsDesc = [...new Set(TERM_ORDER_DESC.map((id) => Number(TERMS_DB[id].year)))].sort((a, b) => b - a);
+      let newYear = null;
+      let prevYear = null;
+
+      for (const y of yearsDesc) {
+        if (TERMS_DB[`1-${y}`] && TERMS_DB[`2-${y - 1}`]) {
+          newYear = y;
+          prevYear = y - 1;
+          break;
+        }
+      }
+
+      const gridEl = document.getElementById('cohort-progression-grid');
+      if (!newYear) {
+        gridEl.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">ยังไม่มีข้อมูลข้ามปีการศึกษาเพียงพอสำหรับการวิเคราะห์อัตราการเลื่อนชั้น</div>`;
+        return;
+      }
+
+      const prevT1 = TERMS_DB[`1-${prevYear}`] ? TERMS_DB[`1-${prevYear}`].grades : TERMS_DB[`2-${prevYear}`].grades;
+      const prevT1Label = TERMS_DB[`1-${prevYear}`] ? `1/${prevYear}` : `2/${prevYear}`;
+      const prevT2 = TERMS_DB[`2-${prevYear}`].grades;
+      const newT1 = TERMS_DB[`1-${newYear}`].grades;
+
+      document.getElementById('cohort-section-title').textContent = `การวิเคราะห์อัตราการเลื่อนชั้นและคงอยู่ข้ามปีการศึกษา (2/${prevYear} → 1/${newYear})`;
+      document.getElementById('cohort-section-subtitle').textContent = `ติดตามจำนวนนักเรียนรุ่นเดียวกันเมื่อเลื่อนชั้นขึ้นสู่ปีการศึกษา ${newYear} ภาคเรียนที่ 1 รวมถึงยอดรับเข้าใหม่ ม.1 และ ม.4`;
+
+      const m1AvgNew = (newT1.m1.students / newT1.m1.rooms).toFixed(2);
+      const m2Retention = ((newT1.m2.students / prevT2.m1.students) * 100).toFixed(2);
+      const m3Retention = ((newT1.m3.students / prevT2.m2.students) * 100).toFixed(2);
+      const m4Ratio = ((newT1.m4.students / prevT2.m3.students) * 100).toFixed(2);
+      const m4DiffPct = (((newT1.m4.students - prevT2.m3.students) / prevT2.m3.students) * 100).toFixed(2);
+      const m5Retention = ((newT1.m5.students / prevT2.m4.students) * 100).toFixed(2);
+      const m6Retention = ((newT1.m6.students / prevT2.m5.students) * 100).toFixed(2);
 
       const cohorts = [
         {
           tag: 'รับเข้าใหม่ ม.1',
           tagClass: 'bg-amber-50 text-amber-700',
-          title: 'รับเข้าใหม่ ม.1 (1/2569 เทียบ 1/2568)',
-          fromLabel: 'ม.1 (1/2568)',
-          fromVal: t68_1.m1.students,
-          toLabel: 'ม.1 (1/2569)',
-          toVal: t69_1.m1.students,
-          diff: t69_1.m1.students - t68_1.m1.students,
-          rateText: `${(((t69_1.m1.students - t68_1.m1.students) / t68_1.m1.students) * 100).toFixed(2)}%`,
-          desc: 'รับนักเรียนชั้น ม.1 เต็มทั้ง 12 ห้องเรียน เฉลี่ย 37.67 คน/ห้อง'
+          title: `รับเข้าใหม่ ม.1 (1/${newYear} เทียบ ${prevT1Label})`,
+          fromLabel: `ม.1 (${prevT1Label})`,
+          fromVal: prevT1.m1.students,
+          toLabel: `ม.1 (1/${newYear})`,
+          toVal: newT1.m1.students,
+          diff: newT1.m1.students - prevT1.m1.students,
+          rateText: `${(((newT1.m1.students - prevT1.m1.students) / prevT1.m1.students) * 100).toFixed(2)}%`,
+          desc: `รับนักเรียนชั้น ม.1 ทั้ง ${newT1.m1.rooms} ห้องเรียน เฉลี่ย ${m1AvgNew} คน/ห้อง`
         },
         {
           tag: 'เลื่อนชั้น ม.ต้น',
           tagClass: 'bg-blue-50 text-blue-600',
-          title: 'ม.1 (2/2568) → เลื่อนชั้น ม.2 (1/2569)',
-          fromLabel: 'ม.1 (2/2568)',
-          fromVal: t68_2.m1.students,
-          toLabel: 'ม.2 (1/2569)',
-          toVal: t69_1.m2.students,
-          diff: t69_1.m2.students - t68_2.m1.students,
-          rateText: `คงอยู่ ${((t69_1.m2.students / t68_2.m1.students) * 100).toFixed(2)}%`,
-          desc: 'อัตราการคงอยู่และเลื่อนชั้นสูงถึง 96.54% (ลดลงเพียง 16 คน)'
+          title: `ม.1 (2/${prevYear}) → เลื่อนชั้น ม.2 (1/${newYear})`,
+          fromLabel: `ม.1 (2/${prevYear})`,
+          fromVal: prevT2.m1.students,
+          toLabel: `ม.2 (1/${newYear})`,
+          toVal: newT1.m2.students,
+          diff: newT1.m2.students - prevT2.m1.students,
+          rateText: `คงอยู่ ${m2Retention}%`,
+          desc: `อัตราการคงอยู่และเลื่อนชั้น ${m2Retention}% (${newT1.m2.students - prevT2.m1.students >= 0 ? 'เพิ่มขึ้น' : 'เปลี่ยนแปลง'} ${Math.abs(newT1.m2.students - prevT2.m1.students)} คน)`
         },
         {
           tag: 'เลื่อนชั้น ม.ต้น',
           tagClass: 'bg-blue-50 text-blue-600',
-          title: 'ม.2 (2/2568) → เลื่อนชั้น ม.3 (1/2569)',
-          fromLabel: 'ม.2 (2/2568)',
-          fromVal: t68_2.m2.students,
-          toLabel: 'ม.3 (1/2569)',
-          toVal: t69_1.m3.students,
-          diff: t69_1.m3.students - t68_2.m2.students,
-          rateText: `คงอยู่ ${((t69_1.m3.students / t68_2.m2.students) * 100).toFixed(2)}%`,
-          desc: 'อัตราคงอยู่ 90.00% เข้าสู่ชั้นปีสุดท้ายของมัธยมศึกษาตอนต้น'
+          title: `ม.2 (2/${prevYear}) → เลื่อนชั้น ม.3 (1/${newYear})`,
+          fromLabel: `ม.2 (2/${prevYear})`,
+          fromVal: prevT2.m2.students,
+          toLabel: `ม.3 (1/${newYear})`,
+          toVal: newT1.m3.students,
+          diff: newT1.m3.students - prevT2.m2.students,
+          rateText: `คงอยู่ ${m3Retention}%`,
+          desc: `อัตราคงอยู่ ${m3Retention}% เข้าสู่ชั้นปีสุดท้ายของมัธยมศึกษาตอนต้น`
         },
         {
           tag: 'รอยต่อ ม.ต้น → ม.ปลาย',
           tagClass: 'bg-emerald-50 text-emerald-700',
-          title: 'จบ ม.3 (2/2568) → เข้าเรียน ม.4 (1/2569)',
-          fromLabel: 'ม.3 (2/2568)',
-          fromVal: t68_2.m3.students,
-          toLabel: 'ม.4 (1/2569)',
-          toVal: t69_1.m4.students,
-          diff: t69_1.m4.students - t68_2.m3.students,
-          rateText: `สัดส่วน ${((t69_1.m4.students / t68_2.m3.students) * 100).toFixed(2)}% (+21.79%)`,
-          desc: 'ยอดนักเรียนเพิ่มขึ้น +78 คน จากการเปิดรับสมัครนักเรียนใหม่เข้า ม.4'
+          title: `จบ ม.3 (2/${prevYear}) → เข้าเรียน ม.4 (1/${newYear})`,
+          fromLabel: `ม.3 (2/${prevYear})`,
+          fromVal: prevT2.m3.students,
+          toLabel: `ม.4 (1/${newYear})`,
+          toVal: newT1.m4.students,
+          diff: newT1.m4.students - prevT2.m3.students,
+          rateText: `สัดส่วน ${m4Ratio}% (${Number(m4DiffPct) >= 0 ? '+' : ''}${m4DiffPct}%)`,
+          desc: `ยอดนักเรียนเปลี่ยนแปลง ${newT1.m4.students - prevT2.m3.students >= 0 ? '+' : ''}${newT1.m4.students - prevT2.m3.students} คน จากการเปิดรับสมัครนักเรียนเข้า ม.4`
         },
         {
           tag: 'เลื่อนชั้น ม.ปลาย',
           tagClass: 'bg-pink-50 text-[#D83A6F]',
-          title: 'ม.4 (2/2568) → เลื่อนชั้น ม.5 (1/2569)',
-          fromLabel: 'ม.4 (2/2568)',
-          fromVal: t68_2.m4.students,
-          toLabel: 'ม.5 (1/2569)',
-          toVal: t69_1.m5.students,
-          diff: t69_1.m5.students - t68_2.m4.students,
-          rateText: `คงอยู่ ${((t69_1.m5.students / t68_2.m4.students) * 100).toFixed(2)}%`,
-          desc: 'อัตราคงอยู่ 90.74% ตามแผนการเรียนระดับมัธยมศึกษาตอนปลาย'
+          title: `ม.4 (2/${prevYear}) → เลื่อนชั้น ม.5 (1/${newYear})`,
+          fromLabel: `ม.4 (2/${prevYear})`,
+          fromVal: prevT2.m4.students,
+          toLabel: `ม.5 (1/${newYear})`,
+          toVal: newT1.m5.students,
+          diff: newT1.m5.students - prevT2.m4.students,
+          rateText: `คงอยู่ ${m5Retention}%`,
+          desc: `อัตราคงอยู่ ${m5Retention}% ตามแผนการเรียนระดับมัธยมศึกษาตอนปลาย`
         },
         {
           tag: 'เลื่อนชั้น ม.ปลาย',
           tagClass: 'bg-pink-50 text-[#D83A6F]',
-          title: 'ม.5 (2/2568) → เลื่อนชั้น ม.6 (1/2569)',
-          fromLabel: 'ม.5 (2/2568)',
-          fromVal: t68_2.m5.students,
-          toLabel: 'ม.6 (1/2569)',
-          toVal: t69_1.m6.students,
-          diff: t69_1.m6.students - t68_2.m5.students,
-          rateText: `คงอยู่ ${((t69_1.m6.students / t68_2.m5.students) * 100).toFixed(2)}%`,
-          desc: 'อัตราคงอยู่สูงสุดถึง 97.99% เตรียมพร้อมศึกษาต่อระดับอุดมศึกษา'
+          title: `ม.5 (2/${prevYear}) → เลื่อนชั้น ม.6 (1/${newYear})`,
+          fromLabel: `ม.5 (2/${prevYear})`,
+          fromVal: prevT2.m5.students,
+          toLabel: `ม.6 (1/${newYear})`,
+          toVal: newT1.m6.students,
+          diff: newT1.m6.students - prevT2.m5.students,
+          rateText: `คงอยู่ ${m6Retention}%`,
+          desc: `อัตราคงอยู่ ${m6Retention}% เตรียมพร้อมศึกษาต่อระดับอุดมศึกษา`
         }
       ];
 
-      document.getElementById('cohort-progression-grid').innerHTML = cohorts
+      gridEl.innerHTML = cohorts
         .map((c) => {
           const diffSign = c.diff > 0 ? `+${c.diff}` : `${c.diff}`;
           const diffColor = c.diff > 0 ? 'text-emerald-600' : 'text-slate-500';
@@ -1534,7 +1822,7 @@
                 <div class="mt-3 bg-white rounded-lg p-3 border border-slate-100 flex items-center justify-between tabular-nums">
                   <div>
                     <div class="text-[11px] text-slate-400">${c.fromLabel}</div>
-                    <div class="font-heading text-base font-bold text-slate-700">${c.fromVal} คน</div>
+                    <div class="font-heading text-base font-bold text-slate-700">${c.fromVal.toLocaleString()} คน</div>
                   </div>
                   <div class="text-center px-2">
                     <i data-lucide="arrow-right" class="w-4 h-4 text-[#D83A6F] mx-auto"></i>
@@ -1542,7 +1830,7 @@
                   </div>
                   <div class="text-right">
                     <div class="text-[11px] text-slate-400">${c.toLabel}</div>
-                    <div class="font-heading text-base font-bold text-[#111C35]">${c.toVal} คน</div>
+                    <div class="font-heading text-base font-bold text-[#111C35]">${c.toVal.toLocaleString()} คน</div>
                   </div>
                 </div>
               </div>
@@ -1554,13 +1842,54 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. แท็บที่ 3: กราฟวิเคราะห์เชิงลึก (Chart.js)
+    // 9. แท็บที่ 3: กราฟวิเคราะห์เชิงลึก (Chart.js)
     // -------------------------------------------------------------------------
     function renderAllCharts() {
       Chart.defaults.font.family = "'Sarabun', sans-serif";
       Chart.defaults.color = '#475569';
 
-      // 1) กราฟแท่งเปรียบเทียบรายระดับชั้น (2/2569 vs 1/2569 vs 2/2568)
+      const latestSummary = getTermSummary(LATEST_TERM_ID);
+      const prevTermObj = latestSummary.prevTermId ? TERMS_DB[latestSummary.prevTermId] : null;
+      const prevYearObj = latestSummary.prevYearId ? TERMS_DB[latestSummary.prevYearId] : null;
+
+      // 1) กราฟแท่งเปรียบเทียบรายระดับชั้น (ล่าสุด vs เทอมก่อน vs ปีก่อน)
+      const barSubtitleParts = [`ภาคเรียนล่าสุด (${latestSummary.shortLabel})`];
+      if (prevTermObj) barSubtitleParts.push(`ภาคเรียนก่อนหน้า (${prevTermObj.shortLabel})`);
+      if (prevYearObj) barSubtitleParts.push(`ปีก่อนหน้า (${prevYearObj.shortLabel})`);
+      document.getElementById('chart-bars-subtitle').textContent = `เปรียบเทียบ${barSubtitleParts.join(' กับ ')}`;
+
+      const barDatasets = [
+        {
+          label: `${latestSummary.shortLabel} (ล่าสุด)`,
+          data: GRADE_KEYS.map((k) => latestSummary.grades[k].students),
+          backgroundColor: '#111C35',
+          borderRadius: 6,
+          barPercentage: 0.78
+        }
+      ];
+      if (prevTermObj) {
+        barDatasets.push({
+          label: `${prevTermObj.shortLabel} (เทอมก่อน)`,
+          data: GRADE_KEYS.map((k) => prevTermObj.grades[k].students),
+          backgroundColor: '#D83A6F',
+          borderRadius: 6,
+          barPercentage: 0.78
+        });
+      }
+      if (prevYearObj) {
+        barDatasets.push({
+          label: `${prevYearObj.shortLabel} (ปีก่อน)`,
+          data: GRADE_KEYS.map((k) => prevYearObj.grades[k].students),
+          backgroundColor: '#93C5FD',
+          borderRadius: 6,
+          barPercentage: 0.78
+        });
+      }
+
+      const allBarValues = barDatasets.flatMap((d) => d.data);
+      const barMin = Math.max(0, Math.floor((Math.min(...allBarValues) - 40) / 50) * 50);
+      const barMax = Math.ceil((Math.max(...allBarValues) + 30) / 50) * 50;
+
       const ctxBars = document.getElementById('chart-grade-bars').getContext('2d');
       if (chartInstances.gradeBars) chartInstances.gradeBars.destroy();
 
@@ -1568,29 +1897,7 @@
         type: 'bar',
         data: {
           labels: ['ม.1', 'ม.2', 'ม.3', 'ม.4', 'ม.5', 'ม.6'],
-          datasets: [
-            {
-              label: '2/2569 (ล่าสุด)',
-              data: GRADE_KEYS.map((k) => TERMS_DB['2-2569'].grades[k].students),
-              backgroundColor: '#111C35',
-              borderRadius: 6,
-              barPercentage: 0.78
-            },
-            {
-              label: '1/2569 (เทอมก่อน)',
-              data: GRADE_KEYS.map((k) => TERMS_DB['1-2569'].grades[k].students),
-              backgroundColor: '#D83A6F',
-              borderRadius: 6,
-              barPercentage: 0.78
-            },
-            {
-              label: '2/2568 (ปีก่อน)',
-              data: GRADE_KEYS.map((k) => TERMS_DB['2-2568'].grades[k].students),
-              backgroundColor: '#93C5FD',
-              borderRadius: 6,
-              barPercentage: 0.78
-            }
-          ]
+          datasets: barDatasets
         },
         options: {
           responsive: true,
@@ -1611,8 +1918,8 @@
           },
           scales: {
             y: {
-              min: 300,
-              max: 500,
+              min: barMin,
+              max: barMax,
               grid: { color: '#F1F5F9' },
               ticks: { callback: (v) => `${v} คน` }
             },
@@ -1624,7 +1931,15 @@
         }
       });
 
-      // 2) กราฟโดนัทสัดส่วน ม.ต้น vs ม.ปลาย (2/2569)
+      // 2) กราฟโดนัทสัดส่วน ม.ต้น vs ม.ปลาย (ภาคเรียนล่าสุด)
+      document.getElementById('chart-donut-title').textContent = `สัดส่วนโครงสร้างช่วงชั้น (${latestSummary.shortLabel})`;
+      document.getElementById('donut-center-total').textContent = latestSummary.total.students.toLocaleString();
+      document.getElementById('donut-center-rooms').textContent = `คน (${latestSummary.total.rooms} ห้อง)`;
+      document.getElementById('donut-lower-count').textContent = `${latestSummary.lower.students.toLocaleString()} คน`;
+      document.getElementById('donut-lower-share').textContent = `สัดส่วน ${latestSummary.lower.share}%`;
+      document.getElementById('donut-upper-count').textContent = `${latestSummary.upper.students.toLocaleString()} คน`;
+      document.getElementById('donut-upper-share').textContent = `สัดส่วน ${latestSummary.upper.share}%`;
+
       const ctxDonut = document.getElementById('chart-level-donut').getContext('2d');
       if (chartInstances.levelDonut) chartInstances.levelDonut.destroy();
 
@@ -1634,7 +1949,7 @@
           labels: ['มัธยมศึกษาตอนต้น (ม.1–ม.3)', 'มัธยมศึกษาตอนปลาย (ม.4–ม.6)'],
           datasets: [
             {
-              data: [1295, 1209],
+              data: [latestSummary.lower.students, latestSummary.upper.students],
               backgroundColor: ['#2563EB', '#D83A6F'],
               borderWidth: 3,
               borderColor: '#FFFFFF',
@@ -1654,7 +1969,7 @@
               cornerRadius: 10,
               callbacks: {
                 label: (ctx) => {
-                  const pct = ((ctx.parsed / 2504) * 100).toFixed(2);
+                  const pct = ((ctx.parsed / latestSummary.total.students) * 100).toFixed(2);
                   return `${ctx.label}: ${ctx.parsed.toLocaleString()} คน (${pct}%)`;
                 }
               }
@@ -1663,11 +1978,18 @@
         }
       });
 
-      // 3) กราฟเส้นแนวโน้ม 4 ภาคเรียน (1/2568 - 2/2569)
+      // 3) กราฟเส้นแนวโน้มทุกภาคเรียนในชีต
+      const chronSummaries = TERM_ORDER_CHRONOLOGICAL.map((id) => getTermSummary(id));
+      const firstLabel = chronSummaries[0].shortLabel;
+      const lastLabel = chronSummaries[chronSummaries.length - 1].shortLabel;
+      document.getElementById('chart-trend-title').textContent = `กราฟเส้นแนวโน้มจำนวนนักเรียน ${chronSummaries.length} ภาคเรียน (${firstLabel} – ${lastLabel})`;
+
+      const allLineVals = chronSummaries.flatMap((t) => [t.total.students, t.lower.students, t.upper.students]);
+      const lineMin = Math.max(0, Math.floor((Math.min(...allLineVals) - 100) / 100) * 100);
+      const lineMax = Math.ceil((Math.max(...allLineVals) + 100) / 100) * 100;
+
       const ctxLines = document.getElementById('chart-trend-lines').getContext('2d');
       if (chartInstances.trendLines) chartInstances.trendLines.destroy();
-
-      const chronSummaries = TERM_ORDER_CHRONOLOGICAL.map((id) => getTermSummary(id));
 
       chartInstances.trendLines = new Chart(ctxLines, {
         type: 'line',
@@ -1680,7 +2002,7 @@
               borderColor: '#111C35',
               backgroundColor: '#111C35',
               borderWidth: 3,
-              pointRadius: 5,
+              pointRadius: 4,
               tension: 0.25
             },
             {
@@ -1689,7 +2011,7 @@
               borderColor: '#2563EB',
               backgroundColor: '#2563EB',
               borderWidth: 2.5,
-              pointRadius: 4,
+              pointRadius: 3.5,
               tension: 0.25
             },
             {
@@ -1698,7 +2020,7 @@
               borderColor: '#D83A6F',
               backgroundColor: '#D83A6F',
               borderWidth: 2.5,
-              pointRadius: 4,
+              pointRadius: 3.5,
               tension: 0.25
             }
           ]
@@ -1722,8 +2044,8 @@
           },
           scales: {
             y: {
-              min: 1100,
-              max: 2650,
+              min: lineMin,
+              max: lineMax,
               grid: { color: '#F1F5F9' }
             },
             x: {
@@ -1735,11 +2057,14 @@
       });
 
       // 4) กราฟค่าเฉลี่ยนักเรียนต่อห้องเทียบเกณฑ์มาตรฐาน สพฐ. (40 คน/ห้อง)
+      document.getElementById('chart-density-title').textContent = `ค่าเฉลี่ยนักเรียนต่อห้องเทียบเกณฑ์มาตรฐาน สพฐ. (${latestSummary.shortLabel})`;
+
       const ctxDensity = document.getElementById('chart-room-density').getContext('2d');
       if (chartInstances.roomDensity) chartInstances.roomDensity.destroy();
 
-      const t69_2 = TERMS_DB['2-2569'].grades;
-      const avgList = GRADE_KEYS.map((k) => +(t69_2[k].students / t69_2[k].rooms).toFixed(2));
+      const avgList = GRADE_KEYS.map((k) => +(latestSummary.grades[k].students / latestSummary.grades[k].rooms).toFixed(2));
+      const densityMin = Math.max(0, Math.floor(Math.min(...avgList, 25) - 3));
+      const densityMax = Math.ceil(Math.max(...avgList, 42) + 2);
 
       chartInstances.roomDensity = new Chart(ctxDensity, {
         data: {
@@ -1757,7 +2082,7 @@
             },
             {
               type: 'bar',
-              label: 'เฉลี่ยนักเรียนต่อห้อง (2/2569)',
+              label: `เฉลี่ยนักเรียนต่อห้อง (${latestSummary.shortLabel})`,
               data: avgList,
               backgroundColor: GRADE_KEYS.map((k) => GRADE_META[k].color),
               borderRadius: 6,
@@ -1784,8 +2109,8 @@
           },
           scales: {
             y: {
-              min: 25,
-              max: 44,
+              min: densityMin,
+              max: densityMax,
               grid: { color: '#F1F5F9' },
               ticks: { callback: (v) => `${v} คน` }
             },
@@ -1799,25 +2124,30 @@
     }
 
     // -------------------------------------------------------------------------
-    // 8. Modal เจาะลึกรายระดับชั้น (เมื่อคลิกแถวในหน้าแรก)
+    // 10. Modal เจาะลึกรายระดับชั้น (เมื่อคลิกแถวในหน้าแรก)
     // -------------------------------------------------------------------------
     function openGradeModal(gradeKey) {
       const meta = GRADE_META[gradeKey];
+      const currentTerm = TERMS_DB[state.selectedTermId];
+      const currentRooms = currentTerm.grades[gradeKey].rooms;
       const modal = document.getElementById('grade-detail-modal');
       const badge = document.getElementById('modal-level-badge');
 
-      badge.textContent = `${meta.levelFull} • 12 ห้องเรียน`;
+      badge.textContent = `${meta.levelFull} • ${currentRooms} ห้องเรียน (${currentTerm.shortLabel})`;
       badge.className = `inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold mb-1.5 ${
         meta.levelKey === 'lower' ? 'bg-blue-50 text-blue-600' : 'bg-pink-50 text-[#D83A6F]'
       }`;
 
       document.getElementById('modal-grade-title').textContent = meta.fullName;
+      document.getElementById('modal-terms-subtitle').textContent = `สถิติจำนวนนักเรียนและค่าเฉลี่ยต่อห้องครบทั้ง ${TERM_ORDER_CHRONOLOGICAL.length} ภาคเรียน`;
+      document.getElementById('modal-obec-note').textContent = `เกณฑ์มาตรฐาน สพฐ. 40 คน/ห้อง (${currentRooms * OBEC_STD_PER_ROOM} คน/${currentRooms} ห้อง)`;
 
-      // การ์ดย่อย 4 ภาคเรียน
+      // การ์ดย่อยครบทุกภาคเรียน
       const cardsHtml = TERM_ORDER_CHRONOLOGICAL.map((tId) => {
         const t = TERMS_DB[tId];
         const st = t.grades[gradeKey].students;
-        const avg = (st / t.grades[gradeKey].rooms).toFixed(2);
+        const rm = t.grades[gradeKey].rooms;
+        const avg = (st / rm).toFixed(2);
         const isCurrent = tId === state.selectedTermId;
 
         return `
@@ -1825,7 +2155,7 @@
             isCurrent ? 'bg-pink-50/70 border-[#D83A6F]/50' : 'bg-slate-50 border-slate-100'
           }">
             <div class="text-[11px] font-semibold text-slate-500">${t.shortLabel}</div>
-            <div class="kpi-number text-lg font-bold text-[#0F172A] mt-0.5">${st} คน</div>
+            <div class="kpi-number text-lg font-bold text-[#0F172A] mt-0.5">${st.toLocaleString()} คน</div>
             <div class="text-[11px] text-slate-400">${avg} คน/ห้อง</div>
           </div>
         `;
@@ -1837,6 +2167,10 @@
       modal.classList.add('flex');
 
       // วาดกราฟแท่งใน Modal
+      const gradeValues = TERM_ORDER_CHRONOLOGICAL.map((id) => TERMS_DB[id].grades[gradeKey].students);
+      const modalMin = Math.max(0, Math.floor((Math.min(...gradeValues) - 40) / 20) * 20);
+      const modalMax = Math.ceil((Math.max(...gradeValues) + 20) / 20) * 20;
+
       const ctxModal = document.getElementById('chart-modal-grade').getContext('2d');
       if (chartInstances.modalGrade) chartInstances.modalGrade.destroy();
 
@@ -1847,10 +2181,10 @@
           datasets: [
             {
               label: `จำนวนนักเรียน ${meta.code}`,
-              data: TERM_ORDER_CHRONOLOGICAL.map((id) => TERMS_DB[id].grades[gradeKey].students),
+              data: gradeValues,
               backgroundColor: meta.levelKey === 'lower' ? '#2563EB' : '#D83A6F',
               borderRadius: 6,
-              barPercentage: 0.48
+              barPercentage: 0.55
             }
           ]
         },
@@ -1868,8 +2202,8 @@
           },
           scales: {
             y: {
-              min: 320,
-              max: 500,
+              min: modalMin,
+              max: modalMax,
               grid: { color: '#E2E8F0' }
             },
             x: {
@@ -1890,7 +2224,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 9. ส่งออกไฟล์ CSV (Export CSV)
+    // 11. ส่งออกไฟล์ CSV (Export CSV)
     // -------------------------------------------------------------------------
     function exportCSV() {
       const headers = [
@@ -1909,8 +2243,7 @@
         'ค่าเฉลี่ยนักเรียน/ห้อง'
       ];
 
-      const orderedIds = ['2-2569', '1-2569', '2-2568', '1-2568'];
-      const rows = orderedIds.map((id) => {
+      const rows = TERM_ORDER_DESC.map((id) => {
         const s = getTermSummary(id);
         const g = s.grades;
         return [
@@ -1930,12 +2263,14 @@
         ].join(',');
       });
 
+      const firstYear = TERMS_DB[TERM_ORDER_CHRONOLOGICAL[0]].year;
+      const lastYear = TERMS_DB[LATEST_TERM_ID].year;
       const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.setAttribute('download', 'สถิตินักเรียน_โรงเรียนวัดสุทธิวราราม_2568-2569.csv');
+      link.setAttribute('download', `สถิตินักเรียน_โรงเรียนวัดสุทธิวราราม_${firstYear}-${lastYear}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1945,12 +2280,13 @@
     }
 
     // -------------------------------------------------------------------------
-    // 10. เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
+    // 12. เริ่มต้นทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
     // -------------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
-      updateKPICards();
-      renderHomeGradeRows();
-      lucide.createIcons();
+      // แสดงผลทันทีด้วยฐานข้อมูลสำรอง แล้วซิงก์ข้อมูลล่าสุดจาก Google Sheets อัตโนมัติ
+      buildDatabase(FALLBACK_ROWS);
+      refreshEntireUI(false);
+      loadLiveSheetData();
     });
 
     // รองรับการกดปุ่ม Esc เพื่อปิด Modal
